@@ -1,122 +1,552 @@
- <!DOCTYPE html>
+
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>RPG - Alpha 0.1</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>RPG Medieval - Alpha 0.2</title>
 
-    <style>
-        * {
-            box-sizing: border-box;
-            touch-action: none;
-        }
+<style>
+* {
+    box-sizing: border-box;
+    touch-action: none;
+}
+body {
+    margin: 0;
+    background: #101014;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100dvh;
+}
+#game {
+    width: 100%;
+    height: 100%;
+    max-width: 540px;
+}
+canvas {
+    image-rendering: pixelated;
+}
+</style>
 
-        body {
-            margin: 0;
-            background: #101014;
-            color: white;
-            overflow: hidden;
-            font-family: Arial, sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100dvh;
-        }
-
-        #game {
-            width: 100%;
-            height: 100%;
-            max-width: 540px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        canvas {
-            image-rendering: pixelated;
-        }
-    </style>
-
-    <script src="https://cdn.jsdelivr.net/npm/phaser@3.90.0/dist/phaser.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/phaser@3.90.0/dist/phaser.min.js"></script>
 </head>
 
 <body>
-
 <div id="game"></div>
 
 <script>
-    const config = {
-        type: Phaser.AUTO,
-        parent: 'game',
-        width: 540,
-        height: 960,
-        backgroundColor: '#171923',
-        pixelArt: true,
 
-        scale: {
-            mode: Phaser.Scale.FIT,
-            autoCenter: Phaser.Scale.CENTER_BOTH
-        },
+let player, enemy, cursors, keys;
+let hp = 100;
+let stamina = 20;
+let xp = 0;
+let level = 1;
+let enemyHP = 40;
+let kills = 0;
+let hpText, stText, levelText, xpText;
+let hpBar, stBar, xpBar, enemyBar;
+let joystick, attackButton;
+let moveX = 0, moveY = 0;
+let joyId = null;
+let lastAttack = 0;
+let lastDamage = 0;
+let facing = 1;
+let dead = false;
 
-        physics: {
-            default: 'arcade',
-            arcade: {
-                gravity: { y: 1000 },
-                debug: false
-            }
-        },
+const config = {
+    type: Phaser.AUTO,
+    parent: 'game',
+    width: 540,
+    height: 960,
+    backgroundColor: '#344b2d',
+    pixelArt: true,
 
-        scene: {
-            create: create
+    input: {
+        activePointers: 3
+    },
+
+    scale: {
+        mode: Phaser.Scale.FIT,
+        autoCenter: Phaser.Scale.CENTER_BOTH
+    },
+
+    physics: {
+        default: 'arcade',
+        arcade: {
+            gravity: { y: 0 },
+            debug: false
         }
-    };
+    },
 
-    function create() {
-        this.add.text(270, 350,
-            'RPG MEDIEVAL', {
-                fontSize: '36px',
-                color: '#e8c34a'
-            }).setOrigin(0.5);
+    scene: {
+        create: create,
+        update: update
+    }
+};
 
-        this.add.text(270, 410,
-            'ALPHA 0.1', {
-                fontSize: '26px',
-                color: '#ffffff'
-            }).setOrigin(0.5);
+function create() {
 
-        this.add.text(270, 460,
-            'Campo de Testes', {
-                fontSize: '20px',
-                color: '#aaaaaa'
-            }).setOrigin(0.5);
+    const g = this.make.graphics({ add: false });
 
-        this.add.text(30, 40,
-            'Nível 1', {
-                fontSize: '20px'
-            });
+    // Personagem
+    g.fillStyle(0x30343b);
+    g.fillRect(8, 23, 9, 16);
+    g.fillRect(23, 23, 9, 16);
 
+    g.fillStyle(0x9ca3af);
+    g.fillRect(7, 13, 26, 17);
+
+    g.fillStyle(0xd6ad85);
+    g.fillRect(12, 4, 16, 12);
+
+    g.fillStyle(0x707780);
+    g.fillRect(10, 0, 20, 7);
+
+    g.fillStyle(0xe5e7eb);
+    g.fillRect(34, 8, 5, 23);
+
+    g.fillStyle(0xc49a42);
+    g.fillRect(30, 27, 13, 4);
+
+    g.generateTexture('knight', 44, 42);
+    g.clear();
+
+    // Inimigo
+    g.fillStyle(0x603b28);
+    g.fillRect(8, 22, 24, 17);
+
+    g.fillStyle(0x739b43);
+    g.fillRect(5, 4, 30, 25);
+
+    g.fillStyle(0xa4bf65);
+    g.fillRect(0, 10, 8, 8);
+    g.fillRect(32, 10, 8, 8);
+
+    g.fillStyle(0xff3333);
+    g.fillRect(11, 12, 5, 4);
+    g.fillRect(24, 12, 5, 4);
+
+    g.generateTexture('goblin', 40, 40);
+    g.destroy();
+
+    // Campo de batalha
+    for (let i = 0; i < 180; i++) {
         this.add.rectangle(
-            150, 90, 240, 22, 0x982f35
-        );
-
-        this.add.rectangle(
-            150, 125, 240, 16, 0x367fc4
-        );
-
-        this.add.text(150, 90,
-            'HP 100/100', {
-                fontSize: '15px'
-            }).setOrigin(0.5);
-
-        this.add.text(150, 125,
-            'ST 20/20', {
-                fontSize: '13px'
-            }).setOrigin(0.5);
+            Phaser.Math.Between(0, 540),
+            Phaser.Math.Between(150, 770),
+            5, 12, 0x526b39
+        ).setAlpha(0.6);
     }
 
-    new Phaser.Game(config);
-</script>
+    this.add.rectangle(
+        270, 460, 300, 600, 0x85734e
+    ).setAlpha(0.35);
 
+    // Árvores
+    for (let i = 0; i < 14; i++) {
+        let x = i % 2 === 0 ? 40 : 500;
+        let y = 180 + Math.floor(i / 2) * 85;
+
+        this.add.rectangle(
+            x, y + 20, 15, 35, 0x60432b
+        );
+
+        this.add.circle(
+            x, y, 29, 0x203e25
+        );
+
+        this.add.circle(
+            x - 8, y - 10, 20, 0x355d30
+        );
+    }
+
+    // Pedras
+    for (let i = 0; i < 10; i++) {
+        this.add.ellipse(
+            Phaser.Math.Between(80, 460),
+            Phaser.Math.Between(180, 730),
+            22, 15, 0x777b70
+        );
+    }
+
+    player = this.physics.add.sprite(
+        270, 550, 'knight'
+    ).setScale(1.5);
+
+    enemy = this.physics.add.sprite(
+        270, 280, 'goblin'
+    ).setScale(1.4);
+
+    player.setDepth(5);
+    enemy.setDepth(5);
+
+    enemyBar = this.add.rectangle(
+        enemy.x, enemy.y - 40,
+        55, 7, 0xe34b4b
+    ).setDepth(6);
+
+    // Interface superior
+    this.add.rectangle(
+        270, 75, 540, 150, 0x11151b
+    ).setDepth(10);
+
+    levelText = this.add.text(
+        20, 15, 'Nível 1', {
+            fontSize: '23px',
+            color: '#e8c34a'
+        }
+    ).setDepth(11);
+
+    this.add.text(390, 18, 'ALPHA 0.2', {
+        fontSize: '17px',
+        color: '#aaaaaa'
+    }).setDepth(11);
+
+    this.add.rectangle(
+        150, 58, 260, 24, 0x422328
+    ).setDepth(11);
+
+    hpBar = this.add.rectangle(
+        20, 58, 260, 24, 0xb8323e
+    ).setOrigin(0, 0.5).setDepth(12);
+
+    hpText = this.add.text(
+        150, 58, 'HP 100/100',
+        { fontSize: '16px' }
+    ).setOrigin(0.5).setDepth(13);
+
+    this.add.rectangle(
+        150, 90, 260, 18, 0x25344c
+    ).setDepth(11);
+
+    stBar = this.add.rectangle(
+        20, 90, 260, 18, 0x367fc4
+    ).setOrigin(0, 0.5).setDepth(12);
+
+    stText = this.add.text(
+        150, 90, 'ST 20/20',
+        { fontSize: '14px' }
+    ).setOrigin(0.5).setDepth(13);
+
+    this.add.rectangle(
+        150, 120, 260, 10, 0x444444
+    ).setDepth(11);
+
+    xpBar = this.add.rectangle(
+        20, 120, 0, 10, 0xe8c34a
+    ).setOrigin(0, 0.5).setDepth(12);
+
+    xpText = this.add.text(
+        300, 110, 'XP 0/100',
+        { fontSize: '14px' }
+    ).setDepth(13);
+
+    // Área dos controles
+    this.add.rectangle(
+        270, 865, 540, 190, 0x11151b
+    ).setDepth(10);
+
+    // Joystick
+    this.add.circle(
+        115, 860, 70, 0x40454d
+    ).setAlpha(0.8).setDepth(11);
+
+    joystick = this.add.circle(
+        115, 860, 30, 0xa4a9b0
+    ).setDepth(12);
+
+    // Botão de ataque
+    attackButton = this.add.circle(
+        425, 860, 55, 0x963b32
+    ).setDepth(12).setInteractive();
+
+    this.add.text(
+        425, 860, 'ATACAR', {
+            fontSize: '17px',
+            color: '#ffffff'
+        }
+    ).setOrigin(0.5).setDepth(13);
+
+    attackButton.on('pointerdown', () => {
+        attack.call(this);
+    });
+
+    this.input.on('pointerdown', p => {
+        if (
+            Phaser.Math.Distance.Between(
+                p.x, p.y, 115, 860
+            ) < 90 && joyId === null
+        ) {
+            joyId = p.id;
+            moveJoystick(p);
+        }
+    });
+
+    this.input.on('pointermove', p => {
+        if (p.id === joyId && p.isDown) {
+            moveJoystick(p);
+        }
+    });
+
+    this.input.on('pointerup', p => {
+        if (p.id === joyId) {
+            joyId = null;
+            moveX = 0;
+            moveY = 0;
+            joystick.setPosition(115, 860);
+        }
+    });
+
+    cursors = this.input.keyboard.createCursorKeys();
+
+    keys = this.input.keyboard.addKeys(
+        'W,A,S,D,SPACE'
+    );
+}
+
+function moveJoystick(p) {
+    let dx = p.x - 115;
+    let dy = p.y - 860;
+
+    let distance = Math.sqrt(dx * dx + dy * dy);
+    let factor = distance > 45 ? 45 / distance : 1;
+
+    dx *= factor;
+    dy *= factor;
+
+    joystick.setPosition(115 + dx, 860 + dy);
+
+    moveX = dx / 45;
+    moveY = dy / 45;
+}
+
+function attack() {
+
+    if (dead) return;
+
+    let now = this.time.now;
+
+    if (now - lastAttack < 450 || stamina < 4) {
+        return;
+    }
+
+    lastAttack = now;
+    stamina -= 4;
+
+    let slash = this.add.circle(
+        player.x, player.y, 65, 0xffe8a0
+    ).setAlpha(0.35).setDepth(7);
+
+    this.tweens.add({
+        targets: slash,
+        alpha: 0,
+        scale: 1.3,
+        duration: 180,
+        onComplete: () => slash.destroy()
+    });
+
+    if (!enemy.active) return;
+
+    let distance = Phaser.Math.Distance.Between(
+        player.x, player.y, enemy.x, enemy.y
+    );
+
+    if (distance < 100) {
+
+        let damage = 20 + (level - 1) * 5;
+
+        enemyHP -= damage;
+
+        enemy.setTint(0xff5555);
+
+        this.time.delayedCall(150, () => {
+            if (enemy.active) enemy.clearTint();
+        });
+
+        floatingText.call(
+            this, enemy.x, enemy.y - 35,
+            '-' + damage, '#ffdd55'
+        );
+
+        if (enemyHP <= 0) {
+
+            enemy.disableBody(true, true);
+            enemyBar.setVisible(false);
+
+            kills++;
+            xp += 25;
+
+            if (xp >= 100) {
+                xp -= 100;
+                level++;
+                hp = 100;
+                stamina = 20;
+
+                floatingText.call(
+                    this, player.x, player.y - 50,
+                    'LEVEL UP!', '#ffdd55'
+                );
+            }
+
+            this.time.delayedCall(2500, () => {
+
+                if (dead) return;
+
+                enemyHP = 40;
+
+                enemy.enableBody(
+                    true,
+                    Phaser.Math.Between(100, 440),
+                    220,
+                    true,
+                    true
+                );
+
+                enemy.clearTint();
+                enemyBar.setVisible(true);
+            });
+        }
+    }
+}
+
+function floatingText(x, y, message, color) {
+
+    let text = this.add.text(
+        x, y, message, {
+            fontSize: '23px',
+            color: color,
+            stroke: '#000000',
+            strokeThickness: 3
+        }
+    ).setOrigin(0.5).setDepth(20);
+
+    this.tweens.add({
+        targets: text,
+        y: y - 45,
+        alpha: 0,
+        duration: 700,
+        onComplete: () => text.destroy()
+    });
+}
+
+function update(time, delta) {
+
+    if (dead) return;
+
+    let vx = moveX;
+    let vy = moveY;
+
+    if (cursors.left.isDown || keys.A.isDown) vx = -1;
+    if (cursors.right.isDown || keys.D.isDown) vx = 1;
+    if (cursors.up.isDown || keys.W.isDown) vy = -1;
+    if (cursors.down.isDown || keys.S.isDown) vy = 1;
+
+    let movement = new Phaser.Math.Vector2(vx, vy);
+
+    if (movement.length() > 1) movement.normalize();
+
+    player.setVelocity(
+        movement.x * 180,
+        movement.y * 180
+    );
+
+    if (vx !== 0) {
+        facing = vx > 0 ? 1 : -1;
+        player.setFlipX(facing < 0);
+    }
+
+    player.x = Phaser.Math.Clamp(player.x, 65, 475);
+    player.y = Phaser.Math.Clamp(player.y, 185, 745);
+
+    if (Phaser.Input.Keyboard.JustDown(keys.SPACE)) {
+        attack.call(this);
+    }
+
+    stamina = Math.min(
+        20, stamina + delta * 0.004
+    );
+
+    if (enemy.active) {
+
+        let distance = Phaser.Math.Distance.Between(
+            player.x, player.y, enemy.x, enemy.y
+        );
+
+        if (distance < 300 && distance > 48) {
+            this.physics.moveToObject(enemy, player, 85);
+        } else {
+            enemy.setVelocity(0);
+        }
+
+        if (distance < 65 && time - lastDamage > 1000) {
+
+            lastDamage = time;
+            hp = Math.max(0, hp - 8);
+
+            floatingText.call(
+                this, player.x, player.y - 35,
+                '-8', '#ff4444'
+            );
+        }
+
+        enemyBar.setPosition(enemy.x, enemy.y - 40);
+
+        enemyBar.setDisplaySize(
+            55 * Math.max(0, enemyHP / 40), 7
+        );
+    }
+
+    hpBar.setDisplaySize(260 * hp / 100, 24);
+    stBar.setDisplaySize(260 * stamina / 20, 18);
+    xpBar.setDisplaySize(260 * xp / 100, 10);
+
+    hpText.setText('HP ' + hp + '/100');
+    stText.setText('ST ' + Math.floor(stamina) + '/20');
+    levelText.setText('Nível ' + level);
+    xpText.setText('XP ' + xp + '/100');
+
+    if (hp <= 0) {
+
+        dead = true;
+        player.setVelocity(0);
+        enemy.setVelocity(0);
+
+        this.add.rectangle(
+            270, 480, 540, 960, 0x000000
+        ).setAlpha(0.8).setDepth(30);
+
+        this.add.text(
+            270, 380, 'VOCÊ MORREU', {
+                fontSize: '38px',
+                color: '#e34b4b'
+            }
+        ).setOrigin(0.5).setDepth(31);
+
+        this.add.text(
+            270, 440, 'Inimigos derrotados: ' + kills,
+            { fontSize: '20px' }
+        ).setOrigin(0.5).setDepth(31);
+
+        let restart = this.add.text(
+            270, 530, 'RECOMEÇAR', {
+                fontSize: '25px',
+                backgroundColor: '#77552d',
+                padding: { x: 25, y: 15 }
+            }
+        ).setOrigin(0.5)
+         .setDepth(32)
+         .setInteractive();
+
+        restart.on('pointerdown', () => {
+            location.reload();
+        });
+    }
+}
+
+new Phaser.Game(config);
+
+</script>
 </body>
 </html>
