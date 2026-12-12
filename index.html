@@ -1,13 +1,274 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>RPG Alpha 0.3.1</title><style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101014;touch-action:none}#game{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;display:flex;align-items:center;justify-content:center}canvas{display:block;image-rendering:pixelated;touch-action:none}</style><script src="https://cdn.jsdelivr.net/npm/phaser@3.90.0/dist/phaser.min.js"></script></head><body><div id="game"></div><script>
-let p,e,hp=100,st=20,xp=0,level=1,kills=0,eh=100,em=100,phase='chase',until=0,attackAt=0,dodgeUntil=0,dodgeAt=0,regenAt=0,dead=false,joy=null,vec={x:0,y:0},face={x:0,y:-1},dash={x:0,y:-1},target={x:0,y:0},hud,bars,warning,slash,enemyBar,keys,rocks,knob,scene,spawnAt=0;
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>RPG Alpha 0.3.2</title>
+<style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101014;touch-action:none}
+#game{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;display:flex;align-items:center;justify-content:center}
+canvas{display:block;image-rendering:pixelated;touch-action:none}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/phaser@3.90.0/dist/phaser.min.js">
+</script>
+</head>
+<body>
+<div id="game">
+</div><script>
+let p,e,hp=100,st=20,xp=0,level=1,kills=0,eh=75,em=75,phase='chase',until=0,attackAt=0,dodgeUntil=0,dodgeAt=0,regenAt=0,dead=false,joy=null,vec={
+    x:0,y:0
+},face={
+    x:0,y:-1
+},dash={
+    x:0,y:-1
+},target={
+    x:0,y:0
+},hud,bars,warning,slash,enemyBar,keys,rocks,knob,scene,spawnAt=0;
 const clamp=Phaser.Math.Clamp,dist=Phaser.Math.Distance.Between;
-function text(s,x,y,t,size=18,color='#ffffff'){return s.add.text(x,y,t,{fontFamily:'monospace',fontSize:size+'px',color});}
-function sprite(s,key,enemy){let g=s.make.graphics({add:false});g.fillStyle(0x24272b).fillRect(8,34,10,12).fillRect(24,34,10,12);g.fillStyle(enemy?0x648c38:0x9ba8b9).fillRect(6,18,32,20);g.fillStyle(enemy?0x8eb84b:0xd5a77c).fillRect(10,4,24,17);g.fillStyle(enemy?0xc83b32:0x687788).fillRect(8,2,28,5);if(enemy){g.fillStyle(0xff4433).fillRect(14,10,5,4).fillRect(25,10,5,4)}else{g.fillStyle(0xe6e9e9).fillRect(1,10,5,27);g.fillStyle(0xc5a04c).fillRect(0,33,10,5)}g.generateTexture(key,44,48);g.destroy()}
-function create(){scene=this;this.input.addPointer(2);this.add.rectangle(270,465,540,610,0x354c32);this.add.rectangle(270,465,300,600,0x505b38);let g=this.add.graphics();for(let i=0;i<200;i++){g.fillStyle(0x71804a,.35);g.fillRect(Phaser.Math.Between(5,530),Phaser.Math.Between(165,760),3,8)}rocks=[];for(let y=195;y<760;y+=100){for(let x of [38,502]){g.fillStyle(0x674b31).fillRect(x-7,y,14,30);g.fillStyle(0x203e2b).fillCircle(x,y,28);g.fillStyle(0x42643a).fillCircle(x-7,y-7,20);rocks.push({x,y,r:25})}}for(let [x,y] of [[120,330],[420,420],[150,610],[390,680]]){g.fillStyle(0x777d70).fillEllipse(x,y,38,28);rocks.push({x,y,r:19})}sprite(this,'hero',false);sprite(this,'goblin',true);p=this.add.image(270,650,'hero').setDepth(3);e=this.add.image(270,240,'goblin').setDepth(3);warning=this.add.graphics().setDepth(2);slash=this.add.graphics().setDepth(4);enemyBar=this.add.graphics().setDepth(5);hud=text(this,20,14,'',20,'#e8c34a');text(this,390,18,'ALPHA 0.3.1',14,'#aaaaaa');bars=this.add.graphics();this.hpLabel=text(this,24,47,'',15);this.stLabel=text(this,24,77,'',15);this.xpLabel=text(this,24,107,'',15);this.msg=text(this,270,143,'Observe o ataque e esquive!',15,'#e8c34a').setOrigin(.5);this.add.circle(110,860,70,0x393d47);knob=this.add.circle(110,860,29,0xaab1b8);let a=this.add.circle(450,860,51,0x963d32).setInteractive();text(this,450,860,'ATACAR',17).setOrigin(.5);let d=this.add.circle(335,880,40,0x326b91).setInteractive();text(this,335,880,'ESQUIVA',14).setOrigin(.5);a.on('pointerdown',()=>attack(this.time.now));d.on('pointerdown',()=>dodge(this.time.now));this.input.on('pointerdown',q=>{if(q.x<210&&q.y>780&&joy===null){joy=q.id;moveJoy(q)}});this.input.on('pointermove',q=>{if(q.id===joy)moveJoy(q)});const release=q=>{if(q.id===joy){joy=null;vec={x:0,y:0};knob.setPosition(110,860)}};this.input.on('pointerup',release);this.input.on('pointerupoutside',release);this.game.events.on('blur',()=>{joy=null;vec={x:0,y:0};knob.setPosition(110,860)});keys=this.input.keyboard.addKeys('W,A,S,D,UP,DOWN,LEFT,RIGHT,SPACE,SHIFT');}
-function moveJoy(q){let x=q.x-110,y=q.y-860,l=Math.hypot(x,y)||1;vec={x:x/Math.max(55,l),y:y/Math.max(55,l)};knob.setPosition(110+vec.x*55,860+vec.y*55)}
-function move(o,x,y){for(let axis of ['x','y']){let old=o[axis];o[axis]=clamp(old+(axis==='x'?x:y),axis==='x'?18:178,axis==='x'?522:750);if(rocks.some(r=>dist(o.x,o.y,r.x,r.y)<r.r+15))o[axis]=old;let other=o===p?e:p;if(other.visible&&dist(o.x,o.y,other.x,other.y)<30&&dist(o.x,o.y,other.x,other.y)<dist(axis==='x'?old:o.x,axis==='y'?old:o.y,other.x,other.y))o[axis]=old;}}
-function attack(t){if(dead||t<attackAt||t<dodgeUntil)return;attackAt=t+600;let ang=Math.atan2(face.y,face.x);slash.clear().lineStyle(8,0xffe6a0,.9).beginPath().arc(p.x,p.y,65,ang-1.1,ang+1.1).strokePath();scene.time.delayedCall(150,()=>slash.clear());if(e.visible&&dist(p.x,p.y,e.x,e.y)<=76){let dx=e.x-p.x,dy=e.y-p.y;if((dx*face.x+dy*face.y)/(Math.hypot(dx,dy)||1)>.15){eh-=Math.min(40,20+Math.floor((level-1)/2)*2);if(eh<=0){e.setVisible(false);warning.clear();kills++;xp+=25;if(xp>=100){xp-=100;level++;}phase='spawn';spawnAt=t+900;}}}}
-function dodge(t){if(dead||st<5||t<dodgeAt)return;st-=5;regenAt=t+850;dodgeAt=t+850;dodgeUntil=t+260;dash={...face};p.setAlpha(.5)}
-function update(t,delta){if(dead)return;let dt=Math.min(delta,50)/1000;let x=vec.x,y=vec.y;if(keys.A.isDown||keys.LEFT.isDown)x=-1;if(keys.D.isDown||keys.RIGHT.isDown)x=1;if(keys.W.isDown||keys.UP.isDown)y=-1;if(keys.S.isDown||keys.DOWN.isDown)y=1;let l=Math.hypot(x,y);if(l>.1&&t>=dodgeUntil){face={x:x/l,y:y/l};}if(Phaser.Input.Keyboard.JustDown(keys.SPACE))attack(t);if(Phaser.Input.Keyboard.JustDown(keys.SHIFT))dodge(t);if(t<dodgeUntil)move(p,dash.x*430*dt,dash.y*430*dt);else{p.setAlpha(1);move(p,x/Math.max(1,l)*175*dt,y/Math.max(1,l)*175*dt)}if(t>=regenAt)st=Math.min(20,st+5*dt);warning.clear();if(phase==='spawn'&&t>=spawnAt){let spots=[[270,220],[270,730],[90,500],[450,500]].sort((a,b)=>dist(p.x,p.y,b[0],b[1])-dist(p.x,p.y,a[0],a[1]));e.setPosition(...spots[0]).setVisible(true);em=100+Math.floor(kills/4)*10;eh=em;phase='chase'}if(e.visible){let dx=p.x-e.x,dy=p.y-e.y,r=Math.hypot(dx,dy)||1;if(phase==='chase'){if(r<=72){phase='windup';until=t+800;target={x:p.x,y:p.y}}else{let ox=e.x,oy=e.y;move(e,dx/r*100*dt,dy/r*100*dt);if(dist(ox,oy,e.x,e.y)<.2)move(e,-dy/r*100*dt,dx/r*100*dt)}}else if(phase==='windup'){warning.fillStyle(0xff3322,.25).fillCircle(target.x,target.y,43).lineStyle(3,0xff5544).strokeCircle(target.x,target.y,43);if(t>=until){if(dist(p.x,p.y,target.x,target.y)<=53&&t>=dodgeUntil)hp=Math.max(0,hp-15-Math.floor(kills/8));phase='recover';until=t+700;}}else if(phase==='recover'&&t>=until)phase='chase';}enemyBar.clear();if(e.visible){enemyBar.fillStyle(0x333333).fillRect(e.x-28,e.y-37,56,7);enemyBar.fillStyle(0xdd4444).fillRect(e.x-28,e.y-37,56*Math.max(0,eh/em),7)}hud.setText('Nível '+level+'  |  Abates '+kills);bars.clear();for(let [yy,v,c] of [[44,hp/100,0x982f35],[74,st/20,0x367fc4],[104,xp/100,0xc5a04c]]){bars.fillStyle(0x383b43).fillRect(20,yy,260,23);bars.fillStyle(c).fillRect(20,yy,260*v,23)}this.hpLabel.setText('HP '+hp+'/100');this.stLabel.setText('ST '+Math.floor(st)+'/20');this.xpLabel.setText('XP '+xp+'/100');this.msg.setText(phase==='windup'?'PERIGO! Saia da área vermelha':phase==='recover'?'Agora é a sua chance!':'Observe o ataque e esquive!');if(hp<=0){dead=true;this.add.rectangle(270,470,540,960,0x000000,.8).setDepth(10);text(this,270,420,'VOCÊ MORREU',32,'#ff6666').setOrigin(.5).setDepth(11);text(this,270,470,'Abates: '+kills,20).setOrigin(.5).setDepth(11);text(this,270,540,'RECOMEÇAR',24,'#e8c34a').setOrigin(.5).setDepth(11).setInteractive().on('pointerdown',()=>location.reload())}}
-new Phaser.Game({type:Phaser.AUTO,parent:'game',width:540,height:960,backgroundColor:'#11151d',pixelArt:true,scale:{mode:Phaser.Scale.FIT,autoCenter:Phaser.Scale.CENTER_BOTH,width:540,height:960,expandParent:false},scene:{create,update}});
-</script></body></html>
+function text(s,x,y,t,size=18,color='#ffffff'){
+    return s.add.text(x,y,t,{
+        fontFamily:'monospace',fontSize:size+'px',color
+    });
+}
+function sprite(s,key,enemy){
+    let g=s.make.graphics({
+        add:false
+    });
+    g.fillStyle(0x24272b).fillRect(8,34,10,12).fillRect(24,34,10,12);
+    g.fillStyle(enemy?0x648c38:0x9ba8b9).fillRect(6,18,32,20);
+    g.fillStyle(enemy?0x8eb84b:0xd5a77c).fillRect(10,4,24,17);
+    g.fillStyle(enemy?0xc83b32:0x687788).fillRect(8,2,28,5);
+    if(enemy){
+        g.fillStyle(0xff4433).fillRect(14,10,5,4).fillRect(25,10,5,4)
+    }else{
+        g.fillStyle(0xe6e9e9).fillRect(1,10,5,27);
+        g.fillStyle(0xc5a04c).fillRect(0,33,10,5)
+    }g.generateTexture(key,44,48);
+    g.destroy()
+}
+function create(){
+    scene=this;
+    this.input.addPointer(2);
+    this.add.rectangle(270,465,540,610,0x354c32);
+    this.add.rectangle(270,465,300,600,0x505b38);
+    let g=this.add.graphics();
+    for(let i=0;
+    i<200;
+    i++){
+        g.fillStyle(0x71804a,.35);
+        g.fillRect(Phaser.Math.Between(5,530),Phaser.Math.Between(165,760),3,8)
+    }rocks=[];
+    for(let y=195;
+    y<760;
+    y+=100){
+        for(let x of [38,502]){
+            g.fillStyle(0x674b31).fillRect(x-7,y,14,30);
+            g.fillStyle(0x203e2b).fillCircle(x,y,28);
+            g.fillStyle(0x42643a).fillCircle(x-7,y-7,20);
+            rocks.push({
+                x,y,r:25
+            })
+        }
+    }for(let [x,y] of [[120,330],[420,420],[150,610],[390,680]]){
+        g.fillStyle(0x777d70).fillEllipse(x,y,38,28);
+        rocks.push({
+            x,y,r:19
+        })
+    }sprite(this,'hero',false);
+    sprite(this,'goblin',true);
+    p=this.add.image(270,650,'hero').setDepth(3);
+    e=this.add.image(270,240,'goblin').setDepth(3);
+    warning=this.add.graphics().setDepth(2);
+    slash=this.add.graphics().setDepth(4);
+    enemyBar=this.add.graphics().setDepth(5);
+    hud=text(this,20,14,'',20,'#e8c34a');
+    text(this,390,18,'ALPHA 0.3.2',14,'#aaaaaa');
+    bars=this.add.graphics();
+    this.hpLabel=text(this,24,47,'',15);
+    this.stLabel=text(this,24,77,'',15);
+    this.xpLabel=text(this,24,107,'',15);
+    this.msg=text(this,270,143,'Observe o ataque e esquive!',15,'#e8c34a').setOrigin(.5);
+    this.add.circle(110,860,70,0x393d47);
+    knob=this.add.circle(110,860,29,0xaab1b8);
+    let a=this.add.circle(450,860,51,0x963d32).setInteractive();
+    text(this,450,860,'ATACAR',17).setOrigin(.5);
+    let d=this.add.circle(335,880,40,0x326b91).setInteractive();
+    text(this,335,880,'ESQUIVA',14).setOrigin(.5);
+    a.on('pointerdown',()=>attack(this.time.now));
+    d.on('pointerdown',()=>dodge(this.time.now));
+    this.input.on('pointerdown',q=>{
+        if(q.x<210&&q.y>780&&joy===null){
+            joy=q.id;
+            moveJoy(q)
+        }
+    });
+    this.input.on('pointermove',q=>{
+        if(q.id===joy)moveJoy(q)
+    });
+    const release=q=>{
+        if(q.id===joy){
+            joy=null;
+            vec={
+                x:0,y:0
+            };
+            knob.setPosition(110,860)
+        }
+    };
+    this.input.on('pointerup',release);
+    this.input.on('pointerupoutside',release);
+    this.input.on('gameout',()=>{
+        joy=null;
+        vec={
+            x:0,y:0
+        };
+        knob.setPosition(110,860)
+    });
+    this.game.events.on('blur',()=>{
+        joy=null;
+        vec={
+            x:0,y:0
+        };
+        knob.setPosition(110,860)
+    });
+    keys=this.input.keyboard.addKeys('W,A,S,D,UP,DOWN,LEFT,RIGHT,SPACE,SHIFT');
+}
+function moveJoy(q){
+    let x=q.x-110,y=q.y-860,l=Math.hypot(x,y)||1;
+    vec={
+        x:x/Math.max(55,l),y:y/Math.max(55,l)
+    };
+    knob.setPosition(110+vec.x*55,860+vec.y*55)
+}
+// Only scenery blocks movement;
+// Enemies never trap the hero.
+function move(o,x,y){
+    for(const axis of ['x','y']){
+        const old=o[axis];
+        const before=rocks.map(r=>dist(o.x,o.y,r.x,r.y));
+        o[axis]=clamp(old+(axis==='x'?x:y),axis==='x'?18:178,axis==='x'?522:750);
+        if(rocks.some((r,i)=>dist(o.x,o.y,r.x,r.y)<r.r+15 && dist(o.x,o.y,r.x,r.y)<before[i])) o[axis]=old;
+    }
+}
+function attack(t){
+    if(dead||t<attackAt||t<dodgeUntil)return;
+    attackAt=t+500;
+    if(e.visible&&dist(p.x,p.y,e.x,e.y)<=76){
+        const dx=e.x-p.x,dy=e.y-p.y,r=Math.hypot(dx,dy);
+        if(r>0)face={
+            x:dx/r,y:dy/r
+        };
+    }let ang=Math.atan2(face.y,face.x);
+    slash.clear().lineStyle(8,0xffe6a0,.9).beginPath().arc(p.x,p.y,65,ang-1.1,ang+1.1).strokePath();
+    scene.time.delayedCall(150,()=>slash.clear());
+    if(e.visible&&dist(p.x,p.y,e.x,e.y)<=76){
+        let dx=e.x-p.x,dy=e.y-p.y;
+        if((dx*face.x+dy*face.y)/(Math.hypot(dx,dy)||1)>=0){
+            eh-=Math.min(45,25+Math.floor((level-1)/2)*2);
+            if(eh<=0){
+                e.setVisible(false);
+                warning.clear();
+                kills++;
+                xp+=35;
+                if(xp>=100){
+                    xp-=100;
+                    level++;
+                }phase='spawn';
+                spawnAt=t+900;
+            }
+        }
+    }
+}
+function dodge(t){
+    if(dead||st<4||t<dodgeAt)return;
+    st-=4;
+    regenAt=t+850;
+    dodgeAt=t+850;
+    dodgeUntil=t+400;
+    dash=Math.hypot(vec.x,vec.y)>.15?{
+        x:vec.x/Math.hypot(vec.x,vec.y),y:vec.y/Math.hypot(vec.x,vec.y)
+    }:{
+        ...face
+    };
+    p.setAlpha(.5)
+}
+function update(t,delta){
+    if(dead)return;
+    let dt=Math.min(delta,50)/1000;
+    let x=vec.x,y=vec.y;
+    if(keys.A.isDown||keys.LEFT.isDown)x=-1;
+    if(keys.D.isDown||keys.RIGHT.isDown)x=1;
+    if(keys.W.isDown||keys.UP.isDown)y=-1;
+    if(keys.S.isDown||keys.DOWN.isDown)y=1;
+    let l=Math.hypot(x,y);
+    if(l>.1&&t>=dodgeUntil){
+        face={
+            x:x/l,y:y/l
+        };
+    }if(Phaser.Input.Keyboard.JustDown(keys.SPACE))attack(t);
+    if(Phaser.Input.Keyboard.JustDown(keys.SHIFT))dodge(t);
+    if(t<dodgeUntil)move(p,dash.x*330*dt,dash.y*330*dt);
+    else{
+        p.setAlpha(1);
+        move(p,x/Math.max(1,l)*175*dt,y/Math.max(1,l)*175*dt)
+    }if(t>=regenAt)st=Math.min(20,st+5*dt);
+    warning.clear();
+    if(phase==='spawn'&&t>=spawnAt){
+        let spots=[[270,220],[270,730],[90,500],[450,500]].sort((a,b)=>dist(p.x,p.y,b[0],b[1])-dist(p.x,p.y,a[0],a[1]));
+        e.setPosition(...spots[0]).setVisible(true);
+        em=75+Math.floor(kills/3)*8;
+        eh=em;
+        phase='chase'
+    }if(e.visible){
+        let dx=p.x-e.x,dy=p.y-e.y,r=Math.hypot(dx,dy)||1;
+        if(phase==='chase'){
+            if(r<=64){
+                phase='windup';
+                until=t+1200;
+                target={
+                    x:p.x,y:p.y
+                }
+            }else{
+                let ox=e.x,oy=e.y;
+                move(e,dx/r*100*dt,dy/r*100*dt);
+                if(dist(ox,oy,e.x,e.y)<.2)move(e,-dy/r*100*dt,dx/r*100*dt)
+            }
+        }else if(phase==='windup'){
+            warning.fillStyle(0xff3322,.25).fillCircle(target.x,target.y,53).lineStyle(3,0xff5544).strokeCircle(target.x,target.y,53);
+            warning.fillStyle(0xff3322,.35).fillCircle(target.x,target.y,53*clamp(1-(until-t)/1200,0,1));
+            if(t>=until){
+                if(dist(p.x,p.y,target.x,target.y)<=53&&t>=dodgeUntil)hp=Math.max(0,hp-10-Math.floor(kills/8));
+                phase='recover';
+                until=t+1500;
+            }
+        }else if(phase==='recover'&&t>=until)phase='chase';
+    }enemyBar.clear();
+    if(e.visible){
+        enemyBar.fillStyle(0x333333).fillRect(e.x-28,e.y-37,56,7);
+        enemyBar.fillStyle(0xdd4444).fillRect(e.x-28,e.y-37,56*Math.max(0,eh/em),7)
+    }hud.setText('Nível '+level+'  |  Abates '+kills);
+    bars.clear();
+    for(let [yy,v,c] of [[44,hp/100,0x982f35],[74,st/20,0x367fc4],[104,xp/100,0xc5a04c]]){
+        bars.fillStyle(0x383b43).fillRect(20,yy,260,23);
+        bars.fillStyle(c).fillRect(20,yy,260*v,23)
+    }this.hpLabel.setText('HP '+hp+'/100');
+    this.stLabel.setText('ST '+Math.floor(st)+'/20');
+    this.xpLabel.setText('XP '+xp+'/100');
+    this.msg.setText(phase==='windup'?'PERIGO! Saia da área vermelha':phase==='recover'?'Agora é a sua chance!':'Observe o ataque e esquive!');
+    if(hp<=0){
+        dead=true;
+        this.add.rectangle(270,470,540,960,0x000000,.8).setDepth(10);
+        text(this,270,420,'VOCÊ MORREU',32,'#ff6666').setOrigin(.5).setDepth(11);
+        text(this,270,470,'Abates: '+kills,20).setOrigin(.5).setDepth(11);
+        text(this,270,540,'RECOMEÇAR',24,'#e8c34a').setOrigin(.5).setDepth(11).setInteractive().on('pointerdown',()=>location.reload())
+    }
+}
+new Phaser.Game({
+    type:Phaser.AUTO,parent:'game',width:540,height:960,backgroundColor:'#11151d',pixelArt:true,scale:{
+        mode:Phaser.Scale.FIT,autoCenter:Phaser.Scale.CENTER_BOTH,width:540,height:960,expandParent:false
+    },scene:{
+        create,update
+    }
+});
+</script>
+</body>
+</html>
