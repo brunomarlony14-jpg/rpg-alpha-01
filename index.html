@@ -1,0 +1,122 @@
+ <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>RPG - Alpha 0.1</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            touch-action: none;
+        }
+
+        body {
+            margin: 0;
+            background: #101014;
+            color: white;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100dvh;
+        }
+
+        #game {
+            width: 100%;
+            height: 100%;
+            max-width: 540px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        canvas {
+            image-rendering: pixelated;
+        }
+    </style>
+
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.90.0/dist/phaser.min.js"></script>
+</head>
+
+<body>
+
+<div id="game"></div>
+
+<script>
+    const config = {
+        type: Phaser.AUTO,
+        parent: 'game',
+        width: 540,
+        height: 960,
+        backgroundColor: '#171923',
+        pixelArt: true,
+
+        scale: {
+            mode: Phaser.Scale.FIT,
+            autoCenter: Phaser.Scale.CENTER_BOTH
+        },
+
+        physics: {
+            default: 'arcade',
+            arcade: {
+                gravity: { y: 1000 },
+                debug: false
+            }
+        },
+
+        scene: {
+            create: create
+        }
+    };
+
+    function create() {
+        this.add.text(270, 350,
+            'RPG MEDIEVAL', {
+                fontSize: '36px',
+                color: '#e8c34a'
+            }).setOrigin(0.5);
+
+        this.add.text(270, 410,
+            'ALPHA 0.1', {
+                fontSize: '26px',
+                color: '#ffffff'
+            }).setOrigin(0.5);
+
+        this.add.text(270, 460,
+            'Campo de Testes', {
+                fontSize: '20px',
+                color: '#aaaaaa'
+            }).setOrigin(0.5);
+
+        this.add.text(30, 40,
+            'Nível 1', {
+                fontSize: '20px'
+            });
+
+        this.add.rectangle(
+            150, 90, 240, 22, 0x982f35
+        );
+
+        this.add.rectangle(
+            150, 125, 240, 16, 0x367fc4
+        );
+
+        this.add.text(150, 90,
+            'HP 100/100', {
+                fontSize: '15px'
+            }).setOrigin(0.5);
+
+        this.add.text(150, 125,
+            'ST 20/20', {
+                fontSize: '13px'
+            }).setOrigin(0.5);
+    }
+
+    new Phaser.Game(config);
+</script>
+
+</body>
+</html>
