@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>RPG Alpha 0.3.2</title>
+<title>RPG Alpha 0.3.3b</title>
 <style>
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101014;touch-action:none}
 #game{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;display:flex;align-items:center;justify-content:center}
@@ -46,6 +46,15 @@ function sprite(s,key,enemy){
     }g.generateTexture(key,44,48);
     g.destroy()
 }
+const specs={idle:[4,6,-1],walk:[6,12,-1],attack:[6,12,0],dodge:[6,15,0],hurt:[6,20,0],death:[6,4,0]};
+let actionUntil=0, hurtUntil=0, actionDir='up';
+function direction(v){return Math.abs(v.x)>Math.abs(v.y)?(v.x<0?'left':'right'):(v.y<0?'up':'down');}
+function preload(){for(const name of Object.keys(specs))this.load.spritesheet(name,'assets/player/'+name+'.png',{frameWidth:64,frameHeight:64});}
+function registerAnimations(s){for(const [name,[count,rate,repeat]] of Object.entries(specs)){
+ const dirs=name==='death'?['down','right','left','up']:['down','left','right','up'];
+ dirs.forEach((dir,row)=>s.anims.create({key:name+'-'+dir,frames:s.anims.generateFrameNumbers(name,{start:row*count,end:row*count+count-1}),frameRate:rate,repeat}));
+}}
+function animate(name,dir){const key=name+'-'+dir;if(p.anims.currentAnim?.key!==key)p.play(key);}
 function create(){
     scene=this;
     this.input.addPointer(2);
@@ -74,15 +83,16 @@ function create(){
         rocks.push({
             x,y,r:19
         })
-    }sprite(this,'hero',false);
+    }registerAnimations(this);
     sprite(this,'goblin',true);
-    p=this.add.image(270,650,'hero').setDepth(3);
+    p=this.add.sprite(270,650,'idle',12).setDepth(3);
+    animate('idle','up');
     e=this.add.image(270,240,'goblin').setDepth(3);
     warning=this.add.graphics().setDepth(2);
     slash=this.add.graphics().setDepth(4);
     enemyBar=this.add.graphics().setDepth(5);
     hud=text(this,20,14,'',20,'#e8c34a');
-    text(this,390,18,'ALPHA 0.3.2',14,'#aaaaaa');
+    text(this,390,18,'ALPHA 0.3.3b',14,'#aaaaaa');
     bars=this.add.graphics();
     this.hpLabel=text(this,24,47,'',15);
     this.stLabel=text(this,24,77,'',15);
@@ -157,7 +167,8 @@ function attack(t){
         if(r>0)face={
             x:dx/r,y:dy/r
         };
-    }let ang=Math.atan2(face.y,face.x);
+    }actionDir=direction(face); actionUntil=t+500; animate('attack',actionDir);
+    let ang=Math.atan2(face.y,face.x);
     slash.clear().lineStyle(8,0xffe6a0,.9).beginPath().arc(p.x,p.y,65,ang-1.1,ang+1.1).strokePath();
     scene.time.delayedCall(150,()=>slash.clear());
     if(e.visible&&dist(p.x,p.y,e.x,e.y)<=76){
@@ -189,7 +200,7 @@ function dodge(t){
     }:{
         ...face
     };
-    p.setAlpha(.5)
+    actionUntil=0; hurtUntil=0; actionDir=direction(dash); animate('dodge',actionDir);
 }
 function update(t,delta){
     if(dead)return;
@@ -200,17 +211,17 @@ function update(t,delta){
     if(keys.W.isDown||keys.UP.isDown)y=-1;
     if(keys.S.isDown||keys.DOWN.isDown)y=1;
     let l=Math.hypot(x,y);
-    if(l>.1&&t>=dodgeUntil){
+    if(l>.1&&t>=dodgeUntil&&t>=actionUntil&&t>=hurtUntil){
         face={
             x:x/l,y:y/l
         };
     }if(Phaser.Input.Keyboard.JustDown(keys.SPACE))attack(t);
     if(Phaser.Input.Keyboard.JustDown(keys.SHIFT))dodge(t);
-    if(t<dodgeUntil)move(p,dash.x*330*dt,dash.y*330*dt);
+    if(t<dodgeUntil){animate('dodge',direction(dash));move(p,dash.x*330*dt,dash.y*330*dt);}
     else{
         p.setAlpha(1);
         move(p,x/Math.max(1,l)*175*dt,y/Math.max(1,l)*175*dt)
-    }if(t>=regenAt)st=Math.min(20,st+5*dt);
+    }if(t>=dodgeUntil){if(t<hurtUntil)animate('hurt',actionDir);else if(t<actionUntil)animate('attack',actionDir);else animate(l>.1?'walk':'idle',direction(face));}if(t>=regenAt)st=Math.min(20,st+5*dt);
     warning.clear();
     if(phase==='spawn'&&t>=spawnAt){
         let spots=[[270,220],[270,730],[90,500],[450,500]].sort((a,b)=>dist(p.x,p.y,b[0],b[1])-dist(p.x,p.y,a[0],a[1]));
@@ -236,7 +247,7 @@ function update(t,delta){
             warning.fillStyle(0xff3322,.25).fillCircle(target.x,target.y,53).lineStyle(3,0xff5544).strokeCircle(target.x,target.y,53);
             warning.fillStyle(0xff3322,.35).fillCircle(target.x,target.y,53*clamp(1-(until-t)/1200,0,1));
             if(t>=until){
-                if(dist(p.x,p.y,target.x,target.y)<=53&&t>=dodgeUntil)hp=Math.max(0,hp-10-Math.floor(kills/8));
+                if(dist(p.x,p.y,target.x,target.y)<=53&&t>=dodgeUntil){hp=Math.max(0,hp-10-Math.floor(kills/8));actionUntil=0;hurtUntil=t+300;actionDir=direction(face);animate('hurt',actionDir);}
                 phase='recover';
                 until=t+1500;
             }
@@ -256,17 +267,22 @@ function update(t,delta){
     this.msg.setText(phase==='windup'?'PERIGO! Saia da área vermelha':phase==='recover'?'Agora é a sua chance!':'Observe o ataque e esquive!');
     if(hp<=0){
         dead=true;
+        warning.clear();slash.clear();p.setAlpha(1);
+        const deathDir=direction({x:e.x-p.x,y:e.y-p.y});
+        animate('death',deathDir);
+        this.time.delayedCall(1600,()=>{
         this.add.rectangle(270,470,540,960,0x000000,.8).setDepth(10);
         text(this,270,420,'VOCÊ MORREU',32,'#ff6666').setOrigin(.5).setDepth(11);
         text(this,270,470,'Abates: '+kills,20).setOrigin(.5).setDepth(11);
-        text(this,270,540,'RECOMEÇAR',24,'#e8c34a').setOrigin(.5).setDepth(11).setInteractive().on('pointerdown',()=>location.reload())
+        text(this,270,540,'RECOMEÇAR',24,'#e8c34a').setOrigin(.5).setDepth(11).setInteractive().on('pointerdown',()=>location.reload());
+        });
     }
 }
 new Phaser.Game({
     type:Phaser.AUTO,parent:'game',width:540,height:960,backgroundColor:'#11151d',pixelArt:true,scale:{
         mode:Phaser.Scale.FIT,autoCenter:Phaser.Scale.CENTER_BOTH,width:540,height:960,expandParent:false
     },scene:{
-        create,update
+        preload,create,update
     }
 });
 </script>
