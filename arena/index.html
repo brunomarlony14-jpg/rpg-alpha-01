@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Torre do Apocalipse V0.3.4</title>
+<title>Torre do Apocalipse V0.3.4a</title>
 <style>
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101014;touch-action:none}
 #game{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;display:flex;align-items:center;justify-content:center}
@@ -58,10 +58,21 @@ function registerAnimations(s){for(const [name,[count,rate,repeat]] of Object.en
 }}
 function animate(name,dir){const key=name+'-'+dir;if(p.anims.currentAnim?.key!==key){p.play(key);p.anims.timeScale=name==='attack'?1.45:name==='dodge'?1.85:1;}}
 let mana=100,specialAt=0,casts=[],skillFx,skillLabel,manaLabel,skillButton;
+function refreshSkillButtons(t){
+ manaLabel.setText('MP '+Math.floor(mana)+'/100');
+ for(const [button,label,name,cost,ready,color] of [[skillButton,skillLabel,'ESP',20,specialAt,0x8c672d],[ultimateControl,ultimateLabel,'SUP',60,ultimateAt,0x68458c]]){
+  const cd=Math.max(0,ready-t), low=mana<cost;
+  const enabled=!dead&&!cd&&!low;
+  label.setText(cd?(low?Math.ceil(cd/1000)+'s\nSEM MP':Math.ceil(cd/1000)+'s'):(low?'SEM MP\n'+cost+' MP':name));
+  label.setFontSize(low?10:14).setColor(low?'#9ecaff':'#ffffff');
+  button.setFillStyle(low?0x263244:cd?0x44444d:color);
+  if(button.input)button.input.enabled=enabled;
+ }
+}
 function special(t){
  if(dead||document.getElementById('towerStart')||t<specialAt||t<attackAt||t<dodgeUntil||t<hurtUntil||mana<20)return;
  const n=Math.hypot(vec.x,vec.y); if(n>.15)face={x:vec.x/n,y:vec.y/n};
- mana-=20;specialAt=t+8000;attackAt=t+650;actionUntil=t+650;actionDir=direction(face);
+ mana-=20;specialAt=t+8000;refreshSkillButtons(t);attackAt=t+650;actionUntil=t+650;actionDir=direction(face);
  p.play('attack-'+actionDir);p.anims.timeScale=1.45;
  const cast={x:p.x,y:p.y,dx:face.x,dy:face.y,start:t,hit:new Set(),damage:Math.round(2.4*Math.min(45,25+Math.floor((level-1)/2)*2))};
  casts.push(cast);
@@ -71,12 +82,12 @@ let ultimateAt=0,ultimateLabel,ultimateControl,bladeCasts=[];
 function ultimate(t){
  if(dead||document.getElementById('towerStart')||t<ultimateAt||t<attackAt||t<dodgeUntil||t<hurtUntil||mana<60)return;
  const n=Math.hypot(vec.x,vec.y);if(n>.15)face={x:vec.x/n,y:vec.y/n};
- mana-=60;ultimateAt=t+30000;attackAt=t+650;actionUntil=t+650;actionDir=direction(face);
+ mana-=60;ultimateAt=t+30000;refreshSkillButtons(t);attackAt=t+650;actionUntil=t+650;actionDir=direction(face);
  p.play('attack-'+actionDir);p.anims.timeScale=1.45;
  bladeCasts.push({x:p.x,y:p.y,dx:face.x,dy:face.y,start:t,hit:new Set(),damage:6*Math.min(45,25+Math.floor((level-1)/2)*2)});
 }
 function bladeUpdate(t){
- const cd=Math.max(0,ultimateAt-t);ultimateLabel.setText(cd?Math.ceil(cd/1000)+'s':'SUP');ultimateControl.setFillStyle(cd||mana<60?0x51445d:0x68458c);
+
  bladeCasts=bladeCasts.filter(c=>t-c.start<1100);
  for(const c of bladeCasts){
  const age=t-c.start,ux=c.dx,uy=c.dy,vx=-uy,vy=ux;
@@ -94,8 +105,7 @@ function bladeUpdate(t){
 }
 function skillUpdate(t,dt){
  mana=Math.min(100,mana+2*dt);skillFx.clear();
- manaLabel.setText('MP '+Math.floor(mana)+'/100');
- let cd=Math.max(0,specialAt-t);skillLabel.setText(cd?Math.ceil(cd/1000)+'s':'ESP');skillButton.setFillStyle(cd||mana<20?0x514838:0x8c672d);
+ refreshSkillButtons(t);
  casts=casts.filter(c=>t-c.start<750);
  for(const c of casts){let age=t-c.start;if(age<250)continue;let travel=Math.min(150,(age-250)*.30),x=c.x+c.dx*(35+travel),y=c.y+c.dy*(35+travel),a=Math.max(0,1-travel/170);
  let ux=c.dx,uy=c.dy,vx=-uy,vy=ux;
@@ -121,7 +131,7 @@ function create(){
     slash=this.add.graphics().setDepth(4);
     enemyBar=this.add.graphics().setDepth(5);
     hud=text(this,20,14,'',20,'#e8c34a');
-    text(this,390,18,'TORRE V0.3.4',14,'#aaaaaa'); waveLabel=text(this,20,158,'',13,'#ffffff');
+    text(this,390,18,'TORRE V0.3.4a',14,'#aaaaaa'); waveLabel=text(this,20,158,'',13,'#ffffff');
     bars=this.add.graphics();
     this.hpLabel=text(this,24,47,'',15);
     this.stLabel=text(this,24,77,'',15);
@@ -141,6 +151,7 @@ function create(){
     skillLabel=text(this,450,775,'ESP',14).setOrigin(.5);
     const ultimateButton=ultimateControl=this.add.circle(365,775,32,0x68458c).setInteractive();
     ultimateLabel=text(this,365,775,'SUP',14).setOrigin(.5);
+    skillLabel.setAlign('center');ultimateLabel.setAlign('center');refreshSkillButtons(this.time.now);
     specialButton.on('pointerdown',()=>special(this.time.now));
     ultimateButton.on('pointerdown',()=>ultimate(this.time.now));
     a.on('pointerdown',()=>attack(this.time.now));
@@ -337,7 +348,7 @@ function update(t,delta){
      bladeUpdate(t);
     if(tower)towerUpdate(t,dt);
     if(hp<=0){
-        dead=true;
+        dead=true;refreshSkillButtons(t);
         warning.clear();slash.clear();skillFx.clear();casts=[];bladeCasts=[];p.setAlpha(1);
         const deathDir=direction({x:e.x-p.x,y:e.y-p.y});
         animate('death',deathDir);
