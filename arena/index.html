@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Torre do Apocalipse V0.3.1</title>
+<title>Torre do Apocalipse V0.3.2</title>
 <style>
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101014;touch-action:none}
 #game{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;display:flex;align-items:center;justify-content:center}
@@ -57,6 +57,29 @@ function registerAnimations(s){for(const [name,[count,rate,repeat]] of Object.en
  dirs.forEach((dir,row)=>s.anims.create({key:name+'-'+dir,frames:s.anims.generateFrameNumbers(name,{start:row*count,end:row*count+count-1}),frameRate:rate,repeat}));
 }}
 function animate(name,dir){const key=name+'-'+dir;if(p.anims.currentAnim?.key!==key){p.play(key);p.anims.timeScale=name==='attack'?1.45:name==='dodge'?1.85:1;}}
+let mana=100,specialAt=0,casts=[],skillFx,skillLabel,manaLabel,skillButton;
+function special(t){
+ if(dead||document.getElementById('towerStart')||t<specialAt||t<attackAt||t<dodgeUntil||t<hurtUntil||mana<20)return;
+ const n=Math.hypot(vec.x,vec.y); if(n>.15)face={x:vec.x/n,y:vec.y/n};
+ mana-=20;specialAt=t+8000;attackAt=t+650;actionUntil=t+650;actionDir=direction(face);
+ p.play('attack-'+actionDir);p.anims.timeScale=1.45;
+ const cast={x:p.x,y:p.y,dx:face.x,dy:face.y,start:t,hit:new Set(),damage:Math.round(2.4*Math.min(45,25+Math.floor((level-1)/2)*2))};
+ casts.push(cast);
+ scene.time.delayedCall(250,()=>{if(!dead&&actionUntil>scene.time.now&&scene.time.now>=dodgeUntil&&scene.time.now>=hurtUntil)p.play('attack-'+actionDir);});
+}
+function skillUpdate(t,dt){
+ mana=Math.min(100,mana+2*dt);skillFx.clear();
+ manaLabel.setText('MP '+Math.floor(mana)+'/100');
+ let cd=Math.max(0,specialAt-t);skillLabel.setText(cd?Math.ceil(cd/1000)+'s':'ESP');skillButton.setFillStyle(cd||mana<20?0x514838:0x8c672d);
+ casts=casts.filter(c=>t-c.start<750);
+ for(const c of casts){let age=t-c.start;if(age<250)continue;let travel=Math.min(150,(age-250)*.30),x=c.x+c.dx*(35+travel),y=c.y+c.dy*(35+travel),a=Math.max(0,1-travel/170);
+ let ux=c.dx,uy=c.dy,vx=-uy,vy=ux;
+ for(const sign of [-1,1]){skillFx.lineStyle(12,0xffad32,a*.45).beginPath().moveTo(x-ux*30-vx*30*sign,y-uy*30-vy*30*sign).lineTo(x+ux*30+vx*30*sign,y+uy*30+vy*30*sign).strokePath();skillFx.lineStyle(4,0xfff2b0,a).beginPath().moveTo(x-ux*30-vx*30*sign,y-uy*30-vy*30*sign).lineTo(x+ux*30+vx*30*sign,y+uy*30+vy*30*sign).strokePath();}
+ const hit=o=>{let dx=o.x-c.x,dy=o.y-c.y,f=dx*ux+dy*uy;return f>=0&&f<=220&&Math.abs(dx*vx+dy*vy)<=48&&Math.abs(f-35-travel)<=45&&!c.hit.has(o);};
+ if(tower){for(const m of mobs){let o=m.sprite;if(m.hp<=0||!hit(o))continue;c.hit.add(o);m.hp-=c.damage;if(m.hp<=0){m.phase='dead';mobAnim(m,'death');kills++;xp+=35;if(xp>=100){xp-=100;level++;}saveRecord();scene.time.delayedCall(800,()=>o.setVisible(false));}else{m.hurt=t+180;mobAnim(m,'hurt');}}}
+ else if(!manual&&e.visible&&phase!=='spawn'&&hit(e)){c.hit.add(e);eh-=c.damage;if(eh<=0){ga('death');ghurt=0;kills++;xp+=35;if(xp>=100){xp-=100;level++;}phase='spawn';spawnAt=t+1100;}else{ghurt=t+180;ga('hurt');}}
+ }
+}
 function create(){
     scene=this;
     this.input.addPointer(2);
@@ -73,7 +96,7 @@ function create(){
     slash=this.add.graphics().setDepth(4);
     enemyBar=this.add.graphics().setDepth(5);
     hud=text(this,20,14,'',20,'#e8c34a');
-    text(this,390,18,'TORRE V0.3.1',14,'#aaaaaa'); waveLabel=text(this,20,158,'',13,'#ffffff');
+    text(this,390,18,'TORRE V0.3.2',14,'#aaaaaa'); waveLabel=text(this,20,158,'',13,'#ffffff');
     bars=this.add.graphics();
     this.hpLabel=text(this,24,47,'',15);
     this.stLabel=text(this,24,77,'',15);
@@ -88,11 +111,12 @@ function create(){
     const skillNotice=text(this,270,925,'',14,'#e8c34a').setOrigin(.5);
     let noticeTimer;
     const previewSkill=(name)=>{if(dead||document.getElementById('towerStart'))return;skillNotice.setText(name+' — teste de controle');if(noticeTimer)noticeTimer.remove();noticeTimer=this.time.delayedCall(1000,()=>skillNotice.setText(''));};
-    const specialButton=this.add.circle(450,775,32,0x8c672d).setInteractive();
-    text(this,450,775,'ESP',14).setOrigin(.5);
+    skillFx=this.add.graphics().setDepth(4);manaLabel=text(this,300,77,'MP 100/100',15,'#79caff');
+    const specialButton=skillButton=this.add.circle(450,775,32,0x8c672d).setInteractive();
+    skillLabel=text(this,450,775,'ESP',14).setOrigin(.5);
     const ultimateButton=this.add.circle(365,775,32,0x68458c).setInteractive();
     text(this,365,775,'SUP',14).setOrigin(.5);
-    specialButton.on('pointerdown',()=>previewSkill('Especial'));
+    specialButton.on('pointerdown',()=>special(this.time.now));
     ultimateButton.on('pointerdown',()=>previewSkill('Supremo'));
     a.on('pointerdown',()=>attack(this.time.now));
     d.on('pointerdown',()=>dodge(this.time.now));
@@ -164,13 +188,8 @@ function ga(n,d=gd){const k='g'+n+'-'+d;if(e.anims.currentAnim?.key!==k)e.play(k
 function attack(t){
     if(dead||document.getElementById("towerStart")||t<attackAt||t<dodgeUntil)return;
     attackAt=t+450;
-    let aim=tower?mobs.filter(m=>m.hp>0).sort((a,b)=>dist(p.x,p.y,a.sprite.x,a.sprite.y)-dist(p.x,p.y,b.sprite.x,b.sprite.y))[0]?.sprite:e;
-    if(aim?.visible&&dist(p.x,p.y,aim.x,aim.y)<=76){
-        const dx=aim.x-p.x,dy=aim.y-p.y,r=Math.hypot(dx,dy);
-        if(r>0)face={
-            x:dx/r,y:dy/r
-        };
-    }actionDir=direction(face); actionUntil=t+350; animate('attack',actionDir);p.anims.timeScale=1.45;
+    const n=Math.hypot(vec.x,vec.y);if(n>.15)face={x:vec.x/n,y:vec.y/n};
+    actionDir=direction(face); actionUntil=t+350; animate('attack',actionDir);p.anims.timeScale=1.45;
     let ang=Math.atan2(face.y,face.x);
     slash.clear().lineStyle(8,0xffe6a0,.9).beginPath().arc(p.x,p.y,65,ang-1.1,ang+1.1).strokePath();
     scene.time.delayedCall(150,()=>slash.clear());
@@ -274,10 +293,11 @@ function update(t,delta){
     this.stLabel.setText('ST '+Math.floor(st)+'/20');
     this.xpLabel.setText('XP '+xp+'/100');
     this.msg.setText(phase==='windup'?'PERIGO! Saia da área vermelha':phase==='recover'?'Agora é a sua chance!':'Observe o ataque e esquive!');
+    skillUpdate(t,dt);
     if(tower)towerUpdate(t,dt);
     if(hp<=0){
         dead=true;
-        warning.clear();slash.clear();p.setAlpha(1);
+        warning.clear();slash.clear();skillFx.clear();casts=[];p.setAlpha(1);
         const deathDir=direction({x:e.x-p.x,y:e.y-p.y});
         animate('death',deathDir);
         this.time.delayedCall(1600,()=>{
