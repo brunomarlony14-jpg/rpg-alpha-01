@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Torre do Apocalipse V0.3.3</title>
+<title>Torre do Apocalipse V0.3.4</title>
 <style>
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101014;touch-action:none}
 #game{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;display:flex;align-items:center;justify-content:center}
@@ -87,8 +87,8 @@ function bladeUpdate(t){
  skillFx.fillStyle(0xffdc76,a).fillTriangle(x+ux*23,y+uy*23,x-ux*17+vx*7,y-uy*17+vy*7,x-ux*17-vx*7,y-uy*17-vy*7);
  skillFx.lineStyle(2,0xffffff,a).beginPath().moveTo(x-ux*15,y-uy*15).lineTo(x+ux*20,y+uy*20).strokePath();
  const hit=o=>!c.hit.has(o)&&c.hit.size<5&&dist(o.x,o.y,x,y)<35;
- if(tower){for(const m of mobs){const o=m.sprite;if(m.hp<=0||!hit(o))continue;c.hit.add(o);m.hp-=c.damage;if(m.hp<=0){m.phase='dead';mobAnim(m,'death');kills++;xp+=35;if(xp>=100){xp-=100;level++;}saveRecord();scene.time.delayedCall(800,()=>{if(o.scene)o.setVisible(false);});}else{m.hurt=t+180;mobAnim(m,'hurt');}}}
- else if(!manual&&e.visible&&phase!=='spawn'&&hit(e)){c.hit.add(e);eh-=c.damage;if(eh<=0){ga('death');ghurt=0;kills++;xp+=35;if(xp>=100){xp-=100;level++;}phase='spawn';spawnAt=t+1100;}else{ghurt=t+180;ga('hurt');}}
+ if(tower){for(const m of mobs){const o=m.sprite;if(m.hp<=0||!hit(o))continue;c.hit.add(o);m.hp-=c.damage;if(m.hp<=0){m.phase='dead';mobAnim(m,'death');kills++;xp+=10;if(xp>=100){xp-=100;level++;}saveRecord();scene.time.delayedCall(800,()=>{if(o.scene)o.setVisible(false);});}else{m.hurt=t+180;mobAnim(m,'hurt');}}}
+ else if(!manual&&e.visible&&phase!=='spawn'&&hit(e)){c.hit.add(e);eh-=c.damage;if(eh<=0){ga('death');ghurt=0;kills++;xp+=10;if(xp>=100){xp-=100;level++;}phase='spawn';spawnAt=t+1100;}else{ghurt=t+180;ga('hurt');}}
  }
  }
 }
@@ -101,8 +101,8 @@ function skillUpdate(t,dt){
  let ux=c.dx,uy=c.dy,vx=-uy,vy=ux;
  for(const sign of [-1,1]){skillFx.lineStyle(12,0xffad32,a*.45).beginPath().moveTo(x-ux*30-vx*30*sign,y-uy*30-vy*30*sign).lineTo(x+ux*30+vx*30*sign,y+uy*30+vy*30*sign).strokePath();skillFx.lineStyle(4,0xfff2b0,a).beginPath().moveTo(x-ux*30-vx*30*sign,y-uy*30-vy*30*sign).lineTo(x+ux*30+vx*30*sign,y+uy*30+vy*30*sign).strokePath();}
  const hit=o=>{let dx=o.x-c.x,dy=o.y-c.y,f=dx*ux+dy*uy;return f>=0&&f<=220&&Math.abs(dx*vx+dy*vy)<=48&&Math.abs(f-35-travel)<=45&&!c.hit.has(o);};
- if(tower){for(const m of mobs){let o=m.sprite;if(m.hp<=0||!hit(o))continue;c.hit.add(o);m.hp-=c.damage;if(m.hp<=0){m.phase='dead';mobAnim(m,'death');kills++;xp+=35;if(xp>=100){xp-=100;level++;}saveRecord();scene.time.delayedCall(800,()=>o.setVisible(false));}else{m.hurt=t+180;mobAnim(m,'hurt');}}}
- else if(!manual&&e.visible&&phase!=='spawn'&&hit(e)){c.hit.add(e);eh-=c.damage;if(eh<=0){ga('death');ghurt=0;kills++;xp+=35;if(xp>=100){xp-=100;level++;}phase='spawn';spawnAt=t+1100;}else{ghurt=t+180;ga('hurt');}}
+ if(tower){for(const m of mobs){let o=m.sprite;if(m.hp<=0||!hit(o))continue;c.hit.add(o);m.hp-=c.damage;if(m.hp<=0){m.phase='dead';mobAnim(m,'death');kills++;xp+=10;if(xp>=100){xp-=100;level++;}saveRecord();scene.time.delayedCall(800,()=>{if(o.scene)o.setVisible(false);});}else{m.hurt=t+180;mobAnim(m,'hurt');}}}
+ else if(!manual&&e.visible&&phase!=='spawn'&&hit(e)){c.hit.add(e);eh-=c.damage;if(eh<=0){ga('death');ghurt=0;kills++;xp+=10;if(xp>=100){xp-=100;level++;}phase='spawn';spawnAt=t+1100;}else{ghurt=t+180;ga('hurt');}}
  }
 }
 function create(){
@@ -121,7 +121,7 @@ function create(){
     slash=this.add.graphics().setDepth(4);
     enemyBar=this.add.graphics().setDepth(5);
     hud=text(this,20,14,'',20,'#e8c34a');
-    text(this,390,18,'TORRE V0.3.3',14,'#aaaaaa'); waveLabel=text(this,20,158,'',13,'#ffffff');
+    text(this,390,18,'TORRE V0.3.4',14,'#aaaaaa'); waveLabel=text(this,20,158,'',13,'#ffffff');
     bars=this.add.graphics();
     this.hpLabel=text(this,24,47,'',15);
     this.stLabel=text(this,24,77,'',15);
@@ -200,14 +200,29 @@ function move(o,x,y){
         if(rocks.some((r,i)=>dist(o.x,o.y,r.x,r.y)<r.r+15 && dist(o.x,o.y,r.x,r.y)<before[i])) o[axis]=old;
     }
 }
+let towerDamageUntil=0;
 let tower=false,wave=0,rest=0,finished=false,mobs=[],waveLabel,record=0;
 try{record=Number(localStorage.getItem('tower03record'))||0}catch(_){}
 function saveRecord(){if(tower&&kills>record){record=kills;try{localStorage.setItem('tower03record',String(record))}catch(_){}}}
 function mobAnim(m,n){let k='g'+n+'-'+m.dir;if(m.sprite.anims.currentAnim?.key!==k)m.sprite.play(k);}
-function startWave(t){wave++;rest=0;let count=[3,5,7,9,12][wave-1];for(let i=0;i<count;i++){let a=i*2*Math.PI/count;let x=270+210*Math.cos(a),y=465+250*Math.sin(a);if(dist(x,y,p.x,p.y)<100)y=p.y>465?220:710;let sprite=scene.add.sprite(x,y,'gidle').setDepth(3);let m={sprite,hp:75,max:75,phase:'chase',until:0,hurt:0,dir:'down',target:null};mobs.push(m);mobAnim(m,'idle');}}
-function towerHit(t){for(let m of mobs){let o=m.sprite,dx=o.x-p.x,dy=o.y-p.y,r=Math.hypot(dx,dy);if(m.hp<=0||r>76||(dx*face.x+dy*face.y)<0)continue;m.hp-=Math.min(45,25+Math.floor((level-1)/2)*2);if(m.hp<=0){m.phase='dead';mobAnim(m,'death');kills++;xp+=35;if(xp>=100){xp-=100;level++;}saveRecord();scene.time.delayedCall(800,()=>o.setVisible(false));}else{m.hurt=t+180;mobAnim(m,'hurt');if(m.phase==='chase'){m.phase='windup';m.until=t+680;m.target={x:p.x,y:p.y};}}}}
-function towerUpdate(t,dt){enemyBar.clear();if(rest&&t>=rest){startWave(t);}for(let m of mobs){if(m.hp<=0)continue;let o=m.sprite,dx=p.x-o.x,dy=p.y-o.y,r=Math.hypot(dx,dy)||1;m.dir=direction({x:dx,y:dy});if(t<m.hurt)mobAnim(m,'hurt');else if(m.phase==='chase'){mobAnim(m,'walk');if(r<=64){m.phase='windup';m.until=t+500;m.target={x:p.x,y:p.y};mobAnim(m,'idle');}else{let sx=0,sy=0;for(let other of mobs){if(other===m||other.hp<=0)continue;let ax=o.x-other.sprite.x,ay=o.y-other.sprite.y,rr=Math.hypot(ax,ay);if(rr>0&&rr<38){sx+=ax/rr*(38-rr)*2;sy+=ay/rr*(38-rr)*2;}}move(o,(dx/r*115+sx)*dt,(dy/r*115+sy)*dt);}}else if(m.phase==='windup'){warning.fillStyle(0xff3322,.18).fillCircle(m.target.x,m.target.y,53).lineStyle(2,0xff5544).strokeCircle(m.target.x,m.target.y,53);if(t>=m.until){mobAnim(m,'attack');m.phase='strike';m.until=t+165;}}else if(m.phase==='strike'&&t>=m.until){if(dist(p.x,p.y,m.target.x,m.target.y)<=53&&t>=invUntil){hp=Math.max(0,hp-10);actionUntil=0;hurtUntil=t+300;actionDir=direction(face);animate('hurt',actionDir);}m.phase='recover';m.until=t+600;}else if(m.phase==='recover'&&t>=m.until){m.phase='chase';mobAnim(m,'idle');}enemyBar.fillStyle(0x333333).fillRect(o.x-28,o.y-37,56,7);enemyBar.fillStyle(0xdd4444).fillRect(o.x-28,o.y-37,56*Math.max(0,m.hp/m.max),7);}
-let left=mobs.filter(m=>m.hp>0).length;if(!left&&!rest&&!finished&&hp>0){if(wave===5){finished=true;}else{rest=t+5000;for(let m of mobs)m.sprite.destroy();mobs=[];}}waveLabel.setText('Andar 01 | Horda '+wave+'/5 | Restam '+left+' | Recorde '+record);scene.msg.setText(finished?'ANDAR 01 CONCLUÍDO! Andar 02 em desenvolvimento':rest?'Próxima horda em '+Math.ceil((rest-t)/1000)+'s': 'Elimine a horda!');}
+function startWave(t){wave++;rest=0;let count=[3,5,7,9,12][wave-1];const mix=[[3,0],[4,1],[4,2],[4,3],[5,4]][wave-1];for(let i=0;i<count;i++){let a=i*2*Math.PI/count;let x=270+210*Math.cos(a),y=465+250*Math.sin(a);if(dist(x,y,p.x,p.y)<100)y=p.y>465?220:710;let sprite=scene.add.sprite(x,y,'gidle').setDepth(3);let role=i<mix[0]?'aggressive':i<mix[0]+mix[1]?'cautious':'flank';let m={sprite,hp:75,max:75,phase:'chase',until:0,hurt:0,dir:'down',target:null,role,side:i%2?1:-1,speed:Phaser.Math.Between(105,135),ready:t+Phaser.Math.Between(250,1100),wind:Phaser.Math.Between(450,650),recover:Phaser.Math.Between(650,950)};mobs.push(m);mobAnim(m,'idle');}}
+function towerHit(t){for(let m of mobs){let o=m.sprite,dx=o.x-p.x,dy=o.y-p.y,r=Math.hypot(dx,dy);if(m.hp<=0||r>76||(dx*face.x+dy*face.y)<0)continue;m.hp-=Math.min(45,25+Math.floor((level-1)/2)*2);if(m.hp<=0){m.phase='dead';mobAnim(m,'death');kills++;xp+=10;if(xp>=100){xp-=100;level++;}saveRecord();scene.time.delayedCall(800,()=>{if(o.scene)o.setVisible(false);});}else{m.hurt=t+180;mobAnim(m,'hurt');if(m.phase==='chase')m.ready=Math.max(m.ready,t+220);}}}
+function towerUpdate(t,dt){enemyBar.clear();if(rest&&t>=rest)startWave(t);
+for(let m of mobs){if(m.hp<=0)continue;let o=m.sprite,dx=p.x-o.x,dy=p.y-o.y,r=Math.hypot(dx,dy)||1,ux=dx/r,uy=dy/r;m.dir=direction({x:dx,y:dy});
+if(t<m.hurt){mobAnim(m,'hurt');if(m.phase==='windup'||m.phase==='strike'){m.phase='recover';m.until=t+350;}}
+else if(m.phase==='chase'){
+let radial=1,tangent=0;const busy=mobs.filter(q=>q!==m&&q.hp>0&&(q.phase==='windup'||q.phase==='strike')).length;
+if(m.role==='cautious'){radial=r>105?1:r<78?-.8:0;tangent=.65*m.side;if(t>=m.ready&&busy<2)radial=1;}
+if(m.role==='flank'){let front=-(ux*face.x+uy*face.y);radial=r>145?1:front>.25?.1:.85;tangent=(front>.25?1:.35)*m.side;}
+if(r<=64&&t>=m.ready&&busy<3){m.phase='windup';m.until=t+m.wind;m.target={x:p.x,y:p.y};mobAnim(m,'idle');}
+else{if(r<48)radial=-.5;mobAnim(m,'walk');move(o,(ux*radial-uy*tangent)*m.speed*dt,(uy*radial+ux*tangent)*m.speed*dt);}}
+else if(m.phase==='windup'){warning.fillStyle(0xff3322,.18).fillCircle(m.target.x,m.target.y,53).lineStyle(2,0xff5544).strokeCircle(m.target.x,m.target.y,53);if(t>=m.until){mobAnim(m,'attack');m.phase='strike';m.until=t+200;}}
+else if(m.phase==='strike'){warning.lineStyle(2,0xff8844).strokeCircle(m.target.x,m.target.y,53);if(t>=m.until){if(dist(p.x,p.y,m.target.x,m.target.y)<=53&&dist(o.x,o.y,p.x,p.y)<=120&&t>=invUntil&&t>=towerDamageUntil){hp=Math.max(0,hp-10);towerDamageUntil=t+300;actionUntil=0;hurtUntil=t+300;actionDir=direction(face);animate('hurt',actionDir);}m.phase='recover';m.until=t+m.recover;}}
+else if(m.phase==='recover'&&t>=m.until){m.phase='chase';m.ready=t+Phaser.Math.Between(150,650);mobAnim(m,'idle');}
+}
+const alive=mobs.filter(m=>m.hp>0);for(let pass=0;pass<2;pass++)for(let i=0;i<alive.length;i++)for(let j=i+1;j<alive.length;j++){let a=alive[i].sprite,b=alive[j].sprite,dx=a.x-b.x,dy=a.y-b.y,r=Math.hypot(dx,dy);if(r>=42)continue;if(r<.01){dx=1;dy=0;r=1;}let push=(42-r)*.5;move(a,dx/r*push,dy/r*push);move(b,-dx/r*push,-dy/r*push);}
+for(let m of alive){let o=m.sprite;enemyBar.fillStyle(0x333333).fillRect(o.x-28,o.y-37,56,7);enemyBar.fillStyle(0xdd4444).fillRect(o.x-28,o.y-37,56*Math.max(0,m.hp/m.max),7);}
+let left=mobs.filter(m=>m.hp>0).length;if(!left&&!rest&&!finished&&hp>0){if(wave===5){finished=true;}else{rest=t+5000;for(let m of mobs)m.sprite.destroy();mobs=[];}}waveLabel.setText('Andar 01 | Horda '+wave+'/5 | Restam '+left+' | Recorde '+record);scene.msg.setText(finished?'FASE 01 CONCLUÍDA! Fase 02 em desenvolvimento':rest?'Próxima horda em '+Math.ceil((rest-t)/1000)+'s': 'Elimine a horda!');}
 let gd='down', ghurt=0, manual=false, manualName='idle', manualDir='down', impactAt=0, pending=false, invUntil=0;
 function ga(n,d=gd){const k='g'+n+'-'+d;if(e.anims.currentAnim?.key!==k)e.play(k);}
 function attack(t){
@@ -228,7 +243,7 @@ function attack(t){
                 ga('death');ghurt=0;
                 warning.clear();
                 kills++;
-                xp+=35;
+                xp+=10;
                 if(xp>=100){
                     xp-=100;
                     level++;
