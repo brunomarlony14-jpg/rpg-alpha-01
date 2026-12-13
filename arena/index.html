@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Torre do Apocalipse V0.3.4a</title>
+<title>Torre do Apocalipse V0.3.5</title>
 <style>
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101014;touch-action:none}
 #game{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;display:flex;align-items:center;justify-content:center}
@@ -62,7 +62,7 @@ function refreshSkillButtons(t){
  manaLabel.setText('MP '+Math.floor(mana)+'/100');
  for(const [button,label,name,cost,ready,color] of [[skillButton,skillLabel,'ESP',20,specialAt,0x8c672d],[ultimateControl,ultimateLabel,'SUP',60,ultimateAt,0x68458c]]){
   const cd=Math.max(0,ready-t), low=mana<cost;
-  const enabled=!dead&&!cd&&!low;
+  const enabled=!dead&&!finished&&!cd&&!low;
   label.setText(cd?(low?Math.ceil(cd/1000)+'s\nSEM MP':Math.ceil(cd/1000)+'s'):(low?'SEM MP\n'+cost+' MP':name));
   label.setFontSize(low?10:14).setColor(low?'#9ecaff':'#ffffff');
   button.setFillStyle(low?0x263244:cd?0x44444d:color);
@@ -70,9 +70,9 @@ function refreshSkillButtons(t){
  }
 }
 function special(t){
- if(dead||document.getElementById('towerStart')||t<specialAt||t<attackAt||t<dodgeUntil||t<hurtUntil||mana<20)return;
+ if(dead||finished||document.getElementById('towerStart')||t<specialAt||t<attackAt||t<dodgeUntil||t<hurtUntil||mana<20)return;
  const n=Math.hypot(vec.x,vec.y); if(n>.15)face={x:vec.x/n,y:vec.y/n};
- mana-=20;specialAt=t+8000;refreshSkillButtons(t);attackAt=t+650;actionUntil=t+650;actionDir=direction(face);
+ stats.special++;mana-=20;specialAt=t+8000;refreshSkillButtons(t);attackAt=t+650;actionUntil=t+650;actionDir=direction(face);
  p.play('attack-'+actionDir);p.anims.timeScale=1.45;
  const cast={x:p.x,y:p.y,dx:face.x,dy:face.y,start:t,hit:new Set(),damage:Math.round(2.4*Math.min(45,25+Math.floor((level-1)/2)*2))};
  casts.push(cast);
@@ -80,9 +80,9 @@ function special(t){
 }
 let ultimateAt=0,ultimateLabel,ultimateControl,bladeCasts=[];
 function ultimate(t){
- if(dead||document.getElementById('towerStart')||t<ultimateAt||t<attackAt||t<dodgeUntil||t<hurtUntil||mana<60)return;
+ if(dead||finished||document.getElementById('towerStart')||t<ultimateAt||t<attackAt||t<dodgeUntil||t<hurtUntil||mana<60)return;
  const n=Math.hypot(vec.x,vec.y);if(n>.15)face={x:vec.x/n,y:vec.y/n};
- mana-=60;ultimateAt=t+30000;refreshSkillButtons(t);attackAt=t+650;actionUntil=t+650;actionDir=direction(face);
+ stats.ultimate++;mana-=60;ultimateAt=t+30000;refreshSkillButtons(t);attackAt=t+650;actionUntil=t+650;actionDir=direction(face);
  p.play('attack-'+actionDir);p.anims.timeScale=1.45;
  bladeCasts.push({x:p.x,y:p.y,dx:face.x,dy:face.y,start:t,hit:new Set(),damage:6*Math.min(45,25+Math.floor((level-1)/2)*2)});
 }
@@ -131,7 +131,7 @@ function create(){
     slash=this.add.graphics().setDepth(4);
     enemyBar=this.add.graphics().setDepth(5);
     hud=text(this,20,14,'',20,'#e8c34a');
-    text(this,390,18,'TORRE V0.3.4a',14,'#aaaaaa'); waveLabel=text(this,20,158,'',13,'#ffffff');
+    text(this,390,18,'TORRE V0.3.5',14,'#aaaaaa'); waveLabel=text(this,20,158,'',13,'#ffffff');
     bars=this.add.graphics();
     this.hpLabel=text(this,24,47,'',15);
     this.stLabel=text(this,24,77,'',15);
@@ -145,7 +145,7 @@ function create(){
     text(this,335,880,'ESQUIVA',14).setOrigin(.5);
     const skillNotice=text(this,270,925,'',14,'#e8c34a').setOrigin(.5);
     let noticeTimer;
-    const previewSkill=(name)=>{if(dead||document.getElementById('towerStart'))return;skillNotice.setText(name+' — teste de controle');if(noticeTimer)noticeTimer.remove();noticeTimer=this.time.delayedCall(1000,()=>skillNotice.setText(''));};
+    const previewSkill=(name)=>{if(dead||finished||document.getElementById('towerStart'))return;skillNotice.setText(name+' — teste de controle');if(noticeTimer)noticeTimer.remove();noticeTimer=this.time.delayedCall(1000,()=>skillNotice.setText(''));};
     skillFx=this.add.graphics().setDepth(4);manaLabel=text(this,300,77,'MP 100/100',15,'#79caff');
     const specialButton=skillButton=this.add.circle(450,775,32,0x8c672d).setInteractive();
     skillLabel=text(this,450,775,'ESP',14).setOrigin(.5);
@@ -191,7 +191,7 @@ function create(){
         knob.setPosition(110,860)
     });
     const panel=document.createElement('div');panel.style.cssText='position:fixed;top:4px;right:4px;z-index:20;background:#24172c;color:white;padding:5px;font:12px sans-serif;max-width:46vw';panel.innerHTML='<details><summary>TESTES</summary><button id="mode">IA ligada</button><select id="an"><option>idle</option><option>walk</option><option>attack</option><option>hurt</option><option>death</option></select><select id="di"><option value="down">Frente</option><option value="right">Direita</option><option value="up">Costas</option><option value="left">Esquerda</option></select><button id="replay">Repetir</button><label>Velocidade <input id="speed" type="range" min="0.5" max="2" step="0.25" value="1"></label><button id="reset">Reiniciar</button></details>';document.body.append(panel);const el=id=>document.getElementById(id);const preview=()=>{if(manual){e.play('g'+el('an').value+'-'+el('di').value);e.anims.timeScale=+el('speed').value;}};el('mode').onclick=()=>{manual=!manual;el('mode').textContent=manual?'IA desligada':'IA ligada';phase='chase';eh=em;ghurt=0;e.setVisible(true);e.anims.timeScale=1;if(manual)preview();};el('an').onchange=el('di').onchange=el('replay').onclick=preview;el('speed').oninput=()=>{if(manual)e.anims.timeScale=+el('speed').value;};el('reset').onclick=()=>location.reload();
-    const menu=document.createElement('div');menu.style.cssText='position:fixed;bottom:0;left:0;right:0;z-index:21;background:#17121e;padding:12px;color:white;text-align:center;font:16px sans-serif';menu.innerHTML='<b>Torre do Apocalipse</b><br><button id="towerStart">Iniciar hordas</button> <button id="freeStart">Treino livre</button>';document.body.append(menu);el('towerStart').onclick=()=>{tower=true;e.setVisible(false);panel.style.display='none';menu.remove();startWave(this.time.now);};el('freeStart').onclick=()=>menu.remove();const back=document.createElement('button');back.textContent='Menu';back.style.cssText='position:fixed;top:4px;left:4px;z-index:22;';back.onclick=()=>location.reload();document.body.append(back);
+    const menu=document.createElement('div');menu.style.cssText='position:fixed;bottom:0;left:0;right:0;z-index:21;background:#17121e;padding:12px;color:white;text-align:center;font:16px sans-serif';menu.innerHTML='<b>Torre do Apocalipse</b><br><button id="towerStart">Iniciar hordas</button> <button id="freeStart">Treino livre</button>';document.body.append(menu);el('towerStart').onclick=()=>{tower=true;e.setVisible(false);panel.style.display='none';menu.remove();beginStats();startWave(this.time.now);};el('freeStart').onclick=()=>{menu.remove();beginStats();};const back=document.createElement('button');back.textContent='Menu';back.style.cssText='position:fixed;top:4px;left:4px;z-index:22;';back.onclick=()=>location.reload();document.body.append(back);
     keys=this.input.keyboard.addKeys('W,A,S,D,UP,DOWN,LEFT,RIGHT,SPACE,SHIFT');
 }
 function moveJoy(q){
@@ -212,6 +212,17 @@ function move(o,x,y){
     }
 }
 let towerDamageUntil=0;
+const stats={start:null,damage:0,hits:0,normal:0,special:0,ultimate:0,dodge:0};
+function beginStats(){stats.start=scene.time.now;}
+function takeDamage(amount){const actual=Math.min(hp,amount);hp-=actual;if(actual>0){stats.damage+=actual;stats.hits++;}}
+function showResults(win,t){
+ const seconds=Math.max(0,Math.floor((t-(stats.start??t))/1000));
+ scene.add.rectangle(270,470,510,570,0x100d18,.96).setDepth(10);
+ const lines=[win?'FASE 01 CONCLUÍDA!':'VOCÊ MORREU','Tempo: '+Math.floor(seconds/60)+'m '+seconds%60+'s','Abates: '+kills+' | Nível: '+level,'Vida: '+hp+'/100','Dano recebido: '+stats.damage,'Golpes sofridos: '+stats.hits,'Cortes: '+stats.normal,'Especiais: '+stats.special+' | Supremos: '+stats.ultimate,'Esquivas: '+stats.dodge];
+ lines.forEach((line,i)=>text(scene,270,240+i*43,line,i===0?25:19,i===0?(win?'#e8c34a':'#ff6666'):'#ffffff').setOrigin(.5).setDepth(11));
+ text(scene,270,675,'RECOMEÇAR',24,'#e8c34a').setOrigin(.5).setDepth(11).setInteractive().on('pointerdown',()=>location.reload());
+}
+
 let tower=false,wave=0,rest=0,finished=false,mobs=[],waveLabel,record=0;
 try{record=Number(localStorage.getItem('tower03record'))||0}catch(_){}
 function saveRecord(){if(tower&&kills>record){record=kills;try{localStorage.setItem('tower03record',String(record))}catch(_){}}}
@@ -225,20 +236,23 @@ else if(m.phase==='chase'){
 let radial=1,tangent=0;const busy=mobs.filter(q=>q!==m&&q.hp>0&&(q.phase==='windup'||q.phase==='strike')).length;
 if(m.role==='cautious'){radial=r>105?1:r<78?-.8:0;tangent=.65*m.side;if(t>=m.ready&&busy<2)radial=1;}
 if(m.role==='flank'){let front=-(ux*face.x+uy*face.y);radial=r>145?1:front>.25?.1:.85;tangent=(front>.25?1:.35)*m.side;}
+// Seek an offset interception point while outside striking distance.
+if(m.role==='flank'&&r>85){const mx=vec.x,my=vec.y;const tx=clamp(p.x+mx*75-face.x*35-face.y*55*m.side,30,510),ty=clamp(p.y+my*75-face.y*35+face.x*55*m.side,190,738);const ax=tx-o.x,ay=ty-o.y,ar=Math.hypot(ax,ay)||1;ux=ax/ar;uy=ay/ar;radial=1;tangent=0;}
+
 if(r<=64&&t>=m.ready&&busy<3){m.phase='windup';m.until=t+m.wind;m.target={x:p.x,y:p.y};mobAnim(m,'idle');}
 else{if(r<48)radial=-.5;mobAnim(m,'walk');move(o,(ux*radial-uy*tangent)*m.speed*dt,(uy*radial+ux*tangent)*m.speed*dt);}}
-else if(m.phase==='windup'){warning.fillStyle(0xff3322,.18).fillCircle(m.target.x,m.target.y,53).lineStyle(2,0xff5544).strokeCircle(m.target.x,m.target.y,53);if(t>=m.until){mobAnim(m,'attack');m.phase='strike';m.until=t+200;}}
-else if(m.phase==='strike'){warning.lineStyle(2,0xff8844).strokeCircle(m.target.x,m.target.y,53);if(t>=m.until){if(dist(p.x,p.y,m.target.x,m.target.y)<=53&&dist(o.x,o.y,p.x,p.y)<=120&&t>=invUntil&&t>=towerDamageUntil){hp=Math.max(0,hp-10);towerDamageUntil=t+300;actionUntil=0;hurtUntil=t+300;actionDir=direction(face);animate('hurt',actionDir);}m.phase='recover';m.until=t+m.recover;}}
+else if(m.phase==='windup'){warning.fillStyle(0xff3322,.09).fillCircle(m.target.x,m.target.y,53).lineStyle(2,0xff6655,.9).strokeCircle(m.target.x,m.target.y,53);warning.lineStyle(3,0xffbb66,.95).beginPath().arc(m.target.x,m.target.y,49,-Math.PI/2,-Math.PI/2+Math.PI*2*clamp(1-(m.until-t)/m.wind,0,1)).strokePath();warning.lineStyle(2,0xffbb66,.8).beginPath().moveTo(o.x,o.y).lineTo(m.target.x,m.target.y).strokePath();if(t>=m.until){mobAnim(m,'attack');m.phase='strike';m.until=t+200;}}
+else if(m.phase==='strike'){warning.lineStyle(2,0xff8844).strokeCircle(m.target.x,m.target.y,53);if(t>=m.until){if(dist(p.x,p.y,m.target.x,m.target.y)<=53&&dist(o.x,o.y,p.x,p.y)<=120&&t>=invUntil&&t>=towerDamageUntil){takeDamage(10);towerDamageUntil=t+300;actionUntil=0;hurtUntil=t+300;actionDir=direction(face);animate('hurt',actionDir);}m.phase='recover';m.until=t+m.recover;}}
 else if(m.phase==='recover'&&t>=m.until){m.phase='chase';m.ready=t+Phaser.Math.Between(150,650);mobAnim(m,'idle');}
 }
-const alive=mobs.filter(m=>m.hp>0);for(let pass=0;pass<2;pass++)for(let i=0;i<alive.length;i++)for(let j=i+1;j<alive.length;j++){let a=alive[i].sprite,b=alive[j].sprite,dx=a.x-b.x,dy=a.y-b.y,r=Math.hypot(dx,dy);if(r>=42)continue;if(r<.01){dx=1;dy=0;r=1;}let push=(42-r)*.5;move(a,dx/r*push,dy/r*push);move(b,-dx/r*push,-dy/r*push);}
+const alive=mobs.filter(m=>m.hp>0);for(let pass=0;pass<4;pass++)for(let i=0;i<alive.length;i++)for(let j=i+1;j<alive.length;j++){let a=alive[i].sprite,b=alive[j].sprite,dx=a.x-b.x,dy=a.y-b.y,r=Math.hypot(dx,dy);if(r>=54)continue;if(r<.01){dx=1;dy=0;r=1;}let push=(54-r)*.5;move(a,dx/r*push,dy/r*push);move(b,-dx/r*push,-dy/r*push);}
 for(let m of alive){let o=m.sprite;enemyBar.fillStyle(0x333333).fillRect(o.x-28,o.y-37,56,7);enemyBar.fillStyle(0xdd4444).fillRect(o.x-28,o.y-37,56*Math.max(0,m.hp/m.max),7);}
-let left=mobs.filter(m=>m.hp>0).length;if(!left&&!rest&&!finished&&hp>0){if(wave===5){finished=true;}else{rest=t+5000;for(let m of mobs)m.sprite.destroy();mobs=[];}}waveLabel.setText('Andar 01 | Horda '+wave+'/5 | Restam '+left+' | Recorde '+record);scene.msg.setText(finished?'FASE 01 CONCLUÍDA! Fase 02 em desenvolvimento':rest?'Próxima horda em '+Math.ceil((rest-t)/1000)+'s': 'Elimine a horda!');}
+let left=mobs.filter(m=>m.hp>0).length;if(!left&&!rest&&!finished&&hp>0){if(wave===5){finished=true;refreshSkillButtons(t);showResults(true,t);}else{rest=t+5000;for(let m of mobs)m.sprite.destroy();mobs=[];}}waveLabel.setText('Andar 01 | Horda '+wave+'/5 | Restam '+left+' | Recorde '+record);scene.msg.setText(finished?'FASE 01 CONCLUÍDA! Fase 02 em desenvolvimento':rest?'Próxima horda em '+Math.ceil((rest-t)/1000)+'s': 'Elimine a horda!');}
 let gd='down', ghurt=0, manual=false, manualName='idle', manualDir='down', impactAt=0, pending=false, invUntil=0;
 function ga(n,d=gd){const k='g'+n+'-'+d;if(e.anims.currentAnim?.key!==k)e.play(k);}
 function attack(t){
-    if(dead||document.getElementById("towerStart")||t<attackAt||t<dodgeUntil)return;
-    attackAt=t+450;
+    if(dead||finished||document.getElementById("towerStart")||t<attackAt||t<dodgeUntil)return;
+    stats.normal++;attackAt=t+450;
     const n=Math.hypot(vec.x,vec.y);if(n>.15)face={x:vec.x/n,y:vec.y/n};
     actionDir=direction(face); actionUntil=t+350; animate('attack',actionDir);p.anims.timeScale=1.45;
     let ang=Math.atan2(face.y,face.x);
@@ -265,8 +279,8 @@ function attack(t){
     }
 }
 function dodge(t){
-    if(dead||document.getElementById("towerStart")||st<4||t<dodgeAt)return;
-    st-=4;
+    if(dead||finished||document.getElementById("towerStart")||st<4||t<dodgeAt)return;
+    stats.dodge++;st-=4;
     regenAt=t+850;
     dodgeAt=t+850;
     dodgeUntil=t+220;invUntil=t+150;
@@ -278,7 +292,7 @@ function dodge(t){
     actionUntil=0; hurtUntil=0; actionDir=direction(dash); animate('dodge',actionDir);p.anims.timeScale=1.85;
 }
 function update(t,delta){
-    if(dead||document.getElementById("towerStart"))return;
+    if(dead||finished||document.getElementById("towerStart"))return;
     let dt=Math.min(delta,50)/1000;
     let x=vec.x,y=vec.y;
     if(keys.A.isDown||keys.LEFT.isDown)x=-1;
@@ -327,7 +341,7 @@ function update(t,delta){
                 ga('attack');phase='strike';until=t+165;
             }
         }else if(phase==='strike'&&t>=until){
-                if(dist(p.x,p.y,target.x,target.y)<=53&&t>=invUntil){hp=Math.max(0,hp-10-Math.floor(kills/8));actionUntil=0;hurtUntil=t+300;actionDir=direction(face);animate('hurt',actionDir);}
+                if(dist(p.x,p.y,target.x,target.y)<=53&&t>=invUntil){takeDamage(10+Math.floor(kills/8));actionUntil=0;hurtUntil=t+300;actionDir=direction(face);animate('hurt',actionDir);}
                 phase='recover';
                 until=t+600;
         }else if(phase==='recover'&&t>=until){phase='chase';ga('idle');}
@@ -353,10 +367,7 @@ function update(t,delta){
         const deathDir=direction({x:e.x-p.x,y:e.y-p.y});
         animate('death',deathDir);
         this.time.delayedCall(1600,()=>{
-        this.add.rectangle(270,470,540,960,0x000000,.8).setDepth(10);
-        text(this,270,420,'VOCÊ MORREU',32,'#ff6666').setOrigin(.5).setDepth(11);
-        text(this,270,470,'Abates: '+kills,20).setOrigin(.5).setDepth(11);
-        text(this,270,540,'RECOMEÇAR',24,'#e8c34a').setOrigin(.5).setDepth(11).setInteractive().on('pointerdown',()=>location.reload());
+        showResults(false,t);
         });
     }
 }
