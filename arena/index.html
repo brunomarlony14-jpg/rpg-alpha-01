@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Arena do Apocalipse V0.2</title>
+<title>Torre do Apocalipse V0.3</title>
 <style>
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101014;touch-action:none}
 #game{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;display:flex;align-items:center;justify-content:center}
@@ -72,7 +72,7 @@ function create(){
     slash=this.add.graphics().setDepth(4);
     enemyBar=this.add.graphics().setDepth(5);
     hud=text(this,20,14,'',20,'#e8c34a');
-    text(this,390,18,'ARENA V0.2',14,'#aaaaaa');
+    text(this,390,18,'TORRE V0.3',14,'#aaaaaa'); waveLabel=text(this,20,158,'',13,'#ffffff');
     bars=this.add.graphics();
     this.hpLabel=text(this,24,47,'',15);
     this.stLabel=text(this,24,77,'',15);
@@ -121,6 +121,7 @@ function create(){
         knob.setPosition(110,860)
     });
     const panel=document.createElement('div');panel.style.cssText='position:fixed;top:4px;right:4px;z-index:20;background:#24172c;color:white;padding:5px;font:12px sans-serif;max-width:46vw';panel.innerHTML='<details><summary>TESTES</summary><button id="mode">IA ligada</button><select id="an"><option>idle</option><option>walk</option><option>attack</option><option>hurt</option><option>death</option></select><select id="di"><option value="down">Frente</option><option value="right">Direita</option><option value="up">Costas</option><option value="left">Esquerda</option></select><button id="replay">Repetir</button><label>Velocidade <input id="speed" type="range" min="0.5" max="2" step="0.25" value="1"></label><button id="reset">Reiniciar</button></details>';document.body.append(panel);const el=id=>document.getElementById(id);const preview=()=>{if(manual){e.play('g'+el('an').value+'-'+el('di').value);e.anims.timeScale=+el('speed').value;}};el('mode').onclick=()=>{manual=!manual;el('mode').textContent=manual?'IA desligada':'IA ligada';phase='chase';eh=em;ghurt=0;e.setVisible(true);e.anims.timeScale=1;if(manual)preview();};el('an').onchange=el('di').onchange=el('replay').onclick=preview;el('speed').oninput=()=>{if(manual)e.anims.timeScale=+el('speed').value;};el('reset').onclick=()=>location.reload();
+    const menu=document.createElement('div');menu.style.cssText='position:fixed;bottom:0;left:0;right:0;z-index:21;background:#17121e;padding:12px;color:white;text-align:center;font:16px sans-serif';menu.innerHTML='<b>Torre do Apocalipse</b><br><button id="towerStart">Iniciar hordas</button> <button id="freeStart">Treino livre</button>';document.body.append(menu);el('towerStart').onclick=()=>{tower=true;e.setVisible(false);panel.style.display='none';menu.remove();startWave(this.time.now);};el('freeStart').onclick=()=>menu.remove();const back=document.createElement('button');back.textContent='Menu';back.style.cssText='position:fixed;top:4px;left:4px;z-index:22;';back.onclick=()=>location.reload();document.body.append(back);
     keys=this.input.keyboard.addKeys('W,A,S,D,UP,DOWN,LEFT,RIGHT,SPACE,SHIFT');
 }
 function moveJoy(q){
@@ -140,13 +141,22 @@ function move(o,x,y){
         if(rocks.some((r,i)=>dist(o.x,o.y,r.x,r.y)<r.r+15 && dist(o.x,o.y,r.x,r.y)<before[i])) o[axis]=old;
     }
 }
+let tower=false,wave=0,rest=0,finished=false,mobs=[],waveLabel,record=0;
+try{record=Number(localStorage.getItem('tower03record'))||0}catch(_){}
+function saveRecord(){if(tower&&kills>record){record=kills;try{localStorage.setItem('tower03record',String(record))}catch(_){}}}
+function mobAnim(m,n){let k='g'+n+'-'+m.dir;if(m.sprite.anims.currentAnim?.key!==k)m.sprite.play(k);}
+function startWave(t){wave++;rest=0;let count=[3,5,7,9,12][wave-1];for(let i=0;i<count;i++){let a=i*2*Math.PI/count;let x=270+210*Math.cos(a),y=465+250*Math.sin(a);if(dist(x,y,p.x,p.y)<100)y=p.y>465?220:710;let sprite=scene.add.sprite(x,y,'gidle').setDepth(3);let m={sprite,hp:75,max:75,phase:'chase',until:0,hurt:0,dir:'down',target:null};mobs.push(m);mobAnim(m,'idle');}}
+function towerHit(t){for(let m of mobs){let o=m.sprite,dx=o.x-p.x,dy=o.y-p.y,r=Math.hypot(dx,dy);if(m.hp<=0||r>76||(dx*face.x+dy*face.y)<0)continue;m.hp-=Math.min(45,25+Math.floor((level-1)/2)*2);if(m.hp<=0){m.phase='dead';mobAnim(m,'death');kills++;xp+=35;if(xp>=100){xp-=100;level++;}saveRecord();scene.time.delayedCall(800,()=>o.setVisible(false));}else{m.hurt=t+180;mobAnim(m,'hurt');if(m.phase==='chase'){m.phase='windup';m.until=t+680;m.target={x:p.x,y:p.y};}}}}
+function towerUpdate(t,dt){enemyBar.clear();if(rest&&t>=rest){startWave(t);}for(let m of mobs){if(m.hp<=0)continue;let o=m.sprite,dx=p.x-o.x,dy=p.y-o.y,r=Math.hypot(dx,dy)||1;m.dir=direction({x:dx,y:dy});if(t<m.hurt)mobAnim(m,'hurt');else if(m.phase==='chase'){mobAnim(m,'walk');if(r<=64){m.phase='windup';m.until=t+500;m.target={x:p.x,y:p.y};mobAnim(m,'idle');}else{let sx=0,sy=0;for(let other of mobs){if(other===m||other.hp<=0)continue;let ax=o.x-other.sprite.x,ay=o.y-other.sprite.y,rr=Math.hypot(ax,ay);if(rr>0&&rr<38){sx+=ax/rr*(38-rr)*2;sy+=ay/rr*(38-rr)*2;}}move(o,(dx/r*115+sx)*dt,(dy/r*115+sy)*dt);}}else if(m.phase==='windup'){warning.fillStyle(0xff3322,.18).fillCircle(m.target.x,m.target.y,53).lineStyle(2,0xff5544).strokeCircle(m.target.x,m.target.y,53);if(t>=m.until){mobAnim(m,'attack');m.phase='strike';m.until=t+165;}}else if(m.phase==='strike'&&t>=m.until){if(dist(p.x,p.y,m.target.x,m.target.y)<=53&&t>=invUntil){hp=Math.max(0,hp-10);actionUntil=0;hurtUntil=t+300;actionDir=direction(face);animate('hurt',actionDir);}m.phase='recover';m.until=t+600;}else if(m.phase==='recover'&&t>=m.until){m.phase='chase';mobAnim(m,'idle');}enemyBar.fillStyle(0x333333).fillRect(o.x-28,o.y-37,56,7);enemyBar.fillStyle(0xdd4444).fillRect(o.x-28,o.y-37,56*Math.max(0,m.hp/m.max),7);}
+let left=mobs.filter(m=>m.hp>0).length;if(!left&&!rest&&!finished&&hp>0){if(wave===5){finished=true;}else{rest=t+5000;for(let m of mobs)m.sprite.destroy();mobs=[];}}waveLabel.setText('Andar 01 | Horda '+wave+'/5 | Restam '+left+' | Recorde '+record);scene.msg.setText(finished?'ANDAR 01 CONCLUÍDO! Andar 02 em desenvolvimento':rest?'Próxima horda em '+Math.ceil((rest-t)/1000)+'s': 'Elimine a horda!');}
 let gd='down', ghurt=0, manual=false, manualName='idle', manualDir='down', impactAt=0, pending=false, invUntil=0;
 function ga(n,d=gd){const k='g'+n+'-'+d;if(e.anims.currentAnim?.key!==k)e.play(k);}
 function attack(t){
-    if(dead||t<attackAt||t<dodgeUntil)return;
+    if(dead||document.getElementById("towerStart")||t<attackAt||t<dodgeUntil)return;
     attackAt=t+450;
-    if(e.visible&&dist(p.x,p.y,e.x,e.y)<=76){
-        const dx=e.x-p.x,dy=e.y-p.y,r=Math.hypot(dx,dy);
+    let aim=tower?mobs.filter(m=>m.hp>0).sort((a,b)=>dist(p.x,p.y,a.sprite.x,a.sprite.y)-dist(p.x,p.y,b.sprite.x,b.sprite.y))[0]?.sprite:e;
+    if(aim?.visible&&dist(p.x,p.y,aim.x,aim.y)<=76){
+        const dx=aim.x-p.x,dy=aim.y-p.y,r=Math.hypot(dx,dy);
         if(r>0)face={
             x:dx/r,y:dy/r
         };
@@ -154,6 +164,7 @@ function attack(t){
     let ang=Math.atan2(face.y,face.x);
     slash.clear().lineStyle(8,0xffe6a0,.9).beginPath().arc(p.x,p.y,65,ang-1.1,ang+1.1).strokePath();
     scene.time.delayedCall(150,()=>slash.clear());
+    if(tower){towerHit(t);return;}
     if(!manual&&e.visible&&phase!=='spawn'&&dist(p.x,p.y,e.x,e.y)<=76){
         let dx=e.x-p.x,dy=e.y-p.y;
         if((dx*face.x+dy*face.y)/(Math.hypot(dx,dy)||1)>=0){
@@ -174,7 +185,7 @@ function attack(t){
     }
 }
 function dodge(t){
-    if(dead||st<4||t<dodgeAt)return;
+    if(dead||document.getElementById("towerStart")||st<4||t<dodgeAt)return;
     st-=4;
     regenAt=t+850;
     dodgeAt=t+850;
@@ -187,7 +198,7 @@ function dodge(t){
     actionUntil=0; hurtUntil=0; actionDir=direction(dash); animate('dodge',actionDir);p.anims.timeScale=1.85;
 }
 function update(t,delta){
-    if(dead)return;
+    if(dead||document.getElementById("towerStart"))return;
     let dt=Math.min(delta,50)/1000;
     let x=vec.x,y=vec.y;
     if(keys.A.isDown||keys.LEFT.isDown)x=-1;
@@ -207,13 +218,13 @@ function update(t,delta){
         move(p,x/Math.max(1,l)*175*dt,y/Math.max(1,l)*175*dt)
     }if(t>=dodgeUntil){if(t<hurtUntil)animate('hurt',actionDir);else if(t<actionUntil)animate('attack',actionDir);else animate(l>.1?'walk':'idle',direction(face));}if(t>=regenAt)st=Math.min(20,st+5*dt);
     warning.clear();
-    if(!manual&&phase==='spawn'&&t>=spawnAt){
+    if(!tower&&!manual&&phase==='spawn'&&t>=spawnAt){
         let spots=[[270,220],[270,730],[90,500],[450,500]].sort((a,b)=>dist(p.x,p.y,b[0],b[1])-dist(p.x,p.y,a[0],a[1]));
         e.setPosition(...spots[0]).setVisible(true);
         em=75+Math.floor(kills/3)*8;
         eh=em;
         phase='chase'
-    }if(!manual&&e.visible&&phase!=='spawn'){
+    }if(!tower&&!manual&&e.visible&&phase!=='spawn'){
         let dx=p.x-e.x,dy=p.y-e.y,r=Math.hypot(dx,dy)||1;
         gd=direction({x:dx,y:dy});
         if(t<ghurt){ga('hurt');}else if(phase==='chase'){
@@ -241,7 +252,7 @@ function update(t,delta){
                 until=t+600;
         }else if(phase==='recover'&&t>=until){phase='chase';ga('idle');}
     }enemyBar.clear();
-    if(e.visible){
+    if(!tower&&e.visible){
         enemyBar.fillStyle(0x333333).fillRect(e.x-28,e.y-37,56,7);
         enemyBar.fillStyle(0xdd4444).fillRect(e.x-28,e.y-37,56*Math.max(0,eh/em),7)
     }hud.setText('Nível '+level+'  |  Abates '+kills);
@@ -253,6 +264,7 @@ function update(t,delta){
     this.stLabel.setText('ST '+Math.floor(st)+'/20');
     this.xpLabel.setText('XP '+xp+'/100');
     this.msg.setText(phase==='windup'?'PERIGO! Saia da área vermelha':phase==='recover'?'Agora é a sua chance!':'Observe o ataque e esquive!');
+    if(tower)towerUpdate(t,dt);
     if(hp<=0){
         dead=true;
         warning.clear();slash.clear();p.setAlpha(1);
