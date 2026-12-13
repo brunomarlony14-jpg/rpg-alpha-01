@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Torre do Apocalipse V0.3.2</title>
+<title>Torre do Apocalipse V0.3.3</title>
 <style>
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101014;touch-action:none}
 #game{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;display:flex;align-items:center;justify-content:center}
@@ -67,6 +67,31 @@ function special(t){
  casts.push(cast);
  scene.time.delayedCall(250,()=>{if(!dead&&actionUntil>scene.time.now&&scene.time.now>=dodgeUntil&&scene.time.now>=hurtUntil)p.play('attack-'+actionDir);});
 }
+let ultimateAt=0,ultimateLabel,ultimateControl,bladeCasts=[];
+function ultimate(t){
+ if(dead||document.getElementById('towerStart')||t<ultimateAt||t<attackAt||t<dodgeUntil||t<hurtUntil||mana<60)return;
+ const n=Math.hypot(vec.x,vec.y);if(n>.15)face={x:vec.x/n,y:vec.y/n};
+ mana-=60;ultimateAt=t+30000;attackAt=t+650;actionUntil=t+650;actionDir=direction(face);
+ p.play('attack-'+actionDir);p.anims.timeScale=1.45;
+ bladeCasts.push({x:p.x,y:p.y,dx:face.x,dy:face.y,start:t,hit:new Set(),damage:6*Math.min(45,25+Math.floor((level-1)/2)*2)});
+}
+function bladeUpdate(t){
+ const cd=Math.max(0,ultimateAt-t);ultimateLabel.setText(cd?Math.ceil(cd/1000)+'s':'SUP');ultimateControl.setFillStyle(cd||mana<60?0x51445d:0x68458c);
+ bladeCasts=bladeCasts.filter(c=>t-c.start<1100);
+ for(const c of bladeCasts){
+ const age=t-c.start,ux=c.dx,uy=c.dy,vx=-uy,vy=ux;
+ for(let i=0;i<5;i++){
+ const elapsed=age-180-i*65;if(elapsed<0||elapsed>650)continue;
+ const travel=elapsed*.46,side=(i-2)*(12+travel*.065),x=c.x+ux*(30+travel)+vx*side,y=c.y+uy*(30+travel)+vy*side,a=Math.min(1,(650-elapsed)/120);
+ skillFx.lineStyle(12,0xffad32,a*.35).beginPath().moveTo(x-ux*28,y-uy*28).lineTo(x+ux*20,y+uy*20).strokePath();
+ skillFx.fillStyle(0xffdc76,a).fillTriangle(x+ux*23,y+uy*23,x-ux*17+vx*7,y-uy*17+vy*7,x-ux*17-vx*7,y-uy*17-vy*7);
+ skillFx.lineStyle(2,0xffffff,a).beginPath().moveTo(x-ux*15,y-uy*15).lineTo(x+ux*20,y+uy*20).strokePath();
+ const hit=o=>!c.hit.has(o)&&c.hit.size<5&&dist(o.x,o.y,x,y)<35;
+ if(tower){for(const m of mobs){const o=m.sprite;if(m.hp<=0||!hit(o))continue;c.hit.add(o);m.hp-=c.damage;if(m.hp<=0){m.phase='dead';mobAnim(m,'death');kills++;xp+=35;if(xp>=100){xp-=100;level++;}saveRecord();scene.time.delayedCall(800,()=>{if(o.scene)o.setVisible(false);});}else{m.hurt=t+180;mobAnim(m,'hurt');}}}
+ else if(!manual&&e.visible&&phase!=='spawn'&&hit(e)){c.hit.add(e);eh-=c.damage;if(eh<=0){ga('death');ghurt=0;kills++;xp+=35;if(xp>=100){xp-=100;level++;}phase='spawn';spawnAt=t+1100;}else{ghurt=t+180;ga('hurt');}}
+ }
+ }
+}
 function skillUpdate(t,dt){
  mana=Math.min(100,mana+2*dt);skillFx.clear();
  manaLabel.setText('MP '+Math.floor(mana)+'/100');
@@ -96,7 +121,7 @@ function create(){
     slash=this.add.graphics().setDepth(4);
     enemyBar=this.add.graphics().setDepth(5);
     hud=text(this,20,14,'',20,'#e8c34a');
-    text(this,390,18,'TORRE V0.3.2',14,'#aaaaaa'); waveLabel=text(this,20,158,'',13,'#ffffff');
+    text(this,390,18,'TORRE V0.3.3',14,'#aaaaaa'); waveLabel=text(this,20,158,'',13,'#ffffff');
     bars=this.add.graphics();
     this.hpLabel=text(this,24,47,'',15);
     this.stLabel=text(this,24,77,'',15);
@@ -114,10 +139,10 @@ function create(){
     skillFx=this.add.graphics().setDepth(4);manaLabel=text(this,300,77,'MP 100/100',15,'#79caff');
     const specialButton=skillButton=this.add.circle(450,775,32,0x8c672d).setInteractive();
     skillLabel=text(this,450,775,'ESP',14).setOrigin(.5);
-    const ultimateButton=this.add.circle(365,775,32,0x68458c).setInteractive();
-    text(this,365,775,'SUP',14).setOrigin(.5);
+    const ultimateButton=ultimateControl=this.add.circle(365,775,32,0x68458c).setInteractive();
+    ultimateLabel=text(this,365,775,'SUP',14).setOrigin(.5);
     specialButton.on('pointerdown',()=>special(this.time.now));
-    ultimateButton.on('pointerdown',()=>previewSkill('Supremo'));
+    ultimateButton.on('pointerdown',()=>ultimate(this.time.now));
     a.on('pointerdown',()=>attack(this.time.now));
     d.on('pointerdown',()=>dodge(this.time.now));
     this.input.on('pointerdown',q=>{
@@ -294,10 +319,11 @@ function update(t,delta){
     this.xpLabel.setText('XP '+xp+'/100');
     this.msg.setText(phase==='windup'?'PERIGO! Saia da área vermelha':phase==='recover'?'Agora é a sua chance!':'Observe o ataque e esquive!');
     skillUpdate(t,dt);
+     bladeUpdate(t);
     if(tower)towerUpdate(t,dt);
     if(hp<=0){
         dead=true;
-        warning.clear();slash.clear();skillFx.clear();casts=[];p.setAlpha(1);
+        warning.clear();slash.clear();skillFx.clear();casts=[];bladeCasts=[];p.setAlpha(1);
         const deathDir=direction({x:e.x-p.x,y:e.y-p.y});
         animate('death',deathDir);
         this.time.delayedCall(1600,()=>{
