@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Torre do Apocalipse V0.3.8da</title>
+<title>Torre do Apocalipse V0.3.8db</title>
 <style>
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101014;touch-action:none}
 #game{position:fixed;left:0;top:0;width:100vw;height:100vh;width:100dvw;height:100dvh;overflow:hidden;}
@@ -63,7 +63,7 @@ function registerAnimations(s){for(const [name,[count,rate,repeat]] of Object.en
  dirs.forEach((dir,row)=>s.anims.create({key:name+'-'+dir,frames:s.anims.generateFrameNumbers(name,{start:row*count,end:row*count+count-1}),frameRate:rate,repeat}));
 }}
 function animate(name,dir){const key=name+'-'+dir;if(p.anims.currentAnim?.key!==key){p.play(key);p.anims.timeScale=name==='attack'?1.45:name==='dodge'?1.85:1;}}
-let miniMap; let portrait,shown=[1,1,1,0],skillIcons=[];
+let miniMap, leftUI=[],rightUI=[],joyX=104,viewOffset=0; let portrait,shown=[1,1,1,0],skillIcons=[];
 function renderHUD(dt=1){
  const values=[hp/100,mana/100,st/100,xp/xpGoal()];
  bars.clear();
@@ -136,9 +136,9 @@ function skillUpdate(t,dt){
 function create(){
     scene=this;
     this.input.addPointer(2);
-    this.add.rectangle(480,320,960,440,0x291b30);
+    this.add.rectangle(480,320,4000,440,0x291b30);
     let g=this.add.graphics(); rocks=[];
-    g.fillStyle(0x481c38).fillRect(0,100,960,110);g.fillStyle(0xd44b54).fillCircle(480,140,48);g.fillStyle(0x231326).fillCircle(480,135,43);
+    g.fillStyle(0x481c38).fillRect(-2000,100,4960,110);g.fillStyle(0xd44b54).fillCircle(480,140,48);g.fillStyle(0x231326).fillCircle(480,135,43);
     for(let i=0;i<20;i++){let x=i*49,y=160+(i*37%45);g.fillStyle(0x211525).fillRect(x,y,30,215-y);g.fillStyle(0x713044).fillRect(x+8,y+12,4,12);}
     for(let i=0;i<85;i++){let x=(i*97)%960,y=215+(i*43)%310;g.lineStyle(2,0x743048,.65).beginPath().moveTo(x,y).lineTo(x+12,y+5).lineTo(x+24,y-2).strokePath();}
     registerAnimations(this);
@@ -151,17 +151,17 @@ function create(){
     warning=this.add.graphics().setDepth(2);
     slash=this.add.graphics().setDepth(4);
     enemyBar=this.add.graphics().setDepth(5);
-    this.add.rectangle(170,58,320,106,0x201923).setStrokeStyle(2,0x9b7945).setDepth(12); this.add.rectangle(55,58,76,76,0x302735).setStrokeStyle(2,0x9b7945).setDepth(13); portrait=this.add.sprite(55,60,'idle',0).setScale(1.6).setCrop(12,0,40,44).setDepth(14); hud=text(this,100,10,'Nível 1',18,'#e8c34a').setDepth(15);
+    leftUI.push(this.add.rectangle(170,58,320,106,0x201923).setStrokeStyle(2,0x9b7945).setDepth(12)); leftUI.push(this.add.rectangle(55,58,76,76,0x302735).setStrokeStyle(2,0x9b7945).setDepth(13)); portrait=this.add.sprite(55,60,'idle',0).setScale(1.6).setCrop(12,0,40,44).setDepth(14); hud=text(this,100,10,'Nível 1',18,'#e8c34a').setDepth(15);
     waveLabel=text(this,480,47,'',13,'#ffffff').setOrigin(.5).setDepth(15);
     bars=this.add.graphics().setDepth(13); miniMap=this.add.graphics().setDepth(15);
     this.hpLabel=text(this,106,31,'HP 100/100',14).setDepth(15); this.stLabel=text(this,106,69,'ST 100/100',14).setDepth(15); this.xpLabel=text(this,106,88,'XP 0/100',14).setDepth(15);
     this.msg=text(this,480,25,'Observe o ataque e esquive!',13,'#e8c34a').setOrigin(.5).setDepth(15);
-    this.add.circle(104,420,70,0x393d47).setDepth(6);
+    const joyBase=this.add.circle(104,420,70,0x393d47).setDepth(6); leftUI.push(joyBase);
     knob=this.add.circle(104,420,29,0xaab1b8).setDepth(7);
     let a=this.add.circle(884,443,54,0x963d32).setDepth(6).setInteractive();
-    drawIcon(this,884,443,'sword');
+    const attackIcon=drawIcon(this,884,443,'sword');
     let d=this.add.circle(744,455,44,0x326b91).setDepth(6).setInteractive();
-    drawIcon(this,744,455,'dash');
+    const dodgeIcon=drawIcon(this,744,455,'dash');
     const skillNotice=text(this,480,520,'',14,'#e8c34a').setOrigin(.5);
     let noticeTimer;
     const previewSkill=(name)=>{if(dead||finished||document.getElementById('towerStart'))return;skillNotice.setText(name+' — teste de controle');if(noticeTimer)noticeTimer.remove();noticeTimer=this.time.delayedCall(1000,()=>skillNotice.setText(''));};
@@ -170,7 +170,7 @@ function create(){
     skillIcons[0]=drawIcon(this,884,309,'x');skillLabel=text(this,884,309,'',14).setOrigin(.5);
     const ultimateButton=ultimateControl=this.add.circle(744,309,39,0x68458c).setDepth(6).setInteractive();
     skillIcons[1]=drawIcon(this,744,309,'blades');ultimateLabel=text(this,744,309,'',14).setOrigin(.5);
-    skillLabel.setAlign('center');ultimateLabel.setAlign('center');refreshSkillButtons(this.time.now);renderHUD();
+    leftUI.push(portrait,hud,bars,this.hpLabel,this.stLabel,this.xpLabel,manaLabel); rightUI.push(a,d,attackIcon,dodgeIcon,specialButton,ultimateButton,...skillIcons,skillLabel,ultimateLabel,miniMap); for(const o of [...leftUI,...rightUI])o.baseX=o.x; this.layoutWide=()=>{const offset=(this.scale.gameSize.width-960)/2;viewOffset=offset;this.cameras.main.setScroll(-offset,0); for(const o of leftUI)o.x=o.baseX-offset;for(const o of rightUI)o.x=o.baseX+offset;joyX=104-offset;knob.setPosition(joyX+vec.x*55,420+vec.y*55);};this.layoutWide(); skillLabel.setAlign('center');ultimateLabel.setAlign('center');refreshSkillButtons(this.time.now);renderHUD();
     specialButton.on('pointerdown',()=>special(this.time.now));
     ultimateButton.on('pointerdown',()=>ultimate(this.time.now));
     a.on('pointerdown',()=>attack(this.time.now));
@@ -190,7 +190,7 @@ function create(){
             vec={
                 x:0,y:0
             };
-            knob.setPosition(104,420)
+            knob.setPosition(joyX,420)
         }
     };
     this.input.on('pointerup',release);
@@ -200,18 +200,18 @@ function create(){
         vec={
             x:0,y:0
         };
-        knob.setPosition(104,420)
+        knob.setPosition(joyX,420)
     });
     this.game.events.on('blur',()=>{
         joy=null;
         vec={
             x:0,y:0
         };
-        knob.setPosition(104,420)
+        knob.setPosition(joyX,420)
     });
     const panel=document.createElement('div');panel.style.cssText='position:fixed;top:4px;left:50%;transform:translateX(-50%);z-index:20;background:#24172c;color:white;padding:5px;font:12px sans-serif;max-width:46vw';panel.innerHTML='<details><summary>TESTES</summary><button id="mode">IA ligada</button><select id="an"><option>idle</option><option>walk</option><option>attack</option><option>hurt</option><option>death</option></select><select id="di"><option value="down">Frente</option><option value="right">Direita</option><option value="up">Costas</option><option value="left">Esquerda</option></select><button id="replay">Repetir</button><label>Velocidade <input id="speed" type="range" min="0.5" max="2" step="0.25" value="1"></label><button id="reset">Reiniciar</button></details>';document.body.append(panel);const el=id=>document.getElementById(id);const preview=()=>{if(manual){e.play('g'+el('an').value+'-'+el('di').value);e.anims.timeScale=+el('speed').value;}};el('mode').onclick=()=>{manual=!manual;el('mode').textContent=manual?'IA desligada':'IA ligada';phase='chase';eh=em;ghurt=0;e.setVisible(true);e.anims.timeScale=1;if(manual)preview();};el('an').onchange=el('di').onchange=el('replay').onclick=preview;el('speed').oninput=()=>{if(manual)e.anims.timeScale=+el('speed').value;};el('reset').onclick=()=>location.reload();
-    const menu=document.createElement('div');menu.style.cssText='position:fixed;top:48%;left:50%;transform:translate(-50%,-50%);width:min(82vw,340px);z-index:21;background:#17121ef5;border:1px solid #9b7945;border-radius:10px;padding:16px 8px;color:white;text-align:center;font:16px sans-serif';menu.innerHTML='<b>Torre do Apocalipse V0.3.8da</b><br><button id="towerStart">Iniciar hordas</button> <button id="freeStart">Treino livre</button>';document.body.append(menu);el('towerStart').onclick=()=>{tower=true;kills=0;towerSpawned=0;e.setVisible(false);panel.style.display='none';menu.remove();beginStats();startWave(this.time.now);};el('freeStart').onclick=()=>{menu.remove();beginStats();};const back=document.createElement('button');back.textContent='Menu';back.style.cssText='position:fixed;bottom:4px;left:4px;z-index:22;';back.onclick=()=>location.reload();document.body.append(back);const full=document.createElement('button');full.textContent='Tela cheia';full.style.cssText='position:fixed;bottom:4px;right:4px;z-index:22;padding:5px 10px;background:#24172c;color:white;border:1px solid #9b7945;border-radius:4px';full.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else throw Error('unsupported');}catch(e){full.textContent='Abra no Chrome';}scheduleViewport();};document.body.append(full);
-    const orientation=matchMedia('(orientation: portrait)');const syncOrientation=()=>{if(orientation.matches){joy=null;vec={x:0,y:0};knob.setPosition(104,420);this.scene.pause();}else this.scene.resume(); scheduleViewport();};orientation.addEventListener('change',syncOrientation);syncOrientation();
+    const menu=document.createElement('div');menu.style.cssText='position:fixed;top:48%;left:50%;transform:translate(-50%,-50%);width:min(82vw,340px);z-index:21;background:#17121ef5;border:1px solid #9b7945;border-radius:10px;padding:16px 8px;color:white;text-align:center;font:16px sans-serif';menu.innerHTML='<b>Torre do Apocalipse V0.3.8db</b><br><button id="towerStart">Iniciar hordas</button> <button id="freeStart">Treino livre</button>';document.body.append(menu);el('towerStart').onclick=()=>{tower=true;kills=0;towerSpawned=0;e.setVisible(false);panel.style.display='none';menu.remove();beginStats();startWave(this.time.now);};el('freeStart').onclick=()=>{menu.remove();beginStats();};const back=document.createElement('button');back.textContent='Menu';back.style.cssText='position:fixed;top:4px;left:50%;transform:translateX(-50%);z-index:22;';back.onclick=()=>location.reload();document.body.append(back);const full=document.createElement('button');full.textContent='Tela cheia';full.style.cssText='position:fixed;top:4px;right:calc(50% - 160px);z-index:22;padding:5px 10px;background:#24172c;color:white;border:1px solid #9b7945;border-radius:4px';full.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else throw Error('unsupported');}catch(e){full.textContent='Abra no Chrome';}scheduleViewport();};document.body.append(full);
+    const orientation=matchMedia('(orientation: portrait)');const syncOrientation=()=>{if(orientation.matches){joy=null;vec={x:0,y:0};knob.setPosition(joyX,420);this.scene.pause();}else this.scene.resume(); scheduleViewport();};orientation.addEventListener('change',syncOrientation);syncOrientation();
     keys=this.input.keyboard.addKeys('W,A,S,D,UP,DOWN,LEFT,RIGHT,SPACE,SHIFT');
 }
 function moveJoy(q){
@@ -219,7 +219,7 @@ function moveJoy(q){
     vec={
         x:x/Math.max(55,l),y:y/Math.max(55,l)
     };
-    knob.setPosition(104+vec.x*55,420+vec.y*55)
+    knob.setPosition(joyX+vec.x*55,420+vec.y*55)
 }
 // Only scenery blocks movement;
 // Enemies never trap the hero.
@@ -430,7 +430,7 @@ function scheduleViewport(){
   const fit=()=>{const host=document.getElementById('game');const v=window.visualViewport;
     host.style.width=Math.round(v?.width||window.innerWidth)+'px';
     host.style.height=Math.round(v?.height||window.innerHeight)+'px';
-    if(arenaGame.scale){arenaGame.scale.refresh();arenaGame.scale.updateBounds();}
+    if(arenaGame.scale){const w=host.clientWidth,h=host.clientHeight;if(w>=h&&h>0){const logical=Math.round(540*w/h);if(arenaGame.scale.gameSize.width!==logical)arenaGame.scale.setGameSize(logical,540);}arenaGame.scale.refresh();arenaGame.scale.updateBounds();const active=arenaGame.scene.getScenes(false)[0];if(active?.layoutWide)active.layoutWide();}
   };
   requestAnimationFrame(fit);setTimeout(fit,150);setTimeout(fit,450);
 }
