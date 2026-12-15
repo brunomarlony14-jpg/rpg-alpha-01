@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Torre do Apocalipse V0.3.8dd</title>
+<title>Torre do Apocalipse V0.3.8e</title>
 <style>
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101014;touch-action:none}
 #game{position:fixed;left:0;top:0;width:100vw;height:100vh;width:100dvw;height:100dvh;overflow:hidden;}
@@ -79,7 +79,7 @@ function renderHUD(dt=1){
  const values=[hp/100,mana/100,st/100,xp/xpGoal()];
  bars.clear();
  [[30,0xa93240],[49,0x347dc4],[68,0x398b54],[87,0xb99a45]].forEach(([yy,c],i)=>{shown[i]+=(values[i]-shown[i])*Math.min(1,dt*12);bars.fillStyle(0x38313c).fillRoundedRect(100,yy,220,17,4);if(shown[i]>.002)bars.fillStyle(c).fillRoundedRect(100,yy,220*clamp(shown[i],0,1),17,4);});
- if(miniMap){miniMap.clear().fillStyle(0x17121e,.95).fillRoundedRect(810,10,140,92,5).lineStyle(1,0x9b7945).strokeRoundedRect(810,10,140,92,5); const dot=(o,c,r)=>miniMap.fillStyle(c).fillCircle(818+(o.x-175)/610*124,18+(o.y-118)/404*76,r); if(tower){for(const m of mobs)if(m.hp>0)dot(m.sprite,0xe65b55,2);}else if(e.visible)dot(e,0xe65b55,2);dot(p,0x66baff,4);}
+ if(miniMap){miniMap.clear().fillStyle(0x17121e,.95).fillRoundedRect(810,10,140,92,5).lineStyle(1,0x9b7945).strokeRoundedRect(810,10,140,92,5); const dot=(o,c,r)=>miniMap.fillStyle(c).fillCircle(818+(explore?o.x/1200:(o.x-175)/610)*124,18+(explore?o.y/2400:(o.y-118)/404)*76,r); if(tower){for(const m of mobs)if(m.hp>0)dot(m.sprite,0xe65b55,2);}else if(e.visible)dot(e,0xe65b55,2);dot(p,0x66baff,4);}
   hud.setText('Nível '+level+'  •  Abates '+kills);
  scene.hpLabel.setText('HP '+hp+'/100');scene.stLabel.setText('ST '+Math.floor(st)+'/100');scene.xpLabel.setText('XP '+xp+'/'+xpGoal());manaLabel.setText('MP '+Math.floor(mana)+'/100');
 }
@@ -144,6 +144,26 @@ function skillUpdate(t,dt){
  else if(!manual&&e.visible&&phase!=='spawn'&&hit(e)){c.hit.add(e);eh-=c.damage;if(eh<=0){ga('death');ghurt=0;kills++;gainXP(10);phase='spawn';spawnAt=t+1100;}else{ghurt=t+180;ga('hurt');}}
  }
 }
+
+let explore=false, exterior=null, exteriorTorches=[], exteriorFog=[];
+const exteriorLength=2400, exteriorWidth=1200;
+function roadCenter(y){return 600+115*Math.sin(y/310);}
+function buildExterior(s){
+ const g=s.add.graphics().setDepth(0); exterior=g;
+ let seed=721; const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
+ g.fillStyle(0x252c29).fillRect(0,0,1200,2400);
+ for(let i=0;i<6500;i++){let x=rand()*1200,y=rand()*2400;g.fillStyle([0x30372e,0x35382f,0x202622,0x424237][i%4]).fillRect(x,y,4+rand()*18,3+rand()*9);}
+ for(let y=180;y<2400;y+=24){let c=roadCenter(y),w=y<420?350:250;g.fillStyle(0x50483d).fillRect(c-w/2-12,y,w+24,26);for(let x=c-w/2;x<c+w/2;x+=34){g.fillStyle([0x696153,0x777060,0x5e594e,0x827565][Math.floor(rand()*4)]).fillRect(x+2,y+2,30,20);g.fillStyle(0x99907b,.4).fillRect(x+2,y+2,29,2);}}
+ rocks=[];
+ for(let i=0;i<110;i++){let y=300+rand()*2000,x=roadCenter(y)+(rand()<.5?-1:1)*(165+rand()*330);if(x<35||x>1165)continue;let r=12+rand()*20;rocks.push({x,y,r});g.fillStyle(0x151c19,.65).fillEllipse(x+8,y+9,r*2.8,r*1.5);g.fillStyle(0x50554c).fillRect(x-r,y-r,r*2,r*1.5);g.fillStyle(0x73756a).fillRect(x-r,y-r,r*2,5);g.fillStyle(0x343a30).fillRect(x-r,y+r*.3,r*2,6);}
+ for(let y=520;y<2200;y+=360){for(const sign of [-1,1]){let x=roadCenter(y)+sign*155;g.fillStyle(0x35352f).fillRect(x-14,y-55,28,60);g.fillStyle(0x747065).fillRect(x-18,y-60,36,12);g.fillStyle(0x5b282b).fillRect(x-10,y-45,20,30);const f=s.add.circle(x,y-65,8,0xffa443,.85).setDepth(2);exteriorTorches.push(f);}}
+ const c=roadCenter(180);g.fillStyle(0x35363b).fillRect(0,0,1200,180);for(let y=0;y<180;y+=24)for(let x=0;x<1200;x+=48){g.fillStyle(0x505057).fillRect(x+(y%48?12:0),y,44,20);}g.fillStyle(0x17151a).fillRoundedRect(c-95,45,190,145,48);g.fillStyle(0x50382e).fillRoundedRect(c-78,58,156,132,36);for(let x=c-70;x<c+78;x+=19)g.fillStyle(0x29252a).fillRect(x,90,5,100);for(const x of [c-140,c+140]){g.fillStyle(0x24262c).fillRect(x-30,0,60,205);g.fillStyle(0x69656a).fillRect(x-34,0,68,12);g.fillStyle(0x772c35).fillRect(x-14,45,28,95);exteriorTorches.push(s.add.circle(x,155,10,0xffad42,.9).setDepth(2));}
+ for(let i=0;i<16;i++){let f=s.add.ellipse(rand()*1200,rand()*2400,180+rand()*180,24+rand()*35,0x9a9d9b,.055).setDepth(1);exteriorFog.push(f);}
+ p.setPosition(roadCenter(2250),2250);e.setVisible(false);manual=true;explore=true; s.layoutWide();
+ s.cameras.main.setBounds(0,0,1200,2400).startFollow(p,true,.10,.10);s.msg.setText('Siga até o portão');
+}
+function exteriorUpdate(t,dt){for(let i=0;i<exteriorTorches.length;i++){let f=exteriorTorches[i];f.setScale(1+.22*Math.sin(t/90+i*2)).setAlpha(.7+.2*Math.sin(t/120+i));}for(const f of exteriorFog){f.x+=dt*9;if(f.x>1400)f.x=-200;}scene.msg.setText(p.y<245?'Portão alcançado • fim do protótipo':'Explore o caminho até a torre');waveLabel.setText('Exterior • '+Math.round(clamp((2250-p.y)/2050,0,1)*100)+'%');}
+
 function create(){
     scene=this;
     this.input.addPointer(4);
@@ -186,7 +206,7 @@ function create(){
      const defaults={joy:{x:105,y:420,size:1,alpha:.85},attack:{x:78,y:440,size:1,alpha:1},dodge:{x:174,y:452,size:.9,alpha:1},special:{x:86,y:346,size:.95,alpha:1},ultimate:{x:177,y:365,size:.95,alpha:1}};
      let settings=JSON.parse(JSON.stringify(defaults));try{const saved=JSON.parse(localStorage.getItem('arenaHUDdc')||'null');if(saved)for(const k of Object.keys(defaults)){const v=saved[k];if(v&&['x','y','size','alpha'].every(n=>Number.isFinite(v[n])))settings[k]={x:Math.max(40,v.x),y:clamp(v.y,40,500),size:clamp(v.size,.65,1.4),alpha:clamp(v.alpha,.35,1)};}}catch(err){console.warn(err);}
      const save=()=>{try{localStorage.setItem('arenaHUDdc',JSON.stringify(settings));return true;}catch(err){return false;}};
-     this.layoutWide=()=>{const w=this.scale.gameSize.width,offset=(w-960)/2;viewOffset=offset;this.cameras.main.setScroll(-offset,0);for(const o of leftUI)o.x=o.baseX-offset;for(const o of rightUI)o.x=o.baseX+offset;for(const [k,objects] of Object.entries(controls)){const v=settings[k],r=objects[0].radius*v.size;const sx=clamp(k==='joy'?v.x:w-v.x,r+4,w-r-4),sy=clamp(v.y,r+4,540-r-4);for(const o of objects){o.setPosition(sx-offset,sy).setScale(v.size);o.setAlpha(v.alpha);}if(k==='joy'){joyX=sx-offset;joyY=sy;joyRadius=r;knob.setPosition(joyX+vec.x*r*.78,joyY+vec.y*r*.78);}}};this.layoutWide();
+     this.layoutWide=()=>{const w=this.scale.gameSize.width,offset=explore?0:(w-960)/2;viewOffset=offset;if(!explore)this.cameras.main.setScroll(-offset,0);for(const o of leftUI){o.x=o.baseX-offset;o.setScrollFactor(explore?0:1);}for(const o of rightUI){o.x=o.baseX+(explore?w-960:offset);o.setScrollFactor(explore?0:1);}for(const o of [waveLabel,this.msg,skillNotice]){o.setScrollFactor(explore?0:1);if(explore)o.x=w/2;}for(const [k,objects] of Object.entries(controls)){const v=settings[k],r=objects[0].radius*v.size;const sx=clamp(k==='joy'?v.x:w-v.x,r+4,w-r-4),sy=clamp(v.y,r+4,540-r-4);for(const o of objects){o.setPosition(sx-offset,sy).setScale(v.size).setScrollFactor(explore?0:1);o.setAlpha(v.alpha);}if(k==='joy'){joyX=sx-offset;joyY=sy;joyRadius=r;knob.setPosition(joyX+vec.x*r*.78,joyY+vec.y*r*.78);}}};this.layoutWide();
      const edit=document.createElement('div');edit.style.cssText='display:none;position:fixed;inset:0;z-index:90;background:#14121bd9;color:white;font:14px sans-serif;touch-action:none';edit.innerHTML='<div style="position:absolute;top:4px;left:50%;transform:translateX(-50%);text-align:center;width:95%"><b>Personalizar controles</b> · arraste um botão<br><label>Tamanho <input id="hudSize" type="range" min="0.65" max="1.4" step="0.05"></label> <label>Transparência <input id="hudAlpha" type="range" min="0.35" max="1" step="0.05"></label><br><button id="hudReset">Restaurar</button> <button id="hudSave">Salvar e voltar</button> <span id="hudStatus"></span></div>';document.body.append(edit);
      let selected='attack',drag=null;const handles={};const sizeInput=edit.querySelector('#hudSize'),alphaInput=edit.querySelector('#hudAlpha');
      const syncEditor=()=>{const w=this.scale.gameSize.width;for(const [k,h] of Object.entries(handles)){const v=settings[k],r=controls[k][0].radius*v.size;h.style.left=(clamp(k==='joy'?v.x:w-v.x,r+4,w-r-4)/w*100)+'%';h.style.top=(clamp(v.y,r+4,540-r-4)/540*100)+'%';h.style.width=h.style.height=(2*r/540*edit.clientHeight)+'px';h.style.opacity=v.alpha;h.style.outline=k===selected?'3px solid #fff':'none';}sizeInput.value=settings[selected].size;alphaInput.value=settings[selected].alpha;};
@@ -233,7 +253,7 @@ skillLabel.setAlign('center');ultimateLabel.setAlign('center');refreshSkillButto
         knob.setPosition(joyX,joyY)
     });
     const panel=document.createElement('div');panel.style.cssText='position:fixed;top:4px;left:50%;transform:translateX(-50%);z-index:20;background:#24172c;color:white;padding:5px;font:12px sans-serif;max-width:46vw';panel.innerHTML='<details><summary>TESTES</summary><button id="mode">IA ligada</button><select id="an"><option>idle</option><option>walk</option><option>attack</option><option>hurt</option><option>death</option></select><select id="di"><option value="down">Frente</option><option value="right">Direita</option><option value="up">Costas</option><option value="left">Esquerda</option></select><button id="replay">Repetir</button><label>Velocidade <input id="speed" type="range" min="0.5" max="2" step="0.25" value="1"></label><button id="reset">Reiniciar</button></details>';document.body.append(panel);const el=id=>document.getElementById(id);const preview=()=>{if(manual){e.play('g'+el('an').value+'-'+el('di').value);e.anims.timeScale=+el('speed').value;}};el('mode').onclick=()=>{manual=!manual;el('mode').textContent=manual?'IA desligada':'IA ligada';phase='chase';eh=em;ghurt=0;e.setVisible(true);e.anims.timeScale=1;if(manual)preview();};el('an').onchange=el('di').onchange=el('replay').onclick=preview;el('speed').oninput=()=>{if(manual)e.anims.timeScale=+el('speed').value;};el('reset').onclick=()=>location.reload();
-    const menu=document.createElement('div');menu.style.cssText='position:fixed;top:48%;left:50%;transform:translate(-50%,-50%);width:min(82vw,340px);z-index:21;background:#17121ef5;border:1px solid #9b7945;border-radius:10px;padding:16px 8px;color:white;text-align:center;font:16px sans-serif';menu.innerHTML='<b>Torre do Apocalipse V0.3.8dd</b><br><button id="towerStart">Iniciar hordas</button> <button id="freeStart">Treino livre</button><br><button id="editHud">Personalizar HUD</button> <button id="diag">Diagnóstico</button><br><small id="towerProgress"></small>';document.body.append(menu);const progress=towerSave.status();el('towerProgress').textContent=progress.ok?'Andar '+progress.unlocked+' desbloqueado · '+progress.completed.length+'/4 concluídos':'Salvamento indisponível';el('editHud').onclick=()=>this.openHudEditor();el('diag').onclick=()=>alert(window.arenaErrors.join('\n')||'Nenhum erro registrado');el('towerStart').onclick=()=>{tower=true;kills=0;towerSpawned=0;e.setVisible(false);panel.style.display='none';menu.remove();beginStats();startWave(this.time.now);};el('freeStart').onclick=()=>{menu.remove();beginStats();};const back=document.createElement('button');back.textContent='Menu';back.style.cssText='position:fixed;top:4px;left:50%;transform:translateX(-50%);z-index:22;';back.onclick=()=>location.reload();document.body.append(back);const full=document.createElement('button');full.textContent='Tela cheia';full.style.cssText='position:fixed;top:4px;right:calc(50% - 160px);z-index:22;padding:5px 10px;background:#24172c;color:white;border:1px solid #9b7945;border-radius:4px';full.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else throw Error('unsupported');}catch(e){full.textContent='Abra no Chrome';}scheduleViewport();};document.body.append(full);
+    const menu=document.createElement('div');menu.style.cssText='position:fixed;top:48%;left:50%;transform:translate(-50%,-50%);width:min(82vw,340px);z-index:21;background:#17121ef5;border:1px solid #9b7945;border-radius:10px;padding:16px 8px;color:white;text-align:center;font:16px sans-serif';menu.innerHTML='<b>Torre do Apocalipse V0.3.8e</b><br><button id="towerStart">Explorar exterior</button> <button id="oldTower">Hordas (teste anterior)</button> <button id="freeStart">Treino livre</button><br><button id="editHud">Personalizar HUD</button> <button id="diag">Diagnóstico</button><br><small id="towerProgress"></small>';document.body.append(menu);const progress=towerSave.status();el('towerProgress').textContent=progress.ok?'Andar '+progress.unlocked+' desbloqueado · '+progress.completed.length+'/4 concluídos':'Salvamento indisponível';el('editHud').onclick=()=>this.openHudEditor();el('diag').onclick=()=>alert(window.arenaErrors.join('\n')||'Nenhum erro registrado');el('towerStart').onclick=()=>{panel.style.display='none';menu.remove();beginStats();buildExterior(this);};el('oldTower').onclick=()=>{tower=true;kills=0;towerSpawned=0;e.setVisible(false);panel.style.display='none';menu.remove();beginStats();startWave(this.time.now);};el('freeStart').onclick=()=>{menu.remove();beginStats();};const back=document.createElement('button');back.textContent='Menu';back.style.cssText='position:fixed;top:4px;left:50%;transform:translateX(-50%);z-index:22;';back.onclick=()=>location.reload();document.body.append(back);const full=document.createElement('button');full.textContent='Tela cheia';full.style.cssText='position:fixed;top:4px;right:calc(50% - 160px);z-index:22;padding:5px 10px;background:#24172c;color:white;border:1px solid #9b7945;border-radius:4px';full.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else throw Error('unsupported');}catch(e){full.textContent='Abra no Chrome';}scheduleViewport();};document.body.append(full);
     const orientation=matchMedia('(orientation: portrait)');const syncOrientation=()=>{if(orientation.matches){joy=null;vec={x:0,y:0};knob.setPosition(joyX,joyY);this.scene.pause();}else this.scene.resume(); scheduleViewport();};orientation.addEventListener('change',syncOrientation);syncOrientation();
     keys=this.input.keyboard.addKeys('W,A,S,D,UP,DOWN,LEFT,RIGHT,SPACE,SHIFT');window.arenaReady=true;document.getElementById('bootError')?.remove();
 }
@@ -250,7 +270,7 @@ function move(o,x,y){
     for(const axis of ['x','y']){
         const old=o[axis];
         const before=rocks.map(r=>dist(o.x,o.y,r.x,r.y));
-        o[axis]=clamp(old+(axis==='x'?x:y),axis==='x'?175:118,axis==='x'?785:522);
+        o[axis]=clamp(old+(axis==='x'?x:y),axis==='x'?(explore?25:175):(explore?200:118),axis==='x'?(explore?1175:785):(explore?2375:522));
         if(rocks.some((r,i)=>dist(o.x,o.y,r.x,r.y)<r.r+15 && dist(o.x,o.y,r.x,r.y)<before[i])) o[axis]=old;
     }
 }
@@ -429,7 +449,7 @@ function update(t,delta){
         this.msg.setText(phase==='windup'?'PERIGO! Saia da área vermelha':phase==='recover'?'Agora é a sua chance!':'Observe o ataque e esquive!');
     skillUpdate(t,dt);
      bladeUpdate(t);
-    if(tower)towerUpdate(t,dt);
+    if(tower)towerUpdate(t,dt);if(explore)exteriorUpdate(t,dt);
     if(finished||hp<=0)renderHUD(1);
     if(hp<=0){
         dead=true;refreshSkillButtons(t);
