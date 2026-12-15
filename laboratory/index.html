@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Aldeia Medieval 0.2.4</title>
+<title>Aldeia Medieval 0.2.5</title>
 <style>
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101014;touch-action:none}
 #game{position:fixed;left:0;top:0;width:100vw;height:100vh;width:100dvw;height:100dvh;overflow:hidden;}
@@ -171,7 +171,7 @@ function buildExterior(s){
  const ground=s.add.tileSprite(0,0,W,H,'a_grass').setOrigin(0).setDepth(-3);ground.setTileScale(2);
  const terrain=s.add.graphics().setDepth(-2);for(let i=0;i<12500;i++){let x=rand()*W,y=rand()*H;terrain.fillStyle([0x71894b,0x354e29,0x9aa15b][i%3],.18).fillRect(x,y,2+rand()*5,2+rand()*4);}
  const roadMask=s.make.graphics({add:false});const path=(pts,width)=>{const points=pts.map(([x,y])=>({x,y}));terrain.lineStyle(width+12,0x8b7951,.6);terrain.strokePoints(points,false);roadMask.lineStyle(width,0xffffff,1);roadMask.strokePoints(points,false);};
- path([[800,0],[780,240],[820,500],[800,800],[830,1080],[800,1600],[790,1740],[680,1900],[760,2070],[950,2240],[1000,2450],[850,2610]],112);path([[760,2070],[530,2170],[370,2350],[420,2520]],76);path([[440,510],[470,650],[620,800],[980,800],[1130,650],[1160,510]],82);path([[440,1200],[500,1040],[650,900],[950,900],[1100,1040],[1160,1200]],82);
+ path([[800,0],[780,240],[820,500],[800,800],[830,1080],[800,1600],[790,1740],[680,1900],[760,2070],[950,2240],[1000,2450],[1000,2450]],112);path([[760,2070],[530,2170],[370,2350],[420,2520]],76);path([[440,510],[470,650],[620,800],[980,800],[1130,650],[1160,510]],82);path([[440,1200],[500,1040],[650,900],[950,900],[1100,1040],[1160,1200]],82);
  const road=s.add.tileSprite(0,0,W,H,'a_dirt').setOrigin(0).setTileScale(2).setDepth(-1.8);road.setMask(roadMask.createGeometryMask());
  s.add.tileSprite(570,570,460,460,'a_stone').setOrigin(0).setTileScale(2).setDepth(-1.5);
  const shadow=s.add.graphics().setDepth(-1);const block=(x,y,w,h)=>{for(let xx=x+12;xx<x+w;xx+=24)for(let yy=y+12;yy<y+h;yy+=24)rocks.push({x:xx,y:yy,r:12});};
@@ -188,24 +188,38 @@ function buildExterior(s){
  for(let i=0;i<52;i++){let x=65+rand()*1470,y=90+rand()*1440;if(x>250&&x<1350&&y>230&&y<1350||Math.abs(x-800)<115)continue;obj(i%2?'tree':'pine',x,y,90+rand()*45,115+rand()*45,35,30);}
  for(let i=0;i<70;i++){let x=60+rand()*1480,y=60+rand()*1480;if(Math.abs(x-800)<100||x>300&&x<1300&&y>550&&y<1050)continue;if(rocks.some(r=>Math.hypot(x-r.x,y-r.y)<40))continue;obj(i%3?'flower':'bush',x,y,30,30);}
 
- // Forest extension: continuous terrain, protected trails and clearings.
- const lakeX=850,lakeY=2840,rx=330,ry=180;
+ // Forest habitats: walkable terraces, cliff barriers and peaceful lake.
+ const trail=[[800,1600],[790,1740],[680,1900],[760,2070],[950,2240],[1000,2450],[1000,2450]];
+ const routes=[trail,[[680,1900],[500,1900],[330,1900]],[[760,2070],[530,2170],[370,2350],[330,2480]],[[950,2240],[1150,2190],[1260,2050],[1260,1840]],[[1000,2450],[1400,2520],[1400,2800],[1250,2800]]];
+ const nearTrail=(x,y,pts)=>pts.slice(1).some(([bx,by],i)=>{const [ax,ay]=pts[i],dx=bx-ax,dy=by-ay,u=Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy)));return Math.hypot(x-ax-u*dx,y-ay-u*dy)<85;});
+ const land=s.add.graphics().setDepth(-1.65);
+ const poly=(g,pts,c)=>{g.fillStyle(c);g.fillPoints(pts.map(([x,y])=>({x,y})),true);};
+ const habitats=[{x:330,y:1900,rx:235,ry:170,c:0x829653,gap:0,name:'Planície dos Coelhos'},{x:330,y:2480,rx:240,ry:210,c:0x536e48,gap:-Math.PI/3,name:'Vale dos Slimes'},{x:1260,y:1840,rx:245,ry:175,c:0x78804d,gap:Math.PI/2,name:'Montanha das Aves'}];
+ for(const h of habitats){const pts=Array.from({length:64},(_,i)=>{let a=i*Math.PI/32,k=1+.045*Math.sin(a*7);return [h.x+Math.cos(a)*h.rx*k,h.y+Math.sin(a)*h.ry*k];});
+ const lower=h.name.includes('Slimes');const shift=lower?-28:34;
+ poly(land,pts.map(([x,y])=>[x,y+shift]),0x4c493d);poly(land,pts,h.c);
+ for(let i=0;i<pts.length;i++){let a=i*Math.PI/32,[x,y]=pts[i], [nx,ny]=pts[(i+1)%64];let gap=Math.abs(Math.atan2(Math.sin(a-h.gap),Math.cos(a-h.gap)))<.38;if(gap)continue;poly(land,[[x,y],[nx,ny],[nx,ny+shift],[x,y+shift]],[0x666052,0x817867,0x575548][i%3]);rocks.push({x,y,r:16});}
+ for(let i=0;i<650;i++){let x=h.x+(rand()*2-1)*h.rx,y=h.y+(rand()*2-1)*h.ry;if(((x-h.x)/h.rx)**2+((y-h.y)/h.ry)**2<.85)land.fillStyle(i%2?0xb3b875:0x344c32,.3).fillRect(x,y,3+rand()*6,3);}
+ const gx=h.x+Math.cos(h.gap)*h.rx,gy=h.y+Math.sin(h.gap)*h.ry;
+ land.fillStyle(0xa79570).fillRect(gx-42,gy-35,84,70);for(let j=0;j<6;j++)land.lineStyle(3,0x6c604d).lineBetween(gx-42,gy-30+j*12,gx+42,gy-30+j*12);
+ s.add.text(h.x,h.y-55,h.name,{fontSize:'18px',color:'#fff0d2',backgroundColor:'#344b2b'}).setOrigin(.5).setDepth(5);
+ }
+ const lakeX=850,lakeY=2850,rx=405,ry=230;
+ const edge=a=>1+.065*Math.sin(a*5)+.045*Math.cos(a*3);
+ const inside=(x,y)=>{let dx=(x-lakeX)/rx,dy=(y-lakeY)/ry;return Math.hypot(dx,dy)<edge(Math.atan2(dy,dx));};
  const water=s.add.graphics().setDepth(-1.4);
- water.fillStyle(0x786e49).fillEllipse(lakeX,lakeY,rx*2+34,ry*2+30);
- water.fillStyle(0x315d58).fillEllipse(lakeX,lakeY,rx*2,ry*2);
- water.fillStyle(0x407d79).fillEllipse(lakeX,lakeY,rx*2-30,ry*2-28);
- for(let i=0;i<170;i++){let x=lakeX+(rand()*2-1)*(rx-25),y=lakeY+(rand()*2-1)*(ry-20);if(((x-lakeX)/rx)**2+((y-lakeY)/ry)**2<.78)water.fillStyle(i%2?0x8ab5a0:0x245b60,.35).fillRect(x,y,8+rand()*24,2);}
- // Water collision except for the accessible pier, extending from the north bank.
- for(let y=lakeY-ry;y<=lakeY+ry;y+=20)for(let x=lakeX-rx;x<=lakeX+rx;x+=20){if(((x-lakeX)/rx)**2+((y-lakeY)/ry)**2<1 && !(Math.abs(x-850)<62&&y<2780))rocks.push({x,y,r:11});}
- const pier=s.add.graphics().setDepth(-.8);pier.fillStyle(0x493625).fillRect(806,2620,88,148);
- for(let y=2624;y<2768;y+=12){pier.fillStyle(y%24===8?0x9b7850:0x82613d).fillRect(810,y,80,10);pier.lineStyle(1,0x4b3828).lineBetween(850,y,850,y+10);}
- for(const x of [806,894])for(const y of [2630,2690,2758]){pier.fillStyle(0x493625).fillRect(x-4,y-9,8,17);}
- const trail=[[800,1600],[790,1740],[680,1900],[760,2070],[950,2240],[1000,2450],[850,2610],[850,2660]];
- const branch=[[760,2070],[530,2170],[370,2350],[420,2520]];
- const nearTrail=(x,y,pts)=>pts.slice(1).some(([bx,by],i)=>{const [ax,ay]=pts[i],dx=bx-ax,dy=by-ay,u=Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy)));return Math.hypot(x-ax-u*dx,y-ay-u*dy)<100;});
- const clear=(x,y)=>nearTrail(x,y,trail)||nearTrail(x,y,branch)||Math.hypot(x-420,y-2460)<155||Math.hypot(x-980,y-2240)<130||((x-lakeX)/(rx+95))**2+((y-lakeY)/(ry+90))**2<1;
- for(let i=0;i<290;i++){const x=55+rand()*1490,y=1640+rand()*1510;if(clear(x,y)||rocks.some(r=>Math.hypot(x-r.x,y-r.y)<58))continue;const w=95+rand()*75;obj(i%3?'tree':'pine',x,y,w,w*(1.2+rand()*.35),40,32);}
- for(let i=0;i<260;i++){const x=40+rand()*1520,y=1620+rand()*1540;if(clear(x,y)||rocks.some(r=>Math.hypot(x-r.x,y-r.y)<24))continue;const w=18+rand()*28;obj(i%5?'bush':'flower',x,y,w,w);}
+ for(const [scale,c] of [[1.08,0x817e53],[1.02,0x596f59],[1,0x427c79],[.88,0x306575],[.65,0x28566c]])poly(water,Array.from({length:100},(_,i)=>{let a=i*Math.PI/50,k=edge(a)*scale;return [lakeX+Math.cos(a)*rx*k,lakeY+Math.sin(a)*ry*k];}),c);
+ for(let i=0;i<700;i++){let x=lakeX+(rand()*2-1)*rx,y=lakeY+(rand()*2-1)*ry;if(inside(x,y))water.fillStyle(i%3?0x9bc4b1:0xe7b478,.22).fillRect(x,y,5+rand()*30,2);}
+ // East-bank pier facing west, with collision opening restricted to deck.
+ const deck={x:1090,y:2800,w:285,h:90};
+ for(let y=lakeY-ry-30;y<=lakeY+ry+30;y+=18)for(let x=lakeX-rx-35;x<=lakeX+rx+35;x+=18){if(inside(x,y)&&!(x>=deck.x+12&&x<=deck.x+deck.w&&Math.abs(y-deck.y)<33))rocks.push({x,y,r:10});}
+ const pier=s.add.graphics().setDepth(-.8);pier.fillStyle(0x172e37,.5).fillRect(deck.x-5,deck.y-34,deck.w,90);pier.fillStyle(0x493625).fillRect(deck.x,deck.y-45,deck.w,90);
+ for(let x=deck.x+4;x<deck.x+deck.w-4;x+=13){pier.fillStyle(x%2?0xa78252:0x927044).fillRect(x,deck.y-41,11,82);pier.lineStyle(1,0x58422d).lineBetween(x,deck.y-8,x+10,deck.y-8);}
+ for(let x=deck.x+12;x<deck.x+deck.w;x+=65)for(let y of [deck.y-43,deck.y+43])pier.fillStyle(0x503b29).fillRect(x-4,y-8,9,16);
+ const clear=(x,y)=>routes.some(r=>nearTrail(x,y,r))||habitats.some(h=>((x-h.x)/(h.rx+45))**2+((y-h.y)/(h.ry+45))**2<1)||((x-lakeX)/(rx+65))**2+((y-lakeY)/(ry+65))**2<1;
+ for(const r of routes){const pts=r.map(([x,y])=>({x,y}));terrain.lineStyle(90,0x8b7951,.5).strokePoints(pts,false);roadMask.lineStyle(65,0xffffff).strokePoints(pts,false);}
+ for(let i=0;i<340;i++){let x=55+rand()*1490,y=1640+rand()*1510;if(clear(x,y)||rocks.some(r=>Math.hypot(x-r.x,y-r.y)<55))continue;let w=75+rand()*95;obj(i%3?'tree':'pine',x,y,w,w*(1.2+rand()*.35),38,30);}
+ for(let i=0;i<450;i++){let x=40+rand()*1520,y=1620+rand()*1540;if(inside(x,y)||routes.some(r=>nearTrail(x,y,r))||rocks.some(r=>Math.hypot(x-r.x,y-r.y)<25))continue;if(habitats.some(h=>Math.hypot(x-h.x,y-h.y)<125))continue;let w=14+rand()*25;obj(i%3?'flower':'bush',x,y,w,w);}
  s.villageObjects=objects;p.setPosition(800,1450);e.setVisible(false);manual=true;explore=true;tower=false;s.layoutWide();s.cameras.main.setBounds(0,0,W,H).startFollow(p,true,.10,.10);s.msg.setText('Explore a aldeia');
 }
 function exteriorUpdate(t,dt){
@@ -310,7 +324,7 @@ skillLabel.setAlign('center');ultimateLabel.setAlign('center');refreshSkillButto
         knob.setPosition(joyX,joyY)
     });
     const panel=document.createElement('div');panel.style.cssText='position:fixed;top:4px;left:50%;transform:translateX(-50%);z-index:20;background:#24172c;color:white;padding:5px;font:12px sans-serif;max-width:46vw';panel.innerHTML='<details><summary>TESTES</summary><button id="mode">IA ligada</button><select id="an"><option>idle</option><option>walk</option><option>attack</option><option>hurt</option><option>death</option></select><select id="di"><option value="down">Frente</option><option value="right">Direita</option><option value="up">Costas</option><option value="left">Esquerda</option></select><button id="replay">Repetir</button><label>Velocidade <input id="speed" type="range" min="0.5" max="2" step="0.25" value="1"></label><button id="reset">Reiniciar</button></details>';document.body.append(panel);const el=id=>document.getElementById(id);const preview=()=>{if(manual){e.play('g'+el('an').value+'-'+el('di').value);e.anims.timeScale=+el('speed').value;}};el('mode').onclick=()=>{manual=!manual;el('mode').textContent=manual?'IA desligada':'IA ligada';phase='chase';eh=em;ghurt=0;e.setVisible(true);e.anims.timeScale=1;if(manual)preview();};el('an').onchange=el('di').onchange=el('replay').onclick=preview;el('speed').oninput=()=>{if(manual)e.anims.timeScale=+el('speed').value;};el('reset').onclick=()=>location.reload();
-    const menu=document.createElement('div');menu.style.cssText='position:fixed;top:48%;left:50%;transform:translate(-50%,-50%);width:min(82vw,340px);z-index:21;background:#17121ef5;border:1px solid #9b7945;border-radius:10px;padding:16px 8px;color:white;text-align:center;font:16px sans-serif';menu.innerHTML='<b>Aldeia Medieval 0.2.4</b><br><button id="towerStart">Explorar aldeia</button> <button id="oldTower" style="display:none">Hordas</button> <button id="freeStart" style="display:none">Treino</button><br><button id="editHud">Personalizar HUD</button> <button id="diag">Diagnóstico</button><br><small id="towerProgress"></small>';document.body.append(menu);el('towerProgress').textContent='Laboratório · exploração livre';el('editHud').onclick=()=>this.openHudEditor();el('diag').onclick=()=>alert(window.arenaErrors.join('\n')||'Nenhum erro registrado');el('towerStart').onclick=()=>{panel.style.display='none';menu.remove();beginStats();buildExterior(this);};el('oldTower').onclick=()=>{tower=true;kills=0;towerSpawned=0;e.setVisible(false);panel.style.display='none';menu.remove();beginStats();startWave(this.time.now);};el('freeStart').onclick=()=>{menu.remove();beginStats();};const back=document.createElement('button');back.textContent='Menu';back.style.cssText='position:fixed;top:4px;left:50%;transform:translateX(-50%);z-index:22;';back.onclick=()=>location.reload();document.body.append(back);const full=document.createElement('button');full.textContent='Tela cheia';full.style.cssText='position:fixed;top:4px;right:calc(50% - 160px);z-index:22;padding:5px 10px;background:#24172c;color:white;border:1px solid #9b7945;border-radius:4px';full.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else throw Error('unsupported');}catch(e){full.textContent='Abra no Chrome';}scheduleViewport();};document.body.append(full);
+    const menu=document.createElement('div');menu.style.cssText='position:fixed;top:48%;left:50%;transform:translate(-50%,-50%);width:min(82vw,340px);z-index:21;background:#17121ef5;border:1px solid #9b7945;border-radius:10px;padding:16px 8px;color:white;text-align:center;font:16px sans-serif';menu.innerHTML='<b>Aldeia Medieval 0.2.5</b><br><button id="towerStart">Explorar aldeia</button> <button id="oldTower" style="display:none">Hordas</button> <button id="freeStart" style="display:none">Treino</button><br><button id="editHud">Personalizar HUD</button> <button id="diag">Diagnóstico</button><br><small id="towerProgress"></small>';document.body.append(menu);el('towerProgress').textContent='Laboratório · exploração livre';el('editHud').onclick=()=>this.openHudEditor();el('diag').onclick=()=>alert(window.arenaErrors.join('\n')||'Nenhum erro registrado');el('towerStart').onclick=()=>{panel.style.display='none';menu.remove();beginStats();buildExterior(this);};el('oldTower').onclick=()=>{tower=true;kills=0;towerSpawned=0;e.setVisible(false);panel.style.display='none';menu.remove();beginStats();startWave(this.time.now);};el('freeStart').onclick=()=>{menu.remove();beginStats();};const back=document.createElement('button');back.textContent='Menu';back.style.cssText='position:fixed;top:4px;left:50%;transform:translateX(-50%);z-index:22;';back.onclick=()=>location.reload();document.body.append(back);const full=document.createElement('button');full.textContent='Tela cheia';full.style.cssText='position:fixed;top:4px;right:calc(50% - 160px);z-index:22;padding:5px 10px;background:#24172c;color:white;border:1px solid #9b7945;border-radius:4px';full.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else throw Error('unsupported');}catch(e){full.textContent='Abra no Chrome';}scheduleViewport();};document.body.append(full);
     const orientation=matchMedia('(orientation: portrait)');const syncOrientation=()=>{if(orientation.matches){joy=null;vec={x:0,y:0};knob.setPosition(joyX,joyY);this.scene.pause();}else this.scene.resume(); scheduleViewport();};orientation.addEventListener('change',syncOrientation);syncOrientation();
     setupVillageInteraction();keys=this.input.keyboard.addKeys('W,A,S,D,UP,DOWN,LEFT,RIGHT,SPACE,SHIFT');window.arenaReady=true;document.getElementById('bootError')?.remove();
 }
@@ -513,7 +527,7 @@ function update(t,delta){
         this.msg.setText(phase==='windup'?'PERIGO! Saia da área vermelha':phase==='recover'?'Agora é a sua chance!':'Observe o ataque e esquive!');
     skillUpdate(t,dt);
      bladeUpdate(t);
-    if(tower)towerUpdate(t,dt);if(explore){if(this.villageObjects){for(const item of this.villageObjects)item.o.setDepth(2+item.y/4000);p.setDepth(2+(p.y+20)/4000);}this.msg.setText(p.y>1600?"Explore a floresta":"Explore a aldeia");waveLabel.setText(p.y>1600?"Floresta · teste 0.2.4":"Aldeia Medieval · teste 0.2.4");}
+    if(tower)towerUpdate(t,dt);if(explore){if(this.villageObjects){for(const item of this.villageObjects)item.o.setDepth(2+item.y/4000);p.setDepth(2+(p.y+20)/4000);}this.msg.setText(p.y>1600?"Explore a floresta":"Explore a aldeia");waveLabel.setText(p.y>1600?"Floresta · teste 0.2.5":"Aldeia Medieval · teste 0.2.5");}
     if(explore&&exteriorCharacterShadows){
       const g=exteriorCharacterShadows;g.clear();
       for(const o of [p,...mobs.filter(m=>m.hp>0).map(m=>m.sprite)]){
