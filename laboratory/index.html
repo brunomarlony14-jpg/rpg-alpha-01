@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Aldeia Medieval 0.2.5a1</title>
+<title>Aldeia Medieval 0.2.6</title>
 <style>
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101014;touch-action:none}
 #game{position:fixed;left:0;top:0;width:100vw;height:100vh;width:100dvw;height:100dvh;overflow:hidden;}
@@ -167,7 +167,18 @@ function setupVillageInteraction(){
  window.addEventListener('keydown',ev=>{if(ev.repeat)return;if(readingOpen&&ev.key==='Escape'){ev.preventDefault();closeInteraction();}else if(!readingOpen&&ev.key.toLowerCase()==='e'&&nearbyInteraction()){ev.preventDefault();openInteraction();}});
 }
 
+let labRegion='village', labLayers=null;
+function switchLabRegion(s,region){
+ if(!labLayers||labRegion===region)return;
+ const old=labLayers[labRegion], next=labLayers[region];
+ for(const o of old)o.removeFromDisplayList();
+ for(const o of next)o.addToDisplayList();
+ labRegion=region;
+ s.cameras.main.setBounds(0,region==='village'?0:1600,1600,1600);
+ s.cameras.main.centerOn(p.x,p.y);
+}
 function buildExterior(s){
+ const before=new Set(s.children.list);
  rocks=[]; const W=1600,H=3200; let seed=812; const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
  const ground=s.add.tileSprite(0,0,W,H,'a_grass').setOrigin(0).setDepth(-3);ground.setTileScale(2);
  const terrain=s.add.graphics().setDepth(-2);for(let i=0;i<12500;i++){rand();rand();rand();rand();} // preserve placement seed
@@ -175,7 +186,7 @@ function buildExterior(s){
  path([[800,0],[780,240],[820,500],[800,800],[830,1080],[800,1600],[790,1740],[680,1900],[760,2070],[950,2240],[1000,2450],[1000,2450]],112);path([[760,2070],[530,2170],[370,2350],[420,2520]],76);path([[440,510],[470,650],[620,800],[980,800],[1130,650],[1160,510]],82);path([[440,1200],[500,1040],[650,900],[950,900],[1100,1040],[1160,1200]],82);
  const road=s.add.tileSprite(0,0,W,H,'a_dirt').setOrigin(0).setTileScale(2).setDepth(-1.8);road.setMask(roadMask.createGeometryMask());
  s.add.tileSprite(570,570,460,460,'a_stone').setOrigin(0).setTileScale(2).setDepth(-1.5);
- const shadow=s.add.graphics().setDepth(-1);const block=(x,y,w,h)=>{for(let xx=x+12;xx<x+w;xx+=24)for(let yy=y+12;yy<y+h;yy+=24)rocks.push({x:xx,y:yy,r:12});};
+ let shadow=s.add.graphics().setDepth(-1);const block=(x,y,w,h)=>{for(let xx=x+12;xx<x+w;xx+=24)for(let yy=y+12;yy<y+h;yy+=24)rocks.push({x:xx,y:yy,r:12});};
  const objects=[];const obj=(key,x,y,w,h,bw=0,bh=0)=>{shadow.fillStyle(0x172419,.28).fillEllipse(x,y,w*.85,Math.min(40,h*.2));const o=s.add.image(x,y,'a_'+key).setOrigin(.5,1).setDisplaySize(w,h);objects.push({o,y});if(bw)block(x-bw/2,y-bh,bw,bh);return o;};
  const building=(key,x,y,w,h,name)=>{obj(key,x,y,w,h,w*.78,h*.48);s.add.text(x,y+28,name,{fontFamily:'sans-serif',fontSize:'17px',color:'#fff0d2',backgroundColor:'#293529'}).setOrigin(.5).setDepth(5);};
  building('home',440,510,300,330,'Casa do protagonista');building('church',1160,510,260,340,'Igreja · modelo provisório');building('forge',440,1200,340,340,'Casa do ferreiro');building('inn',1160,1200,360,350,'Taverna');
@@ -189,6 +200,8 @@ function buildExterior(s){
  for(let i=0;i<52;i++){let x=65+rand()*1470,y=90+rand()*1440;if(x>250&&x<1350&&y>230&&y<1350||Math.abs(x-800)<115)continue;obj(i%2?'tree':'pine',x,y,90+rand()*45,115+rand()*45,35,30);}
  for(let i=0;i<70;i++){let x=60+rand()*1480,y=60+rand()*1480;if(Math.abs(x-800)<100||x>300&&x<1300&&y>550&&y<1050)continue;if(rocks.some(r=>Math.hypot(x-r.x,y-r.y)<40))continue;obj(i%3?'flower':'bush',x,y,30,30);}
 
+ const villageSet=new Set(s.children.list.filter(o=>!before.has(o)));
+ shadow=s.add.graphics().setDepth(-1);
  // Forest habitats: walkable terraces, cliff barriers and peaceful lake.
  const trail=[[800,1600],[790,1740],[680,1900],[760,2070],[950,2240],[1000,2450],[1000,2450]];
  const routes=[trail,[[680,1900],[500,1900],[330,1900]],[[760,2070],[530,2170],[370,2350],[330,2480]],[[950,2240],[1150,2190],[1260,2050],[1260,1840]],[[1000,2450],[1400,2520],[1400,2800],[1250,2800]]];
@@ -228,10 +241,15 @@ function buildExterior(s){
  const tile=document.createElement('canvas');tile.width=dirtImage.width*2;tile.height=dirtImage.height*2;
  const tc=tile.getContext('2d');tc.imageSmoothingEnabled=false;tc.drawImage(dirtImage,0,0,tile.width,tile.height);
  ctx.fillStyle=ctx.createPattern(tile,'repeat');ctx.fillRect(0,0,W,H);ctx.globalCompositeOperation='destination-in';ctx.drawImage(maskImage,0,0);ctx.globalCompositeOperation='source-over';roadTex.refresh();
- road.clearMask(true);roadMask.destroy();road.destroy();s.textures.remove('labRoadMask');s.add.image(0,0,'labRoad').setOrigin(0).setDepth(-1.8);
+ road.clearMask(true);roadMask.destroy();road.destroy();villageSet.delete(road);s.textures.remove('labRoadMask');
+ const roadImage=s.add.image(0,0,'labRoad').setOrigin(0).setDepth(-1.8);
  for(const item of objects)item.o.setDepth(2+item.y/4000);
  buildRockGrid();
- s.villageObjects=objects;p.setPosition(800,1450);e.setVisible(false);manual=true;explore=true;tower=false;s.layoutWide();s.cameras.main.setBounds(0,0,W,H).startFollow(p,true,.10,.10);s.msg.setText('Explore a aldeia');
+ const shared=new Set([ground,terrain,roadImage,exteriorCharacterShadows]);
+ labLayers={village:[...villageSet].filter(o=>!shared.has(o)),forest:s.children.list.filter(o=>!before.has(o)&&!villageSet.has(o)&&!shared.has(o))};
+ for(const o of labLayers.forest)o.removeFromDisplayList();
+ labRegion='village';
+ s.villageObjects=objects;p.setPosition(800,1450);e.setVisible(false);manual=true;explore=true;tower=false;s.layoutWide();s.cameras.main.setBounds(0,0,W,1600).startFollow(p,true,.10,.10);s.msg.setText('Explore a aldeia');
 }
 function exteriorUpdate(t,dt){
  for(let i=0;i<exteriorTorches.length;i++){let f=exteriorTorches[i];f.setScale(1+.22*Math.sin(t/90+i*2)).setAlpha(.22+.12*Math.sin(t/120+i));}for(const f of exteriorFog){f.x+=dt*9;if(f.x>1400)f.x=-200;}
@@ -335,7 +353,7 @@ skillLabel.setAlign('center');ultimateLabel.setAlign('center');refreshSkillButto
         knob.setPosition(joyX,joyY)
     });
     const panel=document.createElement('div');panel.style.cssText='position:fixed;top:4px;left:50%;transform:translateX(-50%);z-index:20;background:#24172c;color:white;padding:5px;font:12px sans-serif;max-width:46vw';panel.innerHTML='<details><summary>TESTES</summary><button id="mode">IA ligada</button><select id="an"><option>idle</option><option>walk</option><option>attack</option><option>hurt</option><option>death</option></select><select id="di"><option value="down">Frente</option><option value="right">Direita</option><option value="up">Costas</option><option value="left">Esquerda</option></select><button id="replay">Repetir</button><label>Velocidade <input id="speed" type="range" min="0.5" max="2" step="0.25" value="1"></label><button id="reset">Reiniciar</button></details>';document.body.append(panel);const el=id=>document.getElementById(id);const preview=()=>{if(manual){e.play('g'+el('an').value+'-'+el('di').value);e.anims.timeScale=+el('speed').value;}};el('mode').onclick=()=>{manual=!manual;el('mode').textContent=manual?'IA desligada':'IA ligada';phase='chase';eh=em;ghurt=0;e.setVisible(true);e.anims.timeScale=1;if(manual)preview();};el('an').onchange=el('di').onchange=el('replay').onclick=preview;el('speed').oninput=()=>{if(manual)e.anims.timeScale=+el('speed').value;};el('reset').onclick=()=>location.reload();
-    const menu=document.createElement('div');menu.style.cssText='position:fixed;top:48%;left:50%;transform:translate(-50%,-50%);width:min(82vw,340px);z-index:21;background:#17121ef5;border:1px solid #9b7945;border-radius:10px;padding:16px 8px;color:white;text-align:center;font:16px sans-serif';menu.innerHTML='<b>Aldeia Medieval 0.2.5a1</b><br><button id="towerStart">Explorar aldeia</button> <button id="oldTower" style="display:none">Hordas</button> <button id="freeStart" style="display:none">Treino</button><br><button id="editHud">Personalizar HUD</button> <button id="diag">Diagnóstico</button><br><small id="towerProgress"></small>';document.body.append(menu);el('towerProgress').textContent='Laboratório · exploração livre';el('editHud').onclick=()=>this.openHudEditor();el('diag').onclick=()=>alert(window.arenaErrors.join('\n')||'Nenhum erro registrado');el('towerStart').onclick=()=>{panel.style.display='none';menu.remove();beginStats();buildExterior(this);};el('oldTower').onclick=()=>{tower=true;kills=0;towerSpawned=0;e.setVisible(false);panel.style.display='none';menu.remove();beginStats();startWave(this.time.now);};el('freeStart').onclick=()=>{menu.remove();beginStats();};const back=document.createElement('button');back.textContent='Menu';back.style.cssText='position:fixed;top:4px;left:50%;transform:translateX(-50%);z-index:22;';back.onclick=()=>location.reload();document.body.append(back);const full=document.createElement('button');full.textContent='Tela cheia';full.style.cssText='position:fixed;top:4px;right:calc(50% - 160px);z-index:22;padding:5px 10px;background:#24172c;color:white;border:1px solid #9b7945;border-radius:4px';full.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else throw Error('unsupported');}catch(e){full.textContent='Abra no Chrome';}scheduleViewport();};document.body.append(full);
+    const menu=document.createElement('div');menu.style.cssText='position:fixed;top:48%;left:50%;transform:translate(-50%,-50%);width:min(82vw,340px);z-index:21;background:#17121ef5;border:1px solid #9b7945;border-radius:10px;padding:16px 8px;color:white;text-align:center;font:16px sans-serif';menu.innerHTML='<b>Aldeia Medieval 0.2.6</b><br><button id="towerStart">Explorar aldeia</button> <button id="oldTower" style="display:none">Hordas</button> <button id="freeStart" style="display:none">Treino</button><br><button id="editHud">Personalizar HUD</button> <button id="diag">Diagnóstico</button><br><small id="towerProgress"></small>';document.body.append(menu);el('towerProgress').textContent='Laboratório · exploração livre';el('editHud').onclick=()=>this.openHudEditor();el('diag').onclick=()=>alert(window.arenaErrors.join('\n')||'Nenhum erro registrado');el('towerStart').onclick=()=>{panel.style.display='none';menu.remove();beginStats();buildExterior(this);};el('oldTower').onclick=()=>{tower=true;kills=0;towerSpawned=0;e.setVisible(false);panel.style.display='none';menu.remove();beginStats();startWave(this.time.now);};el('freeStart').onclick=()=>{menu.remove();beginStats();};const back=document.createElement('button');back.textContent='Menu';back.style.cssText='position:fixed;top:4px;left:50%;transform:translateX(-50%);z-index:22;';back.onclick=()=>location.reload();document.body.append(back);const full=document.createElement('button');full.textContent='Tela cheia';full.style.cssText='position:fixed;top:4px;right:calc(50% - 160px);z-index:22;padding:5px 10px;background:#24172c;color:white;border:1px solid #9b7945;border-radius:4px';full.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else throw Error('unsupported');}catch(e){full.textContent='Abra no Chrome';}scheduleViewport();};document.body.append(full);
     const orientation=matchMedia('(orientation: portrait)');const syncOrientation=()=>{if(orientation.matches){joy=null;vec={x:0,y:0};knob.setPosition(joyX,joyY);this.scene.pause();}else this.scene.resume(); scheduleViewport();};orientation.addEventListener('change',syncOrientation);syncOrientation();
     const fps=document.createElement('div');fps.id='labFps';fps.style.cssText='position:fixed;bottom:4px;left:50%;transform:translateX(-50%);color:white;background:#0009;padding:3px 8px;font:12px monospace;z-index:18;pointer-events:none';document.body.append(fps);setupVillageInteraction();keys=this.input.keyboard.addKeys('W,A,S,D,UP,DOWN,LEFT,RIGHT,SPACE,SHIFT');window.arenaReady=true;document.getElementById('bootError')?.remove();
 }
@@ -357,7 +375,8 @@ function move(o,x,y){
         const ox=o.x,oy=o.y;
         o[axis]=clamp(old+(axis==='x'?x:y),axis==='x'?(explore?25:175):(explore?25:118),axis==='x'?(explore?1575:785):(explore?3175:522));
         if(tower&&explore&&o===p&&axis==='y'&&y<0){const gate=exteriorGroups[exteriorNext-1];if(gate&&mobs.some(m=>m.hp>0)&&o.y<gate.y-100)o.y=old;}
-        if(nearbyRocks(o.x,o.y).some(r=>{const d=(o.x-r.x)**2+(o.y-r.y)**2;return d<(r.r+15)**2&&d<(ox-r.x)**2+(oy-r.y)**2;})) o[axis]=old;
+        if(explore&&o===p&&axis==='y'&&((old<1600)!==(o.y<1600))&&Math.abs(o.x-800)>90)o.y=old;
+         if(nearbyRocks(o.x,o.y).some(r=>{const d=(o.x-r.x)**2+(o.y-r.y)**2;return d<(r.r+15)**2&&d<(ox-r.x)**2+(oy-r.y)**2;})) o[axis]=old;
     }
 }
 let towerDamageUntil=0;
@@ -543,7 +562,7 @@ function update(t,delta){
         this.msg.setText(phase==='windup'?'PERIGO! Saia da área vermelha':phase==='recover'?'Agora é a sua chance!':'Observe o ataque e esquive!');
     skillUpdate(t,dt);
      bladeUpdate(t);
-    if(tower)towerUpdate(t,dt);if(explore){if(this.villageObjects){p.setDepth(2+(p.y+20)/4000);}this.msg.setText(p.y>1600?"Explore a floresta":"Explore a aldeia");waveLabel.setText(p.y>1600?"Floresta · teste 0.2.5a1":"Aldeia Medieval · teste 0.2.5a1");}
+    if(tower)towerUpdate(t,dt);if(explore){switchLabRegion(this,p.y>=1600?'forest':'village');if(this.villageObjects){p.setDepth(2+(p.y+20)/4000);}this.msg.setText(p.y>=1600?"Explore a floresta":"Explore a aldeia");waveLabel.setText(p.y>=1600?"Floresta · teste 0.2.6":"Aldeia Medieval · teste 0.2.6");}
     if(explore&&exteriorCharacterShadows){
       const g=exteriorCharacterShadows;g.clear();
       for(const o of [p,...mobs.filter(m=>m.hp>0).map(m=>m.sprite)]){
