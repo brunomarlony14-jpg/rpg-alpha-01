@@ -14,13 +14,29 @@ function menu(){screen='menu';bg('menu');hit('Novo Jogo',48,31,47,14,()=>showSlo
 function showSlots(m=mode){mode=m;screen='slots';bg('slots');if(m==='continue')label('Continuar campanha',28,2,48,13);slots.forEach((s,i)=>{const y=29+i*18.4;if(s)label(s.name,55,y+3,26,9);hit('Slot '+(i+1)+(s?' '+s.name:' vazio'),20,y,65,16,()=>{selected=i;if(m==='continue'){if(s)campaign();return}if(s){panel('Sobrescrever campanha?',`O progresso de ${s.name} será substituído somente após a confirmação final.`,[['Prosseguir',()=>{name='';nameScreen()}],['Cancelar',()=>showSlots(m)]])}else {name='';nameScreen()}})});hit('Voltar',54,87,23,10,menu)}
 function nameScreen(){screen='name';bg('name');const input=document.createElement('input');input.className='name';input.placeholder='Digite seu nome';input.maxLength=20;input.value=name;input.setAttribute('aria-label','Nome do personagem');stage.append(input);const next=()=>{name=input.value.trim();if(!name){input.focus();return}confirm()};input.onkeydown=e=>{if(e.key==='Enter')next()};hit('Confirmar',39,63,36,13,next);hit('Voltar',54,87,22,10,()=>showSlots('new'))}
 function confirm(){screen='confirm';bg('confirm');label(`Iniciar a campanha no Slot ${selected+1} com o nome “${name}”?`,27,34,47,21);hit('Sim',26,60,27,12,()=>{const old=slots[selected];slots[selected]={name,chapter:0,createdAt:new Date().toISOString()};if(!save()){slots[selected]=old;panel('Não foi possível salvar','O armazenamento local está indisponível.',[['Voltar',confirm]]);return}campaign()});hit('Não',57,60,25,12,nameScreen);hit('Voltar',54,87,23,10,nameScreen)}
-function campaign(){screen='campaign';panel('Campanha',`${slots[selected].name} — Slot ${selected+1}. Salvamento criado. A história jogável ainda está em desenvolvimento.`,[['Menu principal',menu]])}
-function tower(){screen='tower';panel('Torre do Apocalipse','Acessar a versão atual da Torre.',[['Entrar',()=>navigate('arena/')],['Voltar',menu]])}
-function dev(){screen='dev';panel('Modo Desenvolvedor','Ambientes de teste existentes.',[['Arena',()=>navigate('arena/')],['Laboratório',()=>navigate('laboratory/')],['Voltar',menu]])}
-function settings(){screen='settings';panel('Configurações','Áudio, gráficos e controles serão integrados em uma próxima etapa.',[['Tela cheia',fullscreen],['Sair da tela cheia',()=>{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}],['Voltar',menu]])}
+function campaign(){screen='campaign';launch('campaign','village',{slot:selected+1})}
+function tower(){screen='tower';launch('tower','exterior')}
+function dev(){screen='dev';panel('Modo Desenvolvedor','', [['Laboratório de cenários',scenarios],['Laboratório de Criaturas',creatures],['Voltar',menu]])}
+function creatures(){screen='creatures';panel('Laboratório de Criaturas','', [['Inspeção de animações e treino livre',()=>launch('free','village')],['Combate por hordas',()=>launch('hordes','village')],['Voltar',dev]])}
+function scenarios(){screen='scenarios';panel('Carregar cenário','', [['Aldeia Medieval',()=>launch('scenario','village')],['Exterior da Torre',()=>launch('scenario','exterior')],['Primeiro salão da Torre',()=>launch('scenario','exterior',{room:'hall'})],['Salão de Malphas',()=>launch('scenario','exterior',{room:'boss'})],['Voltar',dev]])}
+function settings(){screen='settings';panel('Configurações','', [['Personalizar HUD',()=>launch('hud','village')],['Diagnóstico',diagnostics],['Tela cheia',fullscreen],['Sair da tela cheia',()=>{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}],['Voltar',menu]])}
+function diagnostics(){screen='diagnostics';panel('Diagnóstico','Escolha o ambiente para verificar.', [['Campanha / Laboratório',()=>launch('diagnostic','village')],['Torre do Apocalipse',()=>launch('diagnostic','exterior')],['Voltar',settings]])}
+let activePlay=null;
+function returnTo(dest){
+  activePlay=null;document.body.classList.remove('nx-playing');stage.hidden=false;
+  if(dest==='dev')dev();else if(dest==='creatures')creatures();else if(dest==='settings')settings();else menu();
+}
+function launch(mode,scene,extra={}){
+  if(activePlay)return;
+  if(!window.NexorynPlay){navigate('interface/play.html?'+new URLSearchParams({mode,scene,...extra}));return}
+  document.body.classList.add('nx-playing');stage.hidden=true;
+  try{activePlay=window.NexorynPlay.open(new URLSearchParams({mode,scene,...extra}),returnTo)}
+  catch(e){console.error(e);returnTo('menu')}
+}
 function credits(){screen='credits';panel('Créditos','NEXORYN — THE UNBORN KING. Criação e direção: Bruno Marlony.',[['Voltar',menu]])}
-window.addEventListener('pageshow',e=>{if(e.persisted)menu()});
-if(new URLSearchParams(location.search).get('menu')==='1')menu();else intro();
+window.addEventListener('pageshow',e=>{if(e.persisted&&!activePlay)menu()});
+const entry=new URLSearchParams(location.search);if(entry.get('screen')==='settings')settings();else if(entry.get('screen')==='dev')dev();else if(entry.get('screen')==='creatures')creatures();else if(entry.get('menu')==='1')menu();else intro();
 
 function navigate(path){const d=document.createElement("div");d.className="loading";d.setAttribute("role","status");d.innerHTML='<svg viewBox="0 0 64 84" aria-hidden="true"><path d="M8 5H56M8 79H56M13 6C13 28 20 34 32 42C44 50 51 56 51 78M51 6C51 28 44 34 32 42C20 50 13 56 13 78" fill="none" stroke="#d9b46c" stroke-width="4"/><path d="M19 18H45L32 35ZM18 70L32 49L46 70Z" fill="#a52b46"/></svg><strong>NEXORYN</strong><span>Carregando ambiente…</span>';document.body.append(d);setTimeout(()=>location.assign(new URL(path,document.baseURI)),180)}
 window.addEventListener("pageshow",()=>document.querySelectorAll(".loading").forEach(e=>e.remove()));
+

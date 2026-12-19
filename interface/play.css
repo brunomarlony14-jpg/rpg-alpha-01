@@ -1,0 +1,9 @@
+.nx-playing .rotate{display:none!important}
+.nx-play-host{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;background:#100619;color:#f1ce89;z-index:9999;font-family:Georgia,serif;}
+.nx-play-host *{box-sizing:border-box}
+.nx-play-host iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;pointer-events:none}
+.nx-play-host iframe.ready{opacity:1;pointer-events:auto}
+.nx-loading{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px;background:radial-gradient(ellipse,#36192e,#100619 75%);text-align:center;padding:20px;z-index:2}
+.nx-loading[hidden],.nx-loading button[hidden]{display:none}
+.nx-loading button{font:inherit;color:inherit;background:#391426;border:2px double #c69a55;border-radius:4px;padding:8px 20px;cursor:pointer}
+.nx-loading [data-message]{max-width:90vw}
