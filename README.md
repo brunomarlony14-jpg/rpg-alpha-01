@@ -1,2 +1,25 @@
-# rpg-alpha-01
-RPG medieval 2D — Alpha 0.1 — Campo de Testes.
+# NEXORYN — Alpha 0.5.6
+
+RPG medieval 2D em desenvolvimento, utilizando Phaser 3.90.0, HTML, CSS e JavaScript.
+
+Esta cópia prepara a versão de testes 0.5.6 para integração à estrutura existente do repositório. As entradas originais permanecem em index.html, arena/index.html e laboratory/index.html.
+
+## Executar
+
+Sirva a raiz do projeto por HTTP (por exemplo, com Python 3: python -m http.server 8000) e abra a página inicial. A biblioteca Phaser é carregada de um CDN; há necessidade de conexão para o primeiro carregamento.
+
+## Testes
+
+Com Node.js instalado, na raiz do projeto:
+
+```sh
+node --test tests/*.test.cjs
+```
+
+Os testes verificam lógica de criaturas, persistência do HUD e condições das portas da Torre. Também é necessário validar a jogabilidade em dispositivo Android.
+
+## Organização
+
+Veja [Diretrizes de arquitetura e desenvolvimento](docs/ARQUITETURA_NEXORYN.md) e [Guia de integração](docs/MIGRACAO_056.md).
+
+Este pacote não representa uma publicação na ramificação principal.
