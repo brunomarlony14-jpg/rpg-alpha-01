@@ -40,3 +40,20 @@ Os demais recursos da cópia (inclusive os 31 PNGs) coincidiam com a versão ofi
 7. Após aprovação, propor e integrar à main; não alterar o destino de hospedagem sem verificar a configuração existente.
 
 A cópia empacotada não inclui arquivos de configuração interna da hospedagem, histórico Git ou dados locais do navegador. O HUD e salvamentos de endereços diferentes não são automaticamente compartilhados.
+
+## Verificação técnica após a integração — 18/12/2026
+
+- Commit de código homologado por testes automatizados: `c9d95438d364958266129c32cdd934d5b29d625c` (develop).
+- Comparação do pacote NEXORYN_056_Integracao_GitHub.zip com a árvore do commit: 57 arquivos idênticos por SHA de blob; a diferença documental em docs/MIGRACAO_056.md é esperada. O arquivo legado laboratory/goblins.html existe no repositório e foi preservado.
+- `node --test tests/*.test.cjs`: 3 testes aprovados, 0 falhas. Os arquivos de teste e de código avaliados coincidem com o commit.
+- Candidato 0.5.7 RC1 recuperado separadamente: 5 testes aprovados, sem integração nesta etapa. Malphas e seus valores/arte provisórios ficam fora da base 0.5.6 até a conclusão da homologação.
+
+### Homologação prática pendente (Android)
+
+- [ ] Menu: iniciar jogo, voltar, abrir Torre e Laboratório; Novo Jogo não abre a aldeia experimental.
+- [ ] HUD/controles: tela cheia, toque simultâneo, ataque/esquiva/salto e persistência de preferências após recarregar.
+- [ ] Laboratório: selecionar criaturas, animações e combate; validar escala, direção, colisões, dano e morte.
+- [ ] Torre: exterior, primeiro salão, condições das passagens e acesso permitido à sala do chefe.
+- [ ] Verificar separação de progresso Campanha/Torre, além de desempenho (50 FPS exploração, 45 FPS combate como metas mínimas).
+
+A homologação prática ainda não foi executada. Não mesclar à main sem aprovação explícita de Bruno.
