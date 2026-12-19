@@ -1,8 +1,8 @@
-# NEXORYN — Alpha 0.5.6a
+# NEXORYN — Alpha 0.5.6b
 
 RPG medieval 2D em desenvolvimento, utilizando Phaser 3.90.0, HTML, CSS e JavaScript.
 
-A versão Alpha 0.5.6 foi aprovada por Bruno em 18/12/2026 e permanece na main. A versão 0.5.6a é uma atualização estrutural candidata em develop; não inclui novos combates ou conteúdo experimental. As entradas originais permanecem em index.html, arena/index.html e laboratory/index.html.
+A versão Alpha 0.5.6 foi aprovada por Bruno em 18/12/2026 e permanece na main. A versão 0.5.6b candidata em develop corrige a separação da Campanha e a recuperação de carregamento sobre a 0.5.6a estrutural; não inclui novos combates ou conteúdo experimental. As entradas originais permanecem em index.html, arena/index.html e laboratory/index.html.
 
 ## Executar
 
@@ -22,4 +22,4 @@ Os testes verificam lógica de criaturas, persistência do HUD, condições das 
 
 Veja [Diretrizes de arquitetura e desenvolvimento](docs/ARQUITETURA_NEXORYN.md) e [Guia de integração](docs/MIGRACAO_056.md).
 
-A branch `main` mantém a versão estável; `develop` destina-se às próximas integrações. A 0.5.7 RC1 não faz parte desta versão. Consulte [Migração estrutural 0.5.6a](docs/MIGRACAO_056a.md).
+A branch `main` mantém a versão estável; `develop` destina-se às próximas integrações. A 0.5.7 RC1 não faz parte desta versão. Consulte [Migração estrutural 0.5.6a](docs/MIGRACAO_056a.md) e [Homologação 0.5.6b](docs/HOMOLOGACAO_056b.md).

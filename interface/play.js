@@ -6,7 +6,6 @@ function open(params,onReturn){
 const mode = params.get('mode');
 const zone = params.get('scene');
 const modes = {
-  campaign: {zone:'village', action:'towerStart', title:'Campanha'},
   tower: {zone:'exterior', action:'towerStart', title:'Torre do Apocalipse'},
   scenario: {action:'towerStart', title:'Laboratório de cenários', dest:'dev'},
   hordes: {zone:'village', action:'oldTower', title:'Laboratório de Criaturas — combate por hordas', dest:'creatures'},
@@ -18,12 +17,20 @@ const config = Object.hasOwn(modes,mode) ? modes[mode] : null;
 const hosted=!!onReturn;
 const siteRoot=new URL(hosted?'./':'../',location.href);
 const host=document.createElement('section');host.className='nx-play-host';host.setAttribute('aria-label','Ambiente de jogo NEXORYN');
-host.innerHTML='<iframe class="nx-game-frame" title="Ambiente de jogo NEXORYN" allow="fullscreen" allowfullscreen></iframe><section class="nx-loading" role="status"><strong>NEXORYN</strong><span data-message>Carregando ambiente…</span><button data-retry hidden>Tentar novamente</button><button data-return>Voltar ao menu principal</button></section>';
+host.innerHTML='<section class="nx-loading" role="status"><strong>NEXORYN</strong><span data-message>Carregando ambiente…</span><span data-detail></span><button data-retry hidden>Tentar novamente</button><button data-return>Voltar ao menu principal</button></section>';
 document.body.append(host);
-const frame=host.querySelector('iframe'),loader=host.querySelector('.nx-loading'),message=host.querySelector('[data-message]'),retry=host.querySelector('[data-retry]');
-let checkTimer,currentDoc,closed=false;
+const loader=host.querySelector('.nx-loading'),message=host.querySelector('[data-message]'),detail=host.querySelector('[data-detail]'),retry=host.querySelector('[data-retry]');
+const BOOT_LIMIT_MS=35000, SLOW_MS=12000;
+let frame=null,checkTimer=null,closed=false,attempt=0,state='idle';
 const titleBefore=document.title;
-function dispose(){if(closed)return;closed=true;clearInterval(checkTimer);try{frame.contentWindow?.nxDestroyGame?.()}catch(_){} host.remove();document.title=titleBefore;}
+function clearWatch(){if(checkTimer!==null){clearInterval(checkTimer);checkTimer=null}}
+function discardFrame(){
+  const old=frame;frame=null;
+  if(!old)return;
+  try{old.contentWindow?.nxDestroyGame?.()}catch(_){}
+  old.remove();
+}
+function dispose(){if(closed)return;closed=true;state='closed';clearWatch();discardFrame();host.remove();document.title=titleBefore;}
 function goBack(dest=config?.dest||'menu'){
   if(closed)return;dispose();
   if(hosted){onReturn(dest);return}
@@ -32,10 +39,13 @@ function goBack(dest=config?.dest||'menu'){
   location.replace(back.href);
 }
 host.querySelector('[data-return]').onclick=()=>goBack('menu');
-retry.onclick=()=>{if(!closed){currentDoc=null;loading();frame.src=frame.src;}};
-function fail(text){clearInterval(checkTimer);message.textContent=text;retry.hidden=false;loader.hidden=false;frame.classList.remove('ready');}
-function loading(){frame.classList.remove('ready');loader.hidden=false;retry.hidden=true;message.textContent='Carregando ambiente…';}
-function show(){loader.hidden=true;frame.classList.add('ready');}
+retry.onclick=()=>{if(!closed&&state==='failed'&&config&&zoneValid)startAttempt()};
+function fail(text,canRetry=true,reason=''){
+  if(closed)return;
+  state='failed';clearWatch();discardFrame();
+  message.textContent=text;detail.textContent=reason;retry.hidden=!canRetry;loader.hidden=false;
+}
+function show(){state='ready';clearWatch();loader.hidden=true;frame.classList.add('ready');}
 function button(doc,parent,label,fn){const b=doc.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;parent.append(b);return b;}
 function configure(doc,win){
   const start=doc.getElementById('towerStart'), hud=doc.getElementById('editHud');
@@ -44,7 +54,6 @@ function configure(doc,win){
   // Keep the startup screen only as an invisible engine guard in settings previews.
   initial.style.display='none';
   if(testPanel && mode!=='free') testPanel.style.display='none';
-  if(mode==='campaign') doc.getElementById('labFps')?.style.setProperty('display','none');
   const nav=doc.getElementById('nxNav'), dialog=doc.getElementById('nxDialog');
   // Fullscreen is available in the shared navigation menu; no duplicate control.
   doc.getElementById('nxLegacyFull')?.style.setProperty('display','none');
@@ -60,7 +69,7 @@ function configure(doc,win){
   function diagnostics(done){
     const overlay=doc.createElement('section');overlay.id='nxDiagnostic';
     overlay.style.cssText='position:fixed;inset:0;z-index:10002;background:#100619f5;color:#f1ce89;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;padding:20px;text-align:center;font:16px Georgia,serif';
-    const heading=doc.createElement('strong');heading.textContent='Diagnóstico do ambiente • 0.5.6a';overlay.append(heading);
+    const heading=doc.createElement('strong');heading.textContent='Diagnóstico do ambiente • 0.5.6b';overlay.append(heading);
     const output=doc.createElement('pre');output.style.cssText='white-space:pre-wrap;overflow:auto;max-width:95%;max-height:50vh;color:#fff;font:14px monospace';overlay.append(output);
     const refresh=()=>{const errors=win.arenaErrors||[];output.textContent=(doc.getElementById('labFps')?.textContent||'')+'\n'+(errors.length?errors.join('\n'):'Nenhum erro registrado')};
     refresh();button(doc,overlay,'Atualizar',refresh);button(doc,overlay,'Voltar',()=>{overlay.remove();done()});doc.body.append(overlay);
@@ -118,29 +127,67 @@ function configure(doc,win){
     if(doc.getElementById('towerStart'))throw Error('O ambiente ainda não iniciou.');
 
   }
-  doc.defaultView.addEventListener('pagehide',()=>{if(!closed)loading()},{once:true});
+  // A navigated-away engine must not leave a blank or endlessly loading frame.
+  const active=frame;
+  doc.defaultView.addEventListener('pagehide',()=>{
+    if(!closed&&state==='ready'&&frame===active)
+      fail('O ambiente foi interrompido. Tente novamente.');
+  },{once:true});
 }
-if(!config || !['village','exterior'].includes(zone) || (config.zone && config.zone!==zone)){
-  fail('Modalidade indisponível.');
+const zoneValid=['village','exterior'].includes(zone)&&(!config?.zone||config.zone===zone);
+function startAttempt(){
+  if(closed||!config||!zoneValid)return;
+  state='loading';clearWatch();discardFrame();
+  attempt++;
+  loader.hidden=false;retry.hidden=true;
+  message.textContent='Carregando ambiente…';detail.textContent='Conectando ao ambiente…';
+  const target=new URL(zone==='exterior'?'arena/index.html?v=056b':'laboratory/index.html?v=056b',siteRoot);
+  if(attempt>1)target.searchParams.set('tentativa',String(attempt));
+  const next=document.createElement('iframe');next.className='nx-game-frame';
+  next.title='Ambiente de jogo NEXORYN';next.setAttribute('allow','fullscreen');next.setAttribute('allowfullscreen','');
+  frame=next;
+  const started=Date.now();
+  let lastSecond=-1, stage='', sourceLoaded=false;
+  const check=()=>{
+    if(closed||state!=='loading'||frame!==next)return;
+    let doc=null,win=null;
+    try{
+      const candidate=next.contentDocument;
+      if(candidate&&candidate.location.href===target.href){doc=candidate;win=next.contentWindow}
+    }catch(_){}
+    if(doc&&win?.arenaReady&&doc.getElementById('towerStart')&&doc.getElementById('editHud')){
+      try{configure(doc,win);show()}catch(e){fail('Não foi possível iniciar o ambiente.',true,e.message)}
+      return;
+    }
+    const elapsed=Date.now()-started,second=Math.floor(elapsed/1000);
+    const error=doc?.getElementById('bootError')?.textContent;
+    if(error&&sourceLoaded){fail('Não foi possível carregar o ambiente.',true,error.slice(0,240));return}
+    if(elapsed>=BOOT_LIMIT_MS){
+      fail('O ambiente demorou a carregar.',true,(error||'Verifique a conexão e tente novamente.').slice(0,240));return;
+    }
+    const phase=doc?'Inicializando o jogo e os recursos…':'Conectando ao ambiente…';
+    if(second!==lastSecond||phase!==stage){
+      lastSecond=second;stage=phase;
+      message.textContent=elapsed>=SLOW_MS?'O carregamento está demorando…':'Carregando ambiente…';
+      detail.textContent=phase+' '+second+'s';
+    }
+  };
+  // Start the deadline BEFORE navigation, including the network and CDN phase.
+  // There is no dependency on the iframe's load event to recover from a stalled request.
+  next.addEventListener('load',()=>{sourceLoaded=true;check()});
+  checkTimer=setInterval(check,100);
+  next.src=target.href;
+  host.insertBefore(next,loader);
+  check();
+}
+if(mode==='campaign'){
+  fail('Campanha em desenvolvimento.',false,'Os ambientes experimentais ficam exclusivamente no Modo Desenvolvedor.');
+}else if(!config||!zoneValid){
+  fail('Modalidade indisponível.',false);
 }else{
-  document.title='NEXORYN 0.5.6a — '+config.title;
-  frame.addEventListener('load',()=>{
-    if(closed)return;
-    let doc,win;
-    try{doc=frame.contentDocument;win=frame.contentWindow;if(!doc || doc===currentDoc || doc.location.href==='about:blank')return;}catch(e){fail('Não foi possível carregar o ambiente.');return;}
-    currentDoc=doc;loading();clearInterval(checkTimer);
-    const started=Date.now();
-    const tryStart=()=>{
-      if(win.arenaReady && doc.getElementById('towerStart')&&doc.getElementById('editHud')){
-        clearInterval(checkTimer);
-        try{configure(doc,win);show()}catch(e){fail('Não foi possível iniciar: '+e.message)}
-      } else if(Date.now()-started>60000){fail(doc.getElementById('bootError')?.textContent||'O ambiente demorou a carregar. Tente novamente.')}
-    };
-    checkTimer=setInterval(tryStart,100);tryStart();
-  });
-  frame.src=new URL(zone==='exterior'?'arena/index.html?v=056a':'laboratory/index.html?v=056a',siteRoot).href;
+  document.title='NEXORYN 0.5.6b — '+config.title;
+  startAttempt();
 }
-
 return {dispose,goBack};
 }
 root.NexorynPlay={open};
