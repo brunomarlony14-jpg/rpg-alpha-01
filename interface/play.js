@@ -60,7 +60,7 @@ function configure(doc,win){
   function diagnostics(done){
     const overlay=doc.createElement('section');overlay.id='nxDiagnostic';
     overlay.style.cssText='position:fixed;inset:0;z-index:10002;background:#100619f5;color:#f1ce89;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;padding:20px;text-align:center;font:16px Georgia,serif';
-    const heading=doc.createElement('strong');heading.textContent='Diagnóstico do ambiente • 0.5.6';overlay.append(heading);
+    const heading=doc.createElement('strong');heading.textContent='Diagnóstico do ambiente • 0.5.6a';overlay.append(heading);
     const output=doc.createElement('pre');output.style.cssText='white-space:pre-wrap;overflow:auto;max-width:95%;max-height:50vh;color:#fff;font:14px monospace';overlay.append(output);
     const refresh=()=>{const errors=win.arenaErrors||[];output.textContent=(doc.getElementById('labFps')?.textContent||'')+'\n'+(errors.length?errors.join('\n'):'Nenhum erro registrado')};
     refresh();button(doc,overlay,'Atualizar',refresh);button(doc,overlay,'Voltar',()=>{overlay.remove();done()});doc.body.append(overlay);
@@ -123,7 +123,7 @@ function configure(doc,win){
 if(!config || !['village','exterior'].includes(zone) || (config.zone && config.zone!==zone)){
   fail('Modalidade indisponível.');
 }else{
-  document.title='NEXORYN 0.5.6 — '+config.title;
+  document.title='NEXORYN 0.5.6a — '+config.title;
   frame.addEventListener('load',()=>{
     if(closed)return;
     let doc,win;
@@ -138,7 +138,7 @@ if(!config || !['village','exterior'].includes(zone) || (config.zone && config.z
     };
     checkTimer=setInterval(tryStart,100);tryStart();
   });
-  frame.src=new URL(zone==='exterior'?'arena/index.html?v=056':'laboratory/index.html?v=056',siteRoot).href;
+  frame.src=new URL(zone==='exterior'?'arena/index.html?v=056a':'laboratory/index.html?v=056a',siteRoot).href;
 }
 
 return {dispose,goBack};
