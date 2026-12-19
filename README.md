@@ -2,7 +2,7 @@
 
 RPG medieval 2D em desenvolvimento, utilizando Phaser 3.90.0, HTML, CSS e JavaScript.
 
-Esta cópia prepara a versão de testes 0.5.6 para integração à estrutura existente do repositório. As entradas originais permanecem em index.html, arena/index.html e laboratory/index.html.
+A versão Alpha 0.5.6 foi aprovada por Bruno em 18/12/2026 para integração à ramificação estável. As entradas originais permanecem em index.html, arena/index.html e laboratory/index.html.
 
 ## Executar
 
@@ -22,4 +22,4 @@ Os testes verificam lógica de criaturas, persistência do HUD e condições das
 
 Veja [Diretrizes de arquitetura e desenvolvimento](docs/ARQUITETURA_NEXORYN.md) e [Guia de integração](docs/MIGRACAO_056.md).
 
-Este pacote não representa uma publicação na ramificação principal.
+A branch `main` mantém a versão estável; `develop` destina-se às próximas integrações. A 0.5.7 RC1 não faz parte desta versão.

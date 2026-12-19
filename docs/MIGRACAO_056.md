@@ -56,4 +56,8 @@ A cópia empacotada não inclui arquivos de configuração interna da hospedagem
 - [ ] Torre: exterior, primeiro salão, condições das passagens e acesso permitido à sala do chefe.
 - [ ] Verificar separação de progresso Campanha/Torre, além de desempenho (50 FPS exploração, 45 FPS combate como metas mínimas).
 
-A homologação prática ainda não foi executada. Não mesclar à main sem aprovação explícita de Bruno.
+No momento da verificação técnica, a homologação prática ainda não havia sido executada pelo assistente.
+
+## Aprovação da versão — 18/12/2026
+
+Bruno aprovou explicitamente a versão 0.5.6 após a confirmação dos três testes automatizados. Autorizada a promoção de develop para main sem incluir a versão 0.5.7 RC1. A aprovação geral foi registrada; não foram fornecidos resultados individuais da lista Android nem medições de FPS, portanto não se declara a execução de cada teste prático.
