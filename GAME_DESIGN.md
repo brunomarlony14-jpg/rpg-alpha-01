@@ -1,0 +1,2 @@
+# Design — registro inicial
+RPG ação 2D, Android, Phaser 3.90. Modos Campanha, Torre, Arena e Laboratório; preservar entradas públicas. Laboratório visual/animações e combate/hordas. HUD personalizável persistente, controles móveis multitoque. Mecânicas previstas no checklist não constituem confirmação de implementação. Campanha bloqueada na candidata; aldeia experimental isolada. Catálogo central de criaturas e sistemas comuns incrementais. Ver docs/ARQUITETURA_NEXORYN.md. Inventário detalhado de armas, atributos e mecânicas aprovadas pendente de recuperação e conferência.
