@@ -1,0 +1,390 @@
+{
+  "source": "NEXORYN_Bestiario_Visual.pdf, 20/12/2026",
+  "version": 1,
+  "entries": [
+    {
+      "visualRef": "001",
+      "family": "Coelhos",
+      "name": "Coelho Marrom",
+      "visualStatus": "approved",
+      "runtimeStatus": "pending",
+      "runtimeId": null
+    },
+    {
+      "visualRef": "002",
+      "family": "Coelhos",
+      "name": "Coelho Cinza",
+      "visualStatus": "approved",
+      "runtimeStatus": "pending",
+      "runtimeId": null
+    },
+    {
+      "visualRef": "003",
+      "family": "Coelhos",
+      "name": "Coelho Dourado",
+      "visualStatus": "approved",
+      "runtimeStatus": "pending",
+      "runtimeId": null
+    },
+    {
+      "visualRef": "004",
+      "family": "Coelhos",
+      "name": "Coelhão",
+      "visualStatus": "approved",
+      "runtimeStatus": "pending",
+      "runtimeId": null
+    },
+    {
+      "visualRef": "005",
+      "family": "Coelhos",
+      "name": "Rei Coelho",
+      "visualStatus": "approved",
+      "runtimeStatus": "pending",
+      "runtimeId": null
+    },
+    {
+      "visualRef": "006",
+      "family": "Mortos-vivos",
+      "name": "Esqueleto Comum",
+      "visualStatus": "approved",
+      "runtimeStatus": "pending",
+      "runtimeId": null
+    },
+    {
+      "visualRef": "007",
+      "family": "Mortos-vivos",
+      "name": "Esqueleto Soldado",
+      "visualStatus": "approved",
+      "runtimeStatus": "pending",
+      "runtimeId": null
+    },
+    {
+      "visualRef": "008",
+      "family": "Mortos-vivos",
+      "name": "Cavaleiro Negro",
+      "visualStatus": "approved",
+      "runtimeStatus": "pending",
+      "runtimeId": null
+    },
+    {
+      "visualRef": "009",
+      "family": "Mortos-vivos",
+      "name": "Cavaleiro Espectral",
+      "visualStatus": "approved",
+      "runtimeStatus": "pending",
+      "runtimeId": null
+    },
+    {
+      "visualRef": "010",
+      "family": "Mortos-vivos",
+      "name": "Cavaleiro Abissal",
+      "visualStatus": "approved",
+      "runtimeStatus": "pending",
+      "runtimeId": null
+    },
+    {
+      "visualRef": "011",
+      "family": "Mortos-vivos",
+      "name": "Lich I",
+      "visualStatus": "approved",
+      "runtimeStatus": "pending",
+      "runtimeId": null
+    },
+    {
+      "visualRef": "012",
+      "family": "Mortos-vivos",
+      "name": "Lich II",
+      "visualStatus": "approved",
+      "runtimeStatus": "pending",
+      "runtimeId": null
+    },
+    {
+      "visualRef": "013",
+      "family": "Slimes",
+      "name": "Slime Verde",
+      "visualStatus": "approved",
+      "runtimeStatus": "pending",
+      "runtimeId": null
+    },
+    {
+      "visualRef": "014",
+      "family": "Slimes",
+      "name": "Slime Roxo",
+      "visualStatus": "approved",
+      "runtimeStatus": "pending",
+      "runtimeId": null
+    },
+    {
+      "visualRef": "015",
+      "family": "Ciclopes",
+      "name": "Ciclope Selvagem",
+      "visualStatus": "approved",
+      "runtimeStatus": "pending",
+      "runtimeId": null
+    },
+    {
+      "visualRef": "016",
+      "family": "Ciclopes",
+      "name": "Ciclope Ancestral",
+      "visualStatus": "approved",
+      "runtimeStatus": "pending",
+      "runtimeId": null
+    },
+    {
+      "visualRef": "017",
+      "family": "Ogros",
+      "name": "Ogro Selvagem",
+      "visualStatus": "approved",
+      "runtimeStatus": "pending",
+      "runtimeId": null
+    },
+    {
+      "visualRef": "018",
+      "family": "Ogros",
+      "name": "Ogro Guerreiro",
+      "visualStatus": "approved",
+      "runtimeStatus": "pending",
+      "runtimeId": null
+    },
+    {
+      "visualRef": "019",
+      "family": "Ogros",
+      "name": "Ogro Tribal",
+      "visualStatus": "approved",
+      "runtimeStatus": "pending",
+      "runtimeId": null
+    },
+    {
+      "visualRef": "020",
+      "family": "Montanha das Aves",
+      "name": "Ave I",
+      "visualStatus": "approved",
+      "runtimeStatus": "pending",
+      "runtimeId": null
+    },
+    {
+      "visualRef": "021",
+      "family": "Montanha das Aves",
+      "name": "Ave II",
+      "visualStatus": "approved",
+      "runtimeStatus": "pending",
+      "runtimeId": null
+    },
+    {
+      "visualRef": "022",
+      "family": "Montanha das Aves",
+      "name": "Ave III",
+      "visualStatus": "approved",
+      "runtimeStatus": "pending",
+      "runtimeId": null
+    },
+    {
+      "visualRef": "023",
+      "family": "Canídeos",
+      "name": "Lobo",
+      "visualStatus": "approved",
+      "runtimeStatus": "pending",
+      "runtimeId": null
+    },
+    {
+      "visualRef": "024",
+      "family": "Canídeos",
+      "name": "Lobo Alfa",
+      "visualStatus": "approved",
+      "runtimeStatus": "pending",
+      "runtimeId": null
+    },
+    {
+      "visualRef": "025",
+      "family": "Canídeos",
+      "name": "Lobo Ancestral",
+      "visualStatus": "approved",
+      "runtimeStatus": "pending",
+      "runtimeId": null
+    },
+    {
+      "visualRef": "026",
+      "family": "Aracnídeos",
+      "name": "Aranha Gigante",
+      "visualStatus": "approved",
+      "runtimeStatus": "pending",
+      "runtimeId": null
+    },
+    {
+      "visualRef": "027",
+      "family": "Dracônicos",
+      "name": "Dragão Branco",
+      "visualStatus": "approved",
+      "runtimeStatus": "pending",
+      "runtimeId": null
+    },
+    {
+      "visualRef": "028",
+      "family": "Dracônicos",
+      "name": "Dragão Preto",
+      "visualStatus": "approved",
+      "runtimeStatus": "pending",
+      "runtimeId": null
+    },
+    {
+      "visualRef": "029",
+      "family": "Dracônicos",
+      "name": "Dragão Vermelho",
+      "visualStatus": "approved",
+      "runtimeStatus": "pending",
+      "runtimeId": null
+    },
+    {
+      "visualRef": "030",
+      "family": "Dracônicos",
+      "name": "Dragão Zumbi",
+      "visualStatus": "approved",
+      "runtimeStatus": "pending",
+      "runtimeId": null
+    },
+    {
+      "visualRef": "031",
+      "family": "Dracônicos",
+      "name": "Dragão Esquelético",
+      "visualStatus": "approved",
+      "runtimeStatus": "pending",
+      "runtimeId": null
+    },
+    {
+      "visualRef": "032",
+      "family": "Répteis",
+      "name": "Homem-Lagarto",
+      "visualStatus": "approved",
+      "runtimeStatus": "pending",
+      "runtimeId": null
+    },
+    {
+      "visualRef": "033",
+      "family": "Répteis",
+      "name": "Basilisco",
+      "visualStatus": "approved",
+      "runtimeStatus": "pending",
+      "runtimeId": null
+    },
+    {
+      "visualRef": "034",
+      "family": "Répteis",
+      "name": "Basilisco Superior",
+      "visualStatus": "approved",
+      "runtimeStatus": "pending",
+      "runtimeId": null
+    },
+    {
+      "visualRef": "035",
+      "family": "Répteis",
+      "name": "Basilisco Ancestral",
+      "visualStatus": "approved",
+      "runtimeStatus": "pending",
+      "runtimeId": null
+    },
+    {
+      "visualRef": "036",
+      "family": "Répteis",
+      "name": "Hidra",
+      "visualStatus": "approved",
+      "runtimeStatus": "pending",
+      "runtimeId": null
+    },
+    {
+      "visualRef": "037",
+      "family": "Golems",
+      "name": "Golem de Pedra",
+      "visualStatus": "approved",
+      "runtimeStatus": "pending",
+      "runtimeId": null
+    },
+    {
+      "visualRef": "038",
+      "family": "Golems",
+      "name": "Golem Vulcânico",
+      "visualStatus": "approved",
+      "runtimeStatus": "pending",
+      "runtimeId": null
+    },
+    {
+      "visualRef": "039",
+      "family": "Espectros",
+      "name": "Espectro 01",
+      "visualStatus": "approved",
+      "runtimeStatus": "pending",
+      "runtimeId": null
+    },
+    {
+      "visualRef": "040",
+      "family": "Espectros",
+      "name": "Espectro 02",
+      "visualStatus": "approved",
+      "runtimeStatus": "pending",
+      "runtimeId": null
+    },
+    {
+      "visualRef": "041",
+      "family": "Espectros",
+      "name": "Espectro 03",
+      "visualStatus": "approved",
+      "runtimeStatus": "pending",
+      "runtimeId": null
+    },
+    {
+      "visualRef": "042",
+      "family": "Ents",
+      "name": "Ent 01",
+      "visualStatus": "approved",
+      "runtimeStatus": "pending",
+      "runtimeId": null
+    },
+    {
+      "visualRef": "043",
+      "family": "Ents",
+      "name": "Ent 03",
+      "visualStatus": "approved",
+      "runtimeStatus": "pending",
+      "runtimeId": null
+    },
+    {
+      "visualRef": "044",
+      "family": "Árvores Corrompidas",
+      "name": "Árvore Corrompida 01",
+      "visualStatus": "approved",
+      "runtimeStatus": "pending",
+      "runtimeId": null
+    },
+    {
+      "visualRef": "045",
+      "family": "Árvores Corrompidas",
+      "name": "Árvore Corrompida 02",
+      "visualStatus": "approved",
+      "runtimeStatus": "pending",
+      "runtimeId": null
+    },
+    {
+      "visualRef": "046",
+      "family": "Guardiões da Floresta",
+      "name": "Guardião da Floresta 01",
+      "visualStatus": "approved",
+      "runtimeStatus": "pending",
+      "runtimeId": null
+    },
+    {
+      "visualRef": "047",
+      "family": "Guardiões da Floresta",
+      "name": "Guardião da Floresta 02",
+      "visualStatus": "approved",
+      "runtimeStatus": "pending",
+      "runtimeId": null
+    },
+    {
+      "visualRef": "048",
+      "family": "Guardiões da Floresta",
+      "name": "Guardião da Floresta 03",
+      "visualStatus": "approved",
+      "runtimeStatus": "pending",
+      "runtimeId": null
+    }
+  ]
+}
