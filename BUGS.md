@@ -19,3 +19,7 @@ Base funcional 760403b. Inspecionados index.html, interface/menu.js, interface/p
 
 ## Retorno ORION — Alpha 0.5.6c — 20/12/2026
 Commit analisado 60732f60b1e5d243eca992da7437bacf6fdce79f, branch fix/056c-estabilidade. ORION relata execução local Node 20.20.2, 6/6 suítes, zero falhas, ~660 ms; logs não anexados. BRUCE verificou CI Node 22, execução 50636423401, etapa de testes success: https://github.com/brunomarlony14-jpg/rpg-alpha-01/actions/runs/50636423401 . Parecer favorável à continuidade controlada, sem homologação. ORION não identificou novos P0/P1; P3 cache inconsistente, P4 percentual nativo não ponderado. BRUCE aceita recomendações: Android P1, Phaser local e carregamento seletivo P2 em etapas isoladas, cache P3. BUG-001 permanece aberto; FPS, memória, rede, legibilidade e recuperação real pendentes. Sem publicação ou promoção de branches. Relato externo não reproduzido localmente por BRUCE.
+
+
+## Validação Codespaces e Android — 20/12/2026
+BUG-001 P1: jogo carregou no Codespaces em Android, mas aviso de lentidão observado; causa e recuperação integral pendentes. QA-001: validação funcional preliminar positiva, homologação aberta. PERF-001: amostras visuais do contador interno: Torre 50–58, exploração 41–54, hordas 47–58 FPS; exploração abaixo da meta em parte das amostras. Sem médias contínuas ou memória medida. Conferir identificação da versão no menu (P2 proposto).
