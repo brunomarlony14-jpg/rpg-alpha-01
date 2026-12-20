@@ -1,0 +1,22 @@
+# NEXORYN — Transferência técnica
+
+Data: 19/12/2026. Origem: ORION (relatório encaminhado por Bruno). Recebimento: BRUCE.
+
+## Referência
+- Oficial: Alpha 0.5.6, main, 524877bf1f80864fb0271f1bef0647f340498e53.
+- Candidata auditada: Alpha 0.5.6b, develop e feature/operacao-fundacao, 760403b9444836c1d8a1c4d4882c26d5fbb52d89. Cabeça da branch de trabalho verificada por BRUCE antes deste registro.
+- ORION corrigiu a identificação das branches após fetch explícito; a auditoria inicial da main é histórica.
+
+## Resultados relatados pelo ORION
+Sem alterações funcionais. Cinco suítes Node v20.20.2 aprovadas, zero falhas, cerca de 567 ms: asset-catalog, boot-and-campaign, creature-runtime, hud-preferences, tower-doors. Saída TAP mencionada, não anexada à transferência; BRUCE não reexecutou os testes nesta sessão.
+Comparação com main: 55 arquivos alterados; HTML Arena ~60 KB e Laboratório ~78 KB; 57 referências originais e 40 imagens únicas extraídas; zero data:image nesses dois HTML. Catálogo assets/data/creature-catalog.js. Valores reportados, não medidos por BRUCE.
+Carregamento: timeout 35 s, aviso 12 s, retry e descarte de iframe. Campanha bloqueada enquanto em desenvolvimento, proteção de slots. Salvamentos independentes no código: nexoryn.campaign.slots.v1 e ruins.tower.progress; HUD nexoryn.hud.v1 e legado arenaHUDdc. Registros tower03record e nexoryn.lab.record.
+
+## Pendências e riscos
+Nenhum P0 identificado no relatório, não garantia de ausência. QA-001/P1: homologação Android e rede/CDN real. PERF-001/P1 validação: FPS, memória, carregamento; metas 50 exploração, 45 combate, ideal 60. TEC-001/P2: lógica de salvamento da Torre duplicada entre Arena e Laboratório; verificar isolamento do laboratório. TEC-002/P2: laboratory/goblins.html legado ~14,9 MB; não excluir sem auditoria de referências. DOC-001/P2: documentação permanente. TEC-003 e TEC-004/P3: títulos legados e cache residual. DEV-001/P4: centralização incremental. DEV-002/P4: integração futura da 0.5.7 RC1, sujeita a escopo e aprovação.
+
+## Continuidade
+Consolidar AGENTS.md, PROJECT_STATE.md e demais documentos previstos no protocolo, aproveitando docs/ARQUITETURA_NEXORYN.md e docs/HOMOLOGACAO_056b.md. Preservar código funcional durante Operação Fundação. Homologar em Android real antes de promover a candidata. Nenhuma publicação oficial autorizada. Referência de recuperação: 760403b9444836c1d8a1c4d4882c26d5fbb52d89; reverter commits documentais isoladamente se necessário.
+
+## Transferências futuras
+Registrar responsável, data, versão, branch, commit base e final, escopo, arquivos, testes e evidências, limitações, riscos, pendências, próxima tarefa e recuperação. Distinguir resultados reportados de verificações próprias. GitHub é a referência comum; não presumir acesso às conversas da outra plataforma.
