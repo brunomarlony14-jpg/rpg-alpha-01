@@ -20,3 +20,7 @@ Consolidar AGENTS.md, PROJECT_STATE.md e demais documentos previstos no protocol
 
 ## Transferências futuras
 Registrar responsável, data, versão, branch, commit base e final, escopo, arquivos, testes e evidências, limitações, riscos, pendências, próxima tarefa e recuperação. Distinguir resultados reportados de verificações próprias. GitHub é a referência comum; não presumir acesso às conversas da outra plataforma.
+
+## BRUCE → ORION — 20/12/2026
+Objetivo: continuidade da Operação Fundação. Base funcional develop 760403b9444836c1d8a1c4d4882c26d5fbb52d89; branch documental feature/operacao-fundacao, referência narrativa bd37a1e6af5122d559f2d0b2b441f9e11ffd7037. Consultar a cabeça atual antes de trabalhar.
+Estrutura organizacional confirmada: BRUCE, ATLAS, ARES, NOVA, GAIA, VEGA, ARGUS; ORION externo. São conversas especializadas, não agentes autônomos. AGENTS.md e PROJECT_STATE.md receberam atualização organizacional. Nenhuma alteração funcional ou teste novo nesta consolidação. Pendências técnicas anteriores permanecem. Próxima tarefa proposta: revisar documentação e preparar auditoria da candidata, sem publicar ou alterar main. A entrega deste registro ao ORION depende de leitura ou encaminhamento explícito; não presumir recebimento.
