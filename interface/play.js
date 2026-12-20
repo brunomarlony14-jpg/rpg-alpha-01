@@ -47,7 +47,7 @@ function fail(text,canRetry=true,reason=''){
 }
 function show(){state='ready';clearWatch();loader.hidden=true;frame.classList.add('ready');}
 function button(doc,parent,label,fn){const b=doc.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;parent.append(b);return b;}
-function configure(doc,win){
+async function configure(doc,win){
   const start=doc.getElementById('towerStart'), hud=doc.getElementById('editHud');
   const initial=start.parentElement;
   const testPanel=doc.getElementById('mode')?.closest('details')?.parentElement;
@@ -123,7 +123,7 @@ function configure(doc,win){
     const action=doc.getElementById(config.action);
     if(!action || typeof action.onclick!=='function')throw Error('A modalidade não está disponível nesta versão.');
     if(mode==='scenario' && zone==='exterior'){win.nxScenarioInspection=true;win.nxScenarioRoom=params.get('room')||'exterior';}
-    action.click();
+    await action.onclick.call(action);
     if(doc.getElementById('towerStart'))throw Error('O ambiente ainda não iniciou.');
 
   }
@@ -147,7 +147,7 @@ function startAttempt(){
   next.title='Ambiente de jogo NEXORYN';next.setAttribute('allow','fullscreen');next.setAttribute('allowfullscreen','');
   frame=next;
   const started=Date.now();
-  let lastSecond=-1, stage='', sourceLoaded=false;
+  let lastSecond=-1, stage='', sourceLoaded=false, configuring=false;
   const check=()=>{
     if(closed||state!=='loading'||frame!==next)return;
     let doc=null,win=null;
@@ -157,8 +157,9 @@ function startAttempt(){
     }catch(_){}
     const status=win?.nxLoadStatus;
     if(status?.complete&&status.failed.length){fail('Falha no carregamento de recursos.',true,status.failed.join(' | ').slice(0,500));return}
-    if(doc&&win?.arenaReady&&doc.getElementById('towerStart')&&doc.getElementById('editHud')){
-      try{configure(doc,win);show()}catch(e){fail('Não foi possível iniciar o ambiente.',true,e.message)}
+    if(!configuring&&doc&&win?.arenaReady&&doc.getElementById('towerStart')&&doc.getElementById('editHud')){
+      configuring=true;
+      Promise.resolve(configure(doc,win)).then(()=>{if(!closed&&state==='loading'&&frame===next)show()}).catch(e=>{if(!closed&&state==='loading'&&frame===next)fail('Não foi possível iniciar o ambiente.',true,e.message)});
       return;
     }
     const elapsed=Date.now()-started,second=Math.floor(elapsed/1000);
