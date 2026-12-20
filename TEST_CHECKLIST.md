@@ -72,3 +72,7 @@ Branch fix/056c-estabilidade, commit 8e71048e6abe025b6850001c4b20a264da5f036c. G
 
 ## Retorno ORION — Alpha 0.5.6c — 20/12/2026
 Commit analisado 60732f60b1e5d243eca992da7437bacf6fdce79f, branch fix/056c-estabilidade. ORION relata execução local Node 20.20.2, 6/6 suítes, zero falhas, ~660 ms; logs não anexados. BRUCE verificou CI Node 22, execução 50636423401, etapa de testes success: https://github.com/brunomarlony14-jpg/rpg-alpha-01/actions/runs/50636423401 . Parecer favorável à continuidade controlada, sem homologação. ORION não identificou novos P0/P1; P3 cache inconsistente, P4 percentual nativo não ponderado. BRUCE aceita recomendações: Android P1, Phaser local e carregamento seletivo P2 em etapas isoladas, cache P3. BUG-001 permanece aberto; FPS, memória, rede, legibilidade e recuperação real pendentes. Sem publicação ou promoção de branches. Relato externo não reproduzido localmente por BRUCE.
+
+
+## Validação Codespaces e Android — 20/12/2026
+Codespaces: capturas do diretor confirmam branch fix/056c-estabilidade, commit 60732f6, árvore limpa, Node v24.22.2, 6 pass e 0 fail. Execução distinta exibiu 343,82 ms. Servidor HTTP porta 8000 e vídeo Android de 9min46s: abertura, menu, bloqueio campanha, Torre, movimento/combate, HUD acessível, aldeia, mapa-múndi, laboratório, animações, hordas e retorno observados por amostragem visual BRUCE. Hordas: 71 abates, nível 10, fase 02 concluída conforme análise anterior. Validação preliminar, não homologação; persistência, isolamento dinâmico, timeout/retry e desempenho contínuo pendentes.
