@@ -19,7 +19,8 @@ for(const mode of ['arena','laboratory']){
  const html=fs.readFileSync(path.join(root,mode,'index.html'),'utf8');
  assert(!/data:image\/[^;,]+;base64,/.test(html),'No embedded images in '+mode);
  assert(html.includes('assets/data/creature-catalog.js'));
- assert(html.includes('creatureCatalog.registerAnimations(this)'));
+ const initialIds=['protagonista','goblin_selvagem'];
+ assert(html.includes(mode==='arena'?'creatureCatalog.registerAnimations(this)':'creatureCatalog.registerAnimations(this,[\'protagonista\',\'goblin_selvagem\'])'));
  const preload=html.slice(html.indexOf('function preload(){'),html.indexOf('function animate('));
  const load=[],animations=[];
  function collect(type,key,url,config){
@@ -31,8 +32,19 @@ for(const mode of ['arena','laboratory']){
  }
  const scene={load:{image:(...args)=>collect('image',...args),spritesheet:(...args)=>collect('spritesheet',...args)},anims:{generateFrameNumbers:(key,range)=>({key,...range}),create:a=>animations.push(a)}};
  vm.runInNewContext(preload+'\npreload.call(scene);',{scene,creatureCatalog:catalog});
+ if(mode==='laboratory'){
+   const initialKeys=new Set();catalog.loadSprites({spritesheet:key=>initialKeys.add(key)},'../assets/',initialIds);
+   assert.equal(load.length,45);
+   assert.deepEqual(JSON.parse(JSON.stringify(load)),baseline[mode].load.filter(a=>a.type==='image'||initialKeys.has(a.key)),mode+' initial preload parity');
+   catalog.registerAnimations(scene,initialIds);
+   assert.equal(animations.length,44);
+   for(const a of animations)assert(initialKeys.has(a.frames.key));
+   animations.length=0;
+   load.length=0;
+   vm.runInNewContext(preload.replace("creatureCatalog.loadSprites(this.load,'../assets/',['protagonista','goblin_selvagem']);","creatureCatalog.loadSprites(this.load);" )+'\npreload.call(scene);',{scene,creatureCatalog:catalog});
+ }
  catalog.registerAnimations(scene);
- assert.deepEqual(JSON.parse(JSON.stringify(load)),baseline[mode].load,mode+' preload parity');
+ assert.deepEqual(JSON.parse(JSON.stringify(load)),baseline[mode].load,mode+' full resource parity');
  assert.deepEqual(JSON.parse(JSON.stringify(animations)),baseline[mode].animations,mode+' animation parity');
  for(const {key,frames} of animations){
    const src=load.find(x=>x.key===frames.key);
