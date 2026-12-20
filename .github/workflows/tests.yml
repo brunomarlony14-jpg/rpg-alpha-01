@@ -1,7 +1,7 @@
 name: NEXORYN tests
 on:
   push:
-    branches: ['fix/056c-estabilidade']
+    branches: ['fix/056c-estabilidade', 'feature/phaser-local']
 permissions:
   contents: read
 jobs:
