@@ -66,3 +66,6 @@ Estados: aprovado com evidência, reprovado, parcial, pendente, bloqueado, não 
 
 ## Evidências Android — 20/12/2026
 Hospedagem de teste informada na conversa; commit não confirmado, comportamento compatível com 0.5.6b. Capturas do diretor confirmam abertura, menu, créditos, aviso de campanha em desenvolvimento após Novo Jogo e slots Lucy/Teste visíveis após fechar e reabrir (reabertura confirmada pelo diretor). Aprovação preliminar desses fluxos somente na hospedagem observada; Continuar não confirmado separadamente. Vídeo de aproximadamente 3min26s: aviso de lentidão e retorno ao menu observados; cenários não carregaram em conexão instável relatada. Timeout de 35s e retry não validados integralmente. Combate, FPS e demais testes pendentes/bloqueados. Não atribuir resultados ao commit funcional sem verificar hospedagem.
+
+## CI Alpha 0.5.6c — 20/12/2026
+Branch fix/056c-estabilidade, commit 8e71048e6abe025b6850001c4b20a264da5f036c. GitHub Actions execução 50636011485, job 156245299137: completed/success; etapa node --test tests/*.test.cjs success. Cinco suítes existentes identificadas previamente; logs TAP individuais não consultados. Evidência: https://github.com/brunomarlony14-jpg/rpg-alpha-01/actions/runs/50636011485 . Não substitui testes Android, FPS, validação visual ou homologação. Workflow restrito à branch candidata.
