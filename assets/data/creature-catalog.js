@@ -55,10 +55,11 @@
     const selected = new Set(ids);
     return order.filter(id => selected.has(id));
   }
-  function loadSprites(loader, base='../assets/', ids) {
+  function loadSprites(loader, base='../assets/', ids, textures) {
     for (const id of selectIds(loadOrder, ids)) {
       const entry=entries[id];
       for (const action of Object.keys(entry.actions)) {
+        if (textures?.exists(textureKey(entry, action))) continue;
         loader.spritesheet(textureKey(entry, action), base+entry.folder+'/'+action+'.png'+(entry.query||''), {frameWidth:entry.frameSize,frameHeight:entry.frameSize});
       }
     }
@@ -69,10 +70,13 @@
       for (const [action,[count,rate,repeat]] of Object.entries(entry.actions)) {
         const key=textureKey(entry,action);
         const dirs=entry.directionOverrides?.[action]||entry.directions;
-        dirs.forEach((dir,row)=>scene.anims.create({
+        dirs.forEach((dir,row)=>{
+          if (scene.anims.exists?.(key+'-'+dir)) return;
+          scene.anims.create({
           key:key+'-'+dir,frames:scene.anims.generateFrameNumbers(key,{start:row*count,end:row*count+count-1}),
           frameRate:rate,repeat
-        }));
+          });
+        });
       }
     }
   }
