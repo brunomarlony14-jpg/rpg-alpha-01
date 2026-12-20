@@ -1,7 +1,8 @@
 # Universo — registro inicial
 Campanha narrativa em desenvolvimento, não disponível na candidata 0.5.6b. Torre do Apocalipse e Malphas são referências existentes; não confundir conteúdo planejado com implementado. Aldeia experimental não integra Novo Jogo. História detalhada e decisões narrativas anteriores devem ser recuperadas e conferidas antes de consolidar; não inventar lacunas.
 
-## Referência narrativa recuperada
+## Referência narrativa recuperada — histórica
+**SUBSTITUÍDO:** o intervalo de 50 anos, inclusive a referência à forma histórica do Rei Demônio nesse intervalo, não representa a cronologia vigente. A consolidação de aproximadamente mil anos abaixo prevalece. Os demais elementos desta seção não são automaticamente substituídos; conservar como referências sujeitas à validação indicada.
 Design narrativo anterior, não conteúdo jogável confirmado. Nomes não recuperados permanecem em aberto.
 - Protagonista 17 anos, irmã 14, pais falecidos. Invasão inicial, morte da irmã, guarda salva o herói. Final do Ato 1: escolha entre perder um sentido e aceitar a perda. Herói treinado por guerreiro lendário; derrota Rei Demônio 50 anos antes. Evento Nexus (NG+, sem armas, condição de 50% registrada mas significado exato a conferir): herói torna-se novo Rei Demônio e realiza invasão original. Preservar paradoxo temporal; detalhes da cronologia e escolhas requerem conferência.
 - Aldeia: casa do protagonista, ferreiro, igreja, taverna, praça jogável com NPCs, estátua do Guerreiro Esquecido com placa interativa. Floresta: lago com píer ligado à irmã, arenas de coelhos/slimes/pássaro.
