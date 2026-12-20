@@ -12,7 +12,7 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101014;tou
  #nxTestPanel:has(details[open]){top:23vh!important;right:auto!important;left:8px!important;width:min(235px,31vw);max-height:47vh;overflow:auto;border:1px solid #9b7945;border-radius:5px} #nxTestPanel details[open] summary{margin-bottom:5px} #nxTestPanel details[open] button,#nxTestPanel details[open] select{margin:2px} #nxTestPanel details[open] label{display:block} #nxTestPanel input{max-width:100%}
 </style>
 <script>window.arenaErrors=[];window.addEventListener('error',function(e){const msg=(e.message||'Falha de recurso')+' '+(e.filename||'')+':'+(e.lineno||0);window.arenaErrors.push(msg);console.error(msg,e.error);if(!window.arenaReady){const d=document.getElementById('bootError')||document.createElement('div');d.id='bootError';d.style.cssText='position:fixed;top:40px;left:8px;right:8px;z-index:9999;background:#611;color:white;padding:8px;pointer-events:none';d.textContent='Inicialização: '+msg;document.body.appendChild(d);}else{const b=document.getElementById('diag');if(b)b.textContent='Diagnóstico ('+window.arenaErrors.length+')';}});</script>
-<script crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/phaser@3.90.0/dist/phaser.min.js">
+<script src="../assets/vendor/phaser-3.90.0.min.js">
 </script>
 <script src="../assets/data/creature-catalog.js?v=056a"></script>
 <script src="../assets/systems/load-diagnostics.js"></script>
