@@ -15,6 +15,7 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101014;tou
 <script crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/phaser@3.90.0/dist/phaser.min.js">
 </script>
 <script src="../assets/data/creature-catalog.js?v=056a"></script>
+<script src="../assets/systems/load-diagnostics.js"></script>
 <script src="../assets/systems/creature-runtime.js?v=054"></script>
 <script src="../assets/systems/hud-preferences.js?v=055"></script>
 </head>
@@ -67,7 +68,7 @@ function sprite(s,key,enemy){
 let actionUntil=0, hurtUntil=0, actionDir='up';
 function direction(v){return Math.abs(v.x)>Math.abs(v.y)?(v.x<0?'left':'right'):(v.y<0?'up':'down');}
 const creatureCatalog=window.NexorynCreatureCatalog;
-function preload(){this.load.image("decor_rock","../assets/cenarios/compartilhados/decor_rock.png");this.load.image("decor_tree","../assets/cenarios/compartilhados/decor_tree.png");this.load.image("decor_pillar","../assets/cenarios/compartilhados/decor_pillar.png");this.load.image("decor_statue","../assets/cenarios/compartilhados/decor_statue.png");this.load.image("decor_arch","../assets/cenarios/compartilhados/decor_arch.png");this.load.image("decor_banner","../assets/cenarios/compartilhados/decor_banner.png");this.load.image("decor_brazier","../assets/cenarios/compartilhados/decor_brazier.png");this.load.image("decor_shrub","../assets/cenarios/compartilhados/decor_shrub.png");this.load.image("exteriorTerrainEC","../assets/cenarios/torre/exterior-arena.png");creatureCatalog.loadSprites(this.load);}
+function preload(){if(typeof window!=='undefined'&&window.nxAttachLoadDiagnostics)window.nxAttachLoadDiagnostics(this.load,s=>{window.nxLoadStatus=s;});this.load.image("decor_rock","../assets/cenarios/compartilhados/decor_rock.png");this.load.image("decor_tree","../assets/cenarios/compartilhados/decor_tree.png");this.load.image("decor_pillar","../assets/cenarios/compartilhados/decor_pillar.png");this.load.image("decor_statue","../assets/cenarios/compartilhados/decor_statue.png");this.load.image("decor_arch","../assets/cenarios/compartilhados/decor_arch.png");this.load.image("decor_banner","../assets/cenarios/compartilhados/decor_banner.png");this.load.image("decor_brazier","../assets/cenarios/compartilhados/decor_brazier.png");this.load.image("decor_shrub","../assets/cenarios/compartilhados/decor_shrub.png");this.load.image("exteriorTerrainEC","../assets/cenarios/torre/exterior-arena.png");creatureCatalog.loadSprites(this.load);}
 
 function animate(name,dir){const key=name+'-'+dir;if(p.anims.currentAnim?.key!==key){p.play(key);p.anims.timeScale=name==='attack'?1.45:name==='dodge'?1.85:1;}}
 let miniMap, leftUI=[],rightUI=[],joyX=104,joyY=420,joyRadius=70,viewOffset=0; let portrait,shown=[1,1,1,0],skillIcons=[];
