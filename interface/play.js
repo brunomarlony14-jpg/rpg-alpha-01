@@ -69,7 +69,7 @@ function configure(doc,win){
   function diagnostics(done){
     const overlay=doc.createElement('section');overlay.id='nxDiagnostic';
     overlay.style.cssText='position:fixed;inset:0;z-index:10002;background:#100619f5;color:#f1ce89;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;padding:20px;text-align:center;font:16px Georgia,serif';
-    const heading=doc.createElement('strong');heading.textContent='Diagnóstico do ambiente • 0.5.6b';overlay.append(heading);
+    const heading=doc.createElement('strong');heading.textContent='Diagnóstico do ambiente • 0.5.6c';overlay.append(heading);
     const output=doc.createElement('pre');output.style.cssText='white-space:pre-wrap;overflow:auto;max-width:95%;max-height:50vh;color:#fff;font:14px monospace';overlay.append(output);
     const refresh=()=>{const errors=win.arenaErrors||[];output.textContent=(doc.getElementById('labFps')?.textContent||'')+'\n'+(errors.length?errors.join('\n'):'Nenhum erro registrado')};
     refresh();button(doc,overlay,'Atualizar',refresh);button(doc,overlay,'Voltar',()=>{overlay.remove();done()});doc.body.append(overlay);
@@ -155,6 +155,8 @@ function startAttempt(){
       const candidate=next.contentDocument;
       if(candidate&&candidate.location.href===target.href){doc=candidate;win=next.contentWindow}
     }catch(_){}
+    const status=win?.nxLoadStatus;
+    if(status?.complete&&status.failed.length){fail('Falha no carregamento de recursos.',true,status.failed.join(' | ').slice(0,500));return}
     if(doc&&win?.arenaReady&&doc.getElementById('towerStart')&&doc.getElementById('editHud')){
       try{configure(doc,win);show()}catch(e){fail('Não foi possível iniciar o ambiente.',true,e.message)}
       return;
@@ -163,9 +165,9 @@ function startAttempt(){
     const error=doc?.getElementById('bootError')?.textContent;
     if(error&&sourceLoaded){fail('Não foi possível carregar o ambiente.',true,error.slice(0,240));return}
     if(elapsed>=BOOT_LIMIT_MS){
-      fail('O ambiente demorou a carregar.',true,(error||'Verifique a conexão e tente novamente.').slice(0,240));return;
+      fail('O ambiente demorou a carregar.',true,(error|| (status?.failed.length?status.failed.join(' | '):'Verifique a conexão e tente novamente.')).slice(0,500));return;
     }
-    const phase=doc?'Inicializando o jogo e os recursos…':'Conectando ao ambiente…';
+    const phase=doc?(status?'Recursos processados: '+Math.round(status.progress*100)+'% · falhas: '+status.failed.length:'Inicializando o jogo e os recursos…'):'Conectando ao ambiente…';
     if(second!==lastSecond||phase!==stage){
       lastSecond=second;stage=phase;
       message.textContent=elapsed>=SLOW_MS?'O carregamento está demorando…':'Carregando ambiente…';
@@ -185,7 +187,7 @@ if(mode==='campaign'){
 }else if(!config||!zoneValid){
   fail('Modalidade indisponível.',false);
 }else{
-  document.title='NEXORYN 0.5.6b — '+config.title;
+  document.title='NEXORYN 0.5.6c — '+config.title;
   startAttempt();
 }
 return {dispose,goBack};
