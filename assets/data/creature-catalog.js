@@ -49,24 +49,34 @@
   const loadOrder = ['ravok','goblin_soldado','goblin_elite','protagonista','goblin_selvagem'];
   const animationOrder = ['protagonista','ravok','goblin_soldado','goblin_elite','goblin_selvagem'];
   function textureKey(entry, action) { return entry.texturePrefix + action; }
-  function loadSprites(loader, base='../assets/') {
-    for (const id of loadOrder) {
+  function selectIds(order, ids) {
+    if (ids === undefined) return order;
+    if (!Array.isArray(ids) || ids.some(id => !Object.prototype.hasOwnProperty.call(entries,id))) throw new Error('Seleção de criaturas inválida');
+    const selected = new Set(ids);
+    return order.filter(id => selected.has(id));
+  }
+  function loadSprites(loader, base='../assets/', ids, textures) {
+    for (const id of selectIds(loadOrder, ids)) {
       const entry=entries[id];
       for (const action of Object.keys(entry.actions)) {
+        if (textures?.exists(textureKey(entry, action))) continue;
         loader.spritesheet(textureKey(entry, action), base+entry.folder+'/'+action+'.png'+(entry.query||''), {frameWidth:entry.frameSize,frameHeight:entry.frameSize});
       }
     }
   }
-  function registerAnimations(scene) {
-    for (const id of animationOrder) {
+  function registerAnimations(scene, ids) {
+    for (const id of selectIds(animationOrder, ids)) {
       const entry=entries[id];
       for (const [action,[count,rate,repeat]] of Object.entries(entry.actions)) {
         const key=textureKey(entry,action);
         const dirs=entry.directionOverrides?.[action]||entry.directions;
-        dirs.forEach((dir,row)=>scene.anims.create({
+        dirs.forEach((dir,row)=>{
+          if (scene.anims.exists?.(key+'-'+dir)) return;
+          scene.anims.create({
           key:key+'-'+dir,frames:scene.anims.generateFrameNumbers(key,{start:row*count,end:row*count+count-1}),
           frameRate:rate,repeat
-        }));
+          });
+        });
       }
     }
   }

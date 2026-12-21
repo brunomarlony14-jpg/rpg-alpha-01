@@ -41,12 +41,12 @@ function bootHarness(){
     Date:{now:()=>clock},setInterval:f=>{timers.set(++id,f);return id},clearInterval:i=>timers.delete(i)});
   const open=(mode='tower',scene='exterior')=>window.NexorynPlay.open(new URLSearchParams({mode,scene}),dest=>{callback=dest});
   const advance=ms=>{clock+=ms;for(const f of [...timers.values()])f()};
-  const makeDoc=(frame,ready=false,err='')=>{
+  const makeDoc=(frame,ready=false,err='',wait=null)=>{
     const initial=element();
     const hud=element('button');
     let action=element('button');
     action.parentElement=initial;
-    action.onclick=()=>{frame.started=true;action=null};
+    action.onclick=()=>{const finish=()=>{frame.started=true;action=null};return wait?wait.then(finish):finish()};
     const doc={location:{href:frame.src},body:element('body'),defaultView:element(),
       getElementById:k=>k==='towerStart'?action:k==='editHud'?hud:k==='bootError'&&err?{textContent:err}:null,
       querySelectorAll:()=>[],createElement:element};
@@ -55,6 +55,8 @@ function bootHarness(){
   };
   return {open,frames,advance,timers,makeDoc,get state(){return state},get callback(){return callback}};
 }
+const flush=()=>new Promise(resolve=>setImmediate(resolve));
+async function run(){
 // An iframe whose network request never finishes must still time out.
 {
   const h=bootHarness();h.open();const first=h.frames[0];
@@ -68,7 +70,7 @@ function bootHarness(){
   const second=h.frames[1];assert.notEqual(first,second);
   assert.match(second.src,/tentativa=2/);assert.equal(h.state['[data-retry]'].hidden,true);
   first.listeners.load(); // Late event from old navigation cannot start play.
-  h.makeDoc(second,true);h.advance(100);
+  h.makeDoc(second,true);h.advance(100);await flush();
   assert.equal(second.started,true);assert.equal(h.state['.nx-loading'].hidden,true);
   assert.equal(h.timers.size,0);
   h.state['[data-return]'].onclick();
@@ -117,3 +119,19 @@ function menuHarness(){
   assert.equal(h.calls.length,1);assert.equal(h.calls[0].mode,'scenario');assert.equal(h.calls[0].scene,'village');
 }
 console.log('Boot deadline, retry, disposal, direct campaign guard and slot preservation passed.');
+
+for(const outcome of ['success','failure','cancel','timeout']){
+ const h=bootHarness();h.open();const f=h.frames[0];
+ let resolve,reject;const wait=new Promise((a,b)=>{resolve=a;reject=b});
+ h.makeDoc(f,true,'',wait);h.advance(100);h.advance(100);
+ assert.equal(h.state['.nx-loading'].hidden,false);
+ if(outcome==='cancel')h.state['[data-return]'].onclick();
+ if(outcome==='timeout')h.advance(35000);
+ if(outcome==='failure')reject(Error('Recurso ausente'));else resolve();
+ await flush();
+ if(outcome==='success'){assert.equal(h.state['.nx-loading'].hidden,true);assert.equal(h.timers.size,0);}
+ else{assert.equal(f.removed,true);assert.equal(h.state['.nx-loading'].hidden,false);}
+ if(outcome==='failure')assert.match(h.state['[data-detail]'].textContent,/Recurso ausente/);
+}
+}
+run().catch(error=>{console.error(error);process.exitCode=1});

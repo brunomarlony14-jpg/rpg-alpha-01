@@ -1,0 +1,15 @@
+const assert=require('node:assert/strict');
+const {EventEmitter}=require('node:events');
+const attach=require('../assets/systems/load-diagnostics.js');
+const loader=new EventEmitter(), reports=[];let clock=100;
+attach(loader,s=>reports.push(s),()=>clock);
+assert.equal(reports[0].progress,0);
+clock=350;loader.emit('progress',.5);
+assert.equal(reports.at(-1).elapsed,250);
+assert.equal(reports.at(-1).progress,.5);
+loader.emit('loaderror',{key:'goblin',src:'goblin.png'});
+assert.deepEqual(reports.at(-1).failed,['goblin — goblin.png']);
+assert.deepEqual(reports[0].failed,[]);
+loader.emit('progress',2);assert.equal(reports.at(-1).progress,1);
+loader.emit('complete');assert.equal(reports.at(-1).complete,true);
+const fresh=[];attach(new EventEmitter(),s=>fresh.push(s));assert.deepEqual(fresh[0].failed,[]);
