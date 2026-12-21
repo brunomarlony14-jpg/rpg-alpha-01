@@ -7,3 +7,6 @@
 .nx-loading[hidden],.nx-loading button[hidden]{display:none}
 .nx-loading button{font:inherit;color:inherit;background:#391426;border:2px double #c69a55;border-radius:4px;padding:8px 20px;cursor:pointer}
 .nx-loading [data-message]{max-width:90vw}
+
+.nx-loading [data-detail]{max-width:90vw;font-size:.85em;color:#d7b982;overflow-wrap:anywhere}
+.nx-loading [data-detail]:empty{display:none}

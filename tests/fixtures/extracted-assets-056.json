@@ -1,0 +1,401 @@
+[
+  {
+    "mode": "arena",
+    "key": "idle",
+    "path": "assets/criaturas/ravok/idle.png",
+    "size": 590814,
+    "sha256": "8d35668b1eec92ecd5ecb784263a943b01365c0535c1bbbcbff07548c7947361"
+  },
+  {
+    "mode": "arena",
+    "key": "walk",
+    "path": "assets/criaturas/ravok/walk.png",
+    "size": 452826,
+    "sha256": "4b8062744fc011ae0b34a46c5e85cc0516564f1c26beb46921324e67094d53db"
+  },
+  {
+    "mode": "arena",
+    "key": "run",
+    "path": "assets/criaturas/ravok/run.png",
+    "size": 400418,
+    "sha256": "9972c1130be5b06be8648f707a99f28aaf09b35765677bd8a4493f71e44b29be"
+  },
+  {
+    "mode": "arena",
+    "key": "prepare",
+    "path": "assets/criaturas/ravok/prepare.png",
+    "size": 406005,
+    "sha256": "038e6d245690786d0caeb39bd362620a36dc6a7b6a083ce6906a7a311875c5c9"
+  },
+  {
+    "mode": "arena",
+    "key": "charge",
+    "path": "assets/criaturas/ravok/charge.png",
+    "size": 538078,
+    "sha256": "92b8a76662b23d044d30a6f1c280b31acc9f60412a37fd732b9e638d3adf0f87"
+  },
+  {
+    "mode": "arena",
+    "key": "hurt",
+    "path": "assets/criaturas/ravok/hurt.png",
+    "size": 708398,
+    "sha256": "3e446805287d290103e3bc21f3439bbf4b405c0c1a64891fc830eecfce718fda"
+  },
+  {
+    "mode": "arena",
+    "key": "death",
+    "path": "assets/criaturas/ravok/death.png",
+    "size": 497154,
+    "sha256": "15582bf462bba06d3565750bf791f04679257894c35371d8573e630dc027e0fe"
+  },
+  {
+    "mode": "arena",
+    "key": "decor_rock",
+    "path": "assets/cenarios/compartilhados/decor_rock.png",
+    "size": 35104,
+    "sha256": "e61a0c8c2a12f52bea17df245eb208fa183e253304b5d3317aed292ba083d251"
+  },
+  {
+    "mode": "arena",
+    "key": "decor_tree",
+    "path": "assets/cenarios/compartilhados/decor_tree.png",
+    "size": 52366,
+    "sha256": "e2e2017e7633ea2f34e2fb3e6007d85e83c74030a5d1260c09bfa53701c8ad16"
+  },
+  {
+    "mode": "arena",
+    "key": "decor_pillar",
+    "path": "assets/cenarios/compartilhados/decor_pillar.png",
+    "size": 23943,
+    "sha256": "b6fdd05e17b1a95b2afa9a912b1530ad94b293f77b62792eeb414da4aa9bca81"
+  },
+  {
+    "mode": "arena",
+    "key": "decor_statue",
+    "path": "assets/cenarios/compartilhados/decor_statue.png",
+    "size": 60850,
+    "sha256": "cad2668975097ee8ffcd27e585df503d93a0bcf599377920c1394dc0ed47fada"
+  },
+  {
+    "mode": "arena",
+    "key": "decor_arch",
+    "path": "assets/cenarios/compartilhados/decor_arch.png",
+    "size": 41830,
+    "sha256": "13726e5c69415453f5ec6b58ed0b9fe8f1cd36d55397d1d25722e052d5c86823"
+  },
+  {
+    "mode": "arena",
+    "key": "decor_banner",
+    "path": "assets/cenarios/compartilhados/decor_banner.png",
+    "size": 13594,
+    "sha256": "09e28e24c26be55a9c8a8fa16830170dc738933543510d2c8a7f83500d316338"
+  },
+  {
+    "mode": "arena",
+    "key": "decor_brazier",
+    "path": "assets/cenarios/compartilhados/decor_brazier.png",
+    "size": 20888,
+    "sha256": "5fb87f4d783308c88428f146c2c97e554ad97963c776b2e56d6ce45979fc4dda"
+  },
+  {
+    "mode": "arena",
+    "key": "decor_shrub",
+    "path": "assets/cenarios/compartilhados/decor_shrub.png",
+    "size": 16101,
+    "sha256": "20aac3bd9118bffe7e85886b345ec804934e4d8d22e4e42a2d57ca395f03b254"
+  },
+  {
+    "mode": "arena",
+    "key": "exteriorTerrainEC",
+    "path": "assets/cenarios/torre/exterior-arena.png",
+    "size": 3570666,
+    "sha256": "104df927e7c0814ac916da174bee04e8f4eff38788dafbaff8726cbee3aad0d0"
+  },
+  {
+    "mode": "laboratory",
+    "key": "idle",
+    "path": "assets/criaturas/ravok/idle.png",
+    "size": 590814,
+    "sha256": "8d35668b1eec92ecd5ecb784263a943b01365c0535c1bbbcbff07548c7947361"
+  },
+  {
+    "mode": "laboratory",
+    "key": "walk",
+    "path": "assets/criaturas/ravok/walk.png",
+    "size": 452826,
+    "sha256": "4b8062744fc011ae0b34a46c5e85cc0516564f1c26beb46921324e67094d53db"
+  },
+  {
+    "mode": "laboratory",
+    "key": "run",
+    "path": "assets/criaturas/ravok/run.png",
+    "size": 400418,
+    "sha256": "9972c1130be5b06be8648f707a99f28aaf09b35765677bd8a4493f71e44b29be"
+  },
+  {
+    "mode": "laboratory",
+    "key": "prepare",
+    "path": "assets/criaturas/ravok/prepare.png",
+    "size": 406005,
+    "sha256": "038e6d245690786d0caeb39bd362620a36dc6a7b6a083ce6906a7a311875c5c9"
+  },
+  {
+    "mode": "laboratory",
+    "key": "charge",
+    "path": "assets/criaturas/ravok/charge.png",
+    "size": 538078,
+    "sha256": "92b8a76662b23d044d30a6f1c280b31acc9f60412a37fd732b9e638d3adf0f87"
+  },
+  {
+    "mode": "laboratory",
+    "key": "hurt",
+    "path": "assets/criaturas/ravok/hurt.png",
+    "size": 708398,
+    "sha256": "3e446805287d290103e3bc21f3439bbf4b405c0c1a64891fc830eecfce718fda"
+  },
+  {
+    "mode": "laboratory",
+    "key": "death",
+    "path": "assets/criaturas/ravok/death.png",
+    "size": 497154,
+    "sha256": "15582bf462bba06d3565750bf791f04679257894c35371d8573e630dc027e0fe"
+  },
+  {
+    "mode": "laboratory",
+    "key": "labWorld029c",
+    "path": "assets/cenarios/aldeia-laboratorio/labWorld029c.png",
+    "size": 235774,
+    "sha256": "d204f7999170d60cc7298c2c2eaf40321bb1fa5fbef866275e7f5d53bea70700"
+  },
+  {
+    "mode": "laboratory",
+    "key": "a_hero_statue",
+    "path": "assets/cenarios/aldeia-laboratorio/a_hero_statue.png",
+    "size": 108393,
+    "sha256": "049ae51d1889fd9ec65f0548a0e9676e294506a78fbe7d03a3532995d0582a53"
+  },
+  {
+    "mode": "laboratory",
+    "key": "a_inn",
+    "path": "assets/cenarios/aldeia-laboratorio/a_inn.png",
+    "size": 22937,
+    "sha256": "c9c81dba57d12c88b3d7610057636df99f8d359e7fc4ea6411685c5daf7ddff3"
+  },
+  {
+    "mode": "laboratory",
+    "key": "a_table",
+    "path": "assets/cenarios/aldeia-laboratorio/a_table.png",
+    "size": 333,
+    "sha256": "0046893536c7a21730a09c49699af9db899ff269d532f011127c2d2909ac3544"
+  },
+  {
+    "mode": "laboratory",
+    "key": "a_furnace",
+    "path": "assets/cenarios/aldeia-laboratorio/a_furnace.png",
+    "size": 1389,
+    "sha256": "6dc503f2184475639efd7bdd9109aba189729d84117f6b4817e62f1c84fc1141"
+  },
+  {
+    "mode": "laboratory",
+    "key": "a_barrel",
+    "path": "assets/cenarios/aldeia-laboratorio/a_barrel.png",
+    "size": 464,
+    "sha256": "40ccf606fdbd30ec861d21e799ee9d3060c2813cfac23d0f23624971b32d6791"
+  },
+  {
+    "mode": "laboratory",
+    "key": "a_fence",
+    "path": "assets/cenarios/aldeia-laboratorio/a_fence.png",
+    "size": 263,
+    "sha256": "e5b29343c884ffd57c0359e3d6c96aaaafaffff2e83c5ff9900ead7205d63bd6"
+  },
+  {
+    "mode": "laboratory",
+    "key": "a_home",
+    "path": "assets/cenarios/aldeia-laboratorio/a_home.png",
+    "size": 13658,
+    "sha256": "6c7651d26ef8900e238ffaa0778a6eb3ea0aa13ee011164d1b999808b9dc4cf2"
+  },
+  {
+    "mode": "laboratory",
+    "key": "a_forge",
+    "path": "assets/cenarios/aldeia-laboratorio/a_forge.png",
+    "size": 21985,
+    "sha256": "aae637c0bb2c3fb563fc21decff2d3f755080cbee4246a5c8a644510e40bab41"
+  },
+  {
+    "mode": "laboratory",
+    "key": "a_tavern",
+    "path": "assets/cenarios/aldeia-laboratorio/a_tavern.png",
+    "size": 21956,
+    "sha256": "3b45e55860ed27edc79dab9f5a801d8d24887f111366fa4a16d593fae4c25432"
+  },
+  {
+    "mode": "laboratory",
+    "key": "a_church",
+    "path": "assets/cenarios/aldeia-laboratorio/a_church.png",
+    "size": 8835,
+    "sha256": "77ad175c5ff18822493c79229667487dd0475c03ab241f315cfa3034a5879079"
+  },
+  {
+    "mode": "laboratory",
+    "key": "a_tree",
+    "path": "assets/cenarios/aldeia-laboratorio/a_tree.png",
+    "size": 1012,
+    "sha256": "6edb320764624541c028a73e92c3394828c9875a9f39376d8f5c784e7ee19804"
+  },
+  {
+    "mode": "laboratory",
+    "key": "a_pine",
+    "path": "assets/cenarios/aldeia-laboratorio/a_pine.png",
+    "size": 1096,
+    "sha256": "90c8d404163b1e92c8a1b9837fc248c685813fc2d698d72ccd049150ef5895cb"
+  },
+  {
+    "mode": "laboratory",
+    "key": "a_bench",
+    "path": "assets/cenarios/aldeia-laboratorio/a_bench.png",
+    "size": 246,
+    "sha256": "23a9099b855cb899d318d3e254771496a4c260e20b0ed5719de9e516054857dc"
+  },
+  {
+    "mode": "laboratory",
+    "key": "a_well",
+    "path": "assets/cenarios/aldeia-laboratorio/a_well.png",
+    "size": 877,
+    "sha256": "95114dfc127ad4d87e10744bd4464e6bcb1a8ae28937997622e16fff062ef455"
+  },
+  {
+    "mode": "laboratory",
+    "key": "a_cart",
+    "path": "assets/cenarios/aldeia-laboratorio/a_cart.png",
+    "size": 667,
+    "sha256": "1e5efee5b8cee4ed7d77088615696f4f47058a1618d5eb7c69980b4b702c2462"
+  },
+  {
+    "mode": "laboratory",
+    "key": "a_flower",
+    "path": "assets/cenarios/aldeia-laboratorio/a_flower.png",
+    "size": 395,
+    "sha256": "32d85371ac17fa11b7d415abecc54b43c65a3e082c4f4cdfc0a5ef2422f00b08"
+  },
+  {
+    "mode": "laboratory",
+    "key": "a_bush",
+    "path": "assets/cenarios/aldeia-laboratorio/a_bush.png",
+    "size": 378,
+    "sha256": "7174db0bcd6c427c24329d646d864d035f12e4309d0c41af73acda01a2c6d3b4"
+  },
+  {
+    "mode": "laboratory",
+    "key": "a_grass",
+    "path": "assets/cenarios/aldeia-laboratorio/a_grass.png",
+    "size": 72658,
+    "sha256": "67048fe574c82818d6434cc50fadf68c53951d98203cf4e2bd1243e5e7c62ca9"
+  },
+  {
+    "mode": "laboratory",
+    "key": "a_dirt",
+    "path": "assets/cenarios/aldeia-laboratorio/a_dirt.png",
+    "size": 72802,
+    "sha256": "d293c541a62227f37931a5fc7137294a7f91f7e975fce5cee548c9cbd9c7c883"
+  },
+  {
+    "mode": "laboratory",
+    "key": "a_stone",
+    "path": "assets/cenarios/aldeia-laboratorio/a_stone.png",
+    "size": 178,
+    "sha256": "56575ecb34ce926bd14a4217c27c6430154ee35753cf413d1344692f95a2e27e"
+  },
+  {
+    "mode": "laboratory",
+    "key": "a_anvil",
+    "path": "assets/cenarios/aldeia-laboratorio/a_anvil.png",
+    "size": 469,
+    "sha256": "a924d5a9b0c62652bd532d1eb49898198140f999e1b50de1904c57c58fb8b4c1"
+  },
+  {
+    "mode": "laboratory",
+    "key": "v_chest",
+    "path": "assets/cenarios/aldeia-laboratorio/v_chest.png",
+    "size": 510,
+    "sha256": "ff05c5fccb3e039cf409457147374de254051d02ddbb41c99981d4e302807dab"
+  },
+  {
+    "mode": "laboratory",
+    "key": "v_barrel",
+    "path": "assets/cenarios/aldeia-laboratorio/a_barrel.png",
+    "size": 464,
+    "sha256": "40ccf606fdbd30ec861d21e799ee9d3060c2813cfac23d0f23624971b32d6791"
+  },
+  {
+    "mode": "laboratory",
+    "key": "v_cottage",
+    "path": "assets/cenarios/aldeia-laboratorio/a_home.png",
+    "size": 13658,
+    "sha256": "6c7651d26ef8900e238ffaa0778a6eb3ea0aa13ee011164d1b999808b9dc4cf2"
+  },
+  {
+    "mode": "laboratory",
+    "key": "decor_rock",
+    "path": "assets/cenarios/compartilhados/decor_rock.png",
+    "size": 35104,
+    "sha256": "e61a0c8c2a12f52bea17df245eb208fa183e253304b5d3317aed292ba083d251"
+  },
+  {
+    "mode": "laboratory",
+    "key": "decor_tree",
+    "path": "assets/cenarios/compartilhados/decor_tree.png",
+    "size": 52366,
+    "sha256": "e2e2017e7633ea2f34e2fb3e6007d85e83c74030a5d1260c09bfa53701c8ad16"
+  },
+  {
+    "mode": "laboratory",
+    "key": "decor_pillar",
+    "path": "assets/cenarios/compartilhados/decor_pillar.png",
+    "size": 23943,
+    "sha256": "b6fdd05e17b1a95b2afa9a912b1530ad94b293f77b62792eeb414da4aa9bca81"
+  },
+  {
+    "mode": "laboratory",
+    "key": "decor_statue",
+    "path": "assets/cenarios/compartilhados/decor_statue.png",
+    "size": 60850,
+    "sha256": "cad2668975097ee8ffcd27e585df503d93a0bcf599377920c1394dc0ed47fada"
+  },
+  {
+    "mode": "laboratory",
+    "key": "decor_arch",
+    "path": "assets/cenarios/compartilhados/decor_arch.png",
+    "size": 41830,
+    "sha256": "13726e5c69415453f5ec6b58ed0b9fe8f1cd36d55397d1d25722e052d5c86823"
+  },
+  {
+    "mode": "laboratory",
+    "key": "decor_banner",
+    "path": "assets/cenarios/compartilhados/decor_banner.png",
+    "size": 13594,
+    "sha256": "09e28e24c26be55a9c8a8fa16830170dc738933543510d2c8a7f83500d316338"
+  },
+  {
+    "mode": "laboratory",
+    "key": "decor_brazier",
+    "path": "assets/cenarios/compartilhados/decor_brazier.png",
+    "size": 20888,
+    "sha256": "5fb87f4d783308c88428f146c2c97e554ad97963c776b2e56d6ce45979fc4dda"
+  },
+  {
+    "mode": "laboratory",
+    "key": "decor_shrub",
+    "path": "assets/cenarios/compartilhados/decor_shrub.png",
+    "size": 16101,
+    "sha256": "20aac3bd9118bffe7e85886b345ec804934e4d8d22e4e42a2d57ca395f03b254"
+  },
+  {
+    "mode": "laboratory",
+    "key": "exteriorTerrainEC",
+    "path": "assets/cenarios/torre/exterior-laboratory.jpg",
+    "size": 1221631,
+    "sha256": "8d20241c88d8e9a0f0e5b77533d886b1f9142f85dd8dbd107c71767b7aa997e4"
+  }
+]
