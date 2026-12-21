@@ -1,12 +1,12 @@
-# NEXORYN — Alpha 0.5.6b
+# NEXORYN — Alpha 0.5.6c
 
 RPG medieval 2D em desenvolvimento, utilizando Phaser 3.90.0, HTML, CSS e JavaScript.
 
-A versão Alpha 0.5.6 foi aprovada por Bruno em 18/12/2026 e permanece na main. A versão 0.5.6b candidata em develop corrige a separação da Campanha e a recuperação de carregamento sobre a 0.5.6a estrutural; não inclui novos combates ou conteúdo experimental. As entradas originais permanecem em index.html, arena/index.html e laboratory/index.html.
+A Alpha 0.5.6c está em integração na develop, com diagnóstico de carregamento, Phaser local e carregamento seletivo no Laboratório. A publicação oficial depende de aprovação. As entradas originais permanecem em index.html, arena/index.html e laboratory/index.html.
 
 ## Executar
 
-Sirva a raiz do projeto por HTTP (por exemplo, com Python 3: python -m http.server 8000) e abra a página inicial. A biblioteca Phaser é carregada de um CDN; há necessidade de conexão para o primeiro carregamento.
+Sirva a raiz do projeto por HTTP (por exemplo, com Python 3: python -m http.server 8000) e abra a página inicial. A biblioteca Phaser 3.90.0 é servida localmente pelo projeto, sem dependência do CDN. Funcionamento offline não homologado.
 
 ## Testes
 
