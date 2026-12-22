@@ -84,11 +84,11 @@ A numeração organiza a experiência do jogador. O momento das revelações e a
 
 **Objetivo** — consolidar as definições de Bruno Marlony e retomar o arco inicial no presente. A ordem de aguardar da entrega anterior foi atendida e sucedida pela autorização de desenvolvimento direcionado.
 
-**DEFINIDO** — invasão e morte da irmã → missões, exploração e evolução no presente → derrota diante de Malphas → sacrifício do mestre e herança da espada → descoberta das trevas → conflito entre luz e trevas → viagem de 1.000 anos ao passado → treinamento prolongado e amadurecimento → retorno ao presente → novo confronto com Malphas → Lucina → Varkhan → Rei Demônio Supremo.
+**DEFINIDO** — invasão e morte da irmã → encontro na aldeia e escolha → resgate → missões, exploração e evolução no presente → derrota diante de Malphas → sacrifício do mestre e herança da espada → descoberta das trevas → conflito entre luz e trevas → viagem de 1.000 anos ao passado → treinamento prolongado e amadurecimento → retorno ao presente → novo confronto com Malphas → Lucina → Varkhan → Rei Demônio Supremo.
 
 **DEFINIDO** — magia inata rudimentar desde o início. Priorizar armas, técnicas físicas, força, velocidade, resistência, equipamentos, poções e manifestações básicas. Concentrar a aprendizagem elemental complexa no passado. Onda de choque, aceleração do golpe e relâmpago em área são exemplos de escala, sem árvore aprovada.
 
-**SUBSTITUÍDAS** — transição direta do antigo capítulo 04 para a chegada ao passado no 05 e leitura do antigo capítulo 16 como estreia de Malphas. Preservar a escolha e o guarda. O conflito de poderes durante o primeiro encontro é a causa da viagem.
+**SUBSTITUÍDAS** — transição direta do antigo capítulo 04 para a chegada ao passado no 05 e leitura do antigo capítulo 16 como estreia de Malphas. Preservar a escolha e o guarda. O conflito de poderes durante o segundo encontro é a causa da viagem.
 
 ### PROPOSTO — redistribuição em seis atos e vinte capítulos
 
@@ -98,7 +98,7 @@ A numeração organiza a experiência do jogador. O momento das revelações e a
 | II · O presente após a invasão | 04 Primeiras missões · 05 Exploração e evolução · 06 Malphas, descoberta das trevas e viagem |
 | III · Mil anos antes | 07 Chegada e taverna Olho Vivo · 08 Os dois amigos e a separação · 09 Os mestres e o amadurecimento · 10 Reencontro e resistência · 11 Profecia e destino dos povos · 12 Fundação do Império |
 | IV · O legado | 13 Retorno · 14 Aldeia, estátua e falsificação histórica · 15 Supremacia humana |
-| V · O Apocalipse | 16 Segundo confronto com Malphas · 17 Lucina · 18 Varkhan |
+| V · O Apocalipse | 16 Revanche contra Malphas · 17 Lucina · 18 Varkhan |
 | VI · O Soberano do Nexus | 19 Preparação final · 20 Rei Demônio Supremo |
 
 O antigo primeiro ato foi condensado em 01–03. O novo segundo ato ocupa 04–06. Os antigos atos II e III foram reunidos em 07–12, preservando a morte da irmã do futuro imperador, o ciclope aliado, as missões religiosas, as decisões sobre os povos e o conflito ancestral. Os capítulos 13–20 mantêm os temas, com o reencontro explicitado no 16. A numeração não fixa a duração, a ordem interna do resgate ou o momento da revelação da estátua. Planejar o retorno perto da metade do tempo jogado.
@@ -124,13 +124,13 @@ Branch `feature/operacao-fundacao` · base `f90d77f458938c7137d7aeae6595aed4a091
 | Antes da invasão | Conhecer a irmã no contexto da aldeia e reconhecer o píer como lugar importante para ela. | Preservar o segredo da estátua. |
 | Primeira missão após o resgate | Proposta de objetivo local — verificar se o caminho entre a aldeia e o lago continua transitável. Reutilizar o percurso conhecido para mostrar o que mudou e permitir resolver obstáculos com arma e recursos básicos. | A rota, os obstáculos e a motivação ainda precisam de aprovação. Não exigir uma magia específica. |
 | Exploração até Malphas | Aumentar gradualmente a exigência de preparação, escolha de equipamento e uso de poções. | Definir territórios e motivo concreto para procurar Malphas antes de escrever diálogos. |
-| Primeiro encontro | Permitir que o jogador aplique as técnicas aprendidas antes da descoberta das trevas. Distinguir a manifestação das trevas do conflito com a luz que causa a viagem. | Derrota narrativa aprovada. Não fixar limiar de vida, poder desbloqueável ou domínio elemental antecipado. |
+| Batalha após as missões da resistência | Permitir que o jogador aplique as técnicas aprendidas antes da descoberta das trevas. Distinguir a manifestação das trevas do conflito com a luz que causa a viagem. | Derrota narrativa aprovada. Não fixar limiar de vida, poder desbloqueável ou domínio elemental antecipado. |
 
 ### GAIA → BRUCE · 21/12/2026 — Resistência da era atual
 
 Base documental 0.5.6b em `feature/operacao-fundacao`, partida `c91385c780a385a7413db39c6e859aacdfdbb423`. Registro em LORE.md no commit `acac490241123aa7fe0b1d6474f4f26dfbedfc60`. Esta atualização complementa HANDOFF.md.
 
-- **DEFINIDO** — após perder a irmã, o protagonista está desorientado e deseja vingança. A raiva o leva a entrar na pequena resistência antes da primeira luta contra Malphas.
+- **DEFINIDO** — após perder a irmã, o protagonista está desorientado e deseja vingança. A raiva o leva a entrar na pequena resistência após o encontro na aldeia.
 - **APROVADO** — sobreviventes de diferentes aldeias formam o grupo liderado pelo guarda que salvou o protagonista. Distinguir esse grupo da resistência ancestral do futuro Primeiro Imperador.
 - **PENDENTE** — definir a primeira missão do protagonista no grupo e o caminho até Malphas. A ida ao lago continua como proposta. A motivação individual não estabelece o objetivo coletivo.
 
@@ -144,7 +144,7 @@ Base documental 0.5.6b em `feature/operacao-fundacao`, partida `802297d0e7161765
 
 Base 0.5.6b da branch `feature/operacao-fundacao`, partida `4a220c1549456fb952e1365573ca8b3e24c0b396`. Arquivos alterados — LORE.md (`4fe7686441436ca27108a1c450246ed4c49a4854`) e HANDOFF.md.
 
-**APROVADO.** Malphas vence a primeira luta. O guarda salva o discípulo pela segunda vez, entrega a espada e morre. A perda desperta as trevas. O choque com a luz envia o jovem e a espada mil anos ao passado. Ele preserva a versão herdada e compra a versão nova para o ancestral do mestre, iniciando a transmissão familiar da relíquia.
+**APROVADO.** Malphas vence a batalha após as missões da resistência. O guarda salva o discípulo pela segunda vez, entrega a espada e morre. A perda desperta as trevas. O choque com a luz envia o jovem e a espada mil anos ao passado. Ele preserva a versão herdada e compra a versão nova para o ancestral do mestre, iniciando a transmissão familiar da relíquia.
 
 **SUBSTITUÍDA** a pendência sobre o resultado da primeira luta. Próximo passo proposto — planejar como encenar a derrota sem confundi-la com uma morte comum do jogador. Diálogos, transição jogável, inventário e eventual uso da espada na revanche aguardam validação. Nenhuma alteração funcional.
 
@@ -158,7 +158,7 @@ Base 0.5.6b da branch `feature/operacao-fundacao`, partida `4a220c1549456fb952e1
 
 **DEFINIDO por Bruno Marlony.** O amarelo é a cor favorita da irmã. Usar laço amarelo em lugar do vermelho. Durante a invasão, ela volta para casa para tentar buscar o cachecol amarelo que vinha fazendo à mão havia algum tempo para o irmão. Essa volta leva à sua morte. Registro em LORE.md no commit `f1f452efb27c7f52e6498f7d23ad8a0dac606db9`.
 
-**PENDENTE.** Se ela alcança o presente, o estado da peça e como o irmão descobre o motivo da volta continuam em aberto.
+**PENDENTE.** O estado da peça e como o irmão descobre o motivo da volta continuam em aberto.
 
 ### GAIA → BRUCE · Vittoria — A Menina do Laço Amarelo
 
@@ -189,3 +189,13 @@ Próxima etapa — apresentar a abertura da invasão no quarto dia. Base 0.5.6b 
 **APROVADO** — Brennor encontra Vittoria viva. Os irmãos fogem juntos antes de ela se lembrar do presente e decidir voltar para casa. Registro em LORE.md no commit `760c58b7ec20ca8bb93a3536f80363f2f2d6d965`. Próximo trecho para avaliação — encenação da separação. Permanecem abertas as circunstâncias da recuperação do cachecol e a sequência da escolha e do resgate por Gareth.
 
 Base documental 0.5.6b em `feature/operacao-fundacao`, partida `692e9bc6a211ca26ae7a22c0ef025c157c45725b`. Apenas LORE.md e HANDOFF.md, sem implementação.
+
+### GAIA → BRUCE · 22/12/2026 — Três encontros com Malphas
+
+**DEFINIDO.** No quarto dia, um soldado demoníaco mata Vittoria quando ela retorna com o cachecol. Ao lado do castelo de Malphas, Brennor vê o general e o Rei Demônio em forma base. Pode atacar ou fugir. Se atacar, Malphas o arremessa com magia, deixa-o à beira da morte e comenta a fragilidade humana. Gareth reconhece o perigo, permanece escondido e socorre Brennor após a partida dos dois.
+
+**SUBSTITUÍDA** a contagem anterior. 1. Aldeia e escolha. 2. Batalha após as missões da resistência, sacrifício de Gareth e viagem. 3. Revanche após o retorno. Manter a Torre independente.
+
+**PROPOSTO** — culpa por ter se escondido como uma das motivações de Gareth. **PENDENTE** — detalhar fuga e resgate, confirmar a perda de um sentido na rota de ataque e definir como o cachecol passa a Brennor. Esta revisão prevalece sobre registros históricos conflitantes.
+
+Base 0.5.6b em `feature/operacao-fundacao`, partida `cdfa0783eb451b3f4141ed7d547202f7f0f58848`. LORE.md em `f1357686dae244e3fe2c4e19b2631eb7bbe0d7ef` e HANDOFF.md. Sem alteração funcional.
