@@ -43,6 +43,8 @@ Base funcional confirmada 60732f60b1e5d243eca992da7437bacf6fdce79f; main preserv
 
 ## 21/12/2026 — GAIA → BRUCE | Fase 02 · História principal
 
+> Registro histórico da Entrega 01. Para continuidade, usar a revisão da Entrega 02 abaixo.
+
 **Entrega 01 apresentada a Bruno Marlony. Aguardando orientação do diretor para desenvolver cada ato.** Objetivo desta transferência — permitir a retomada da campanha sem transformar a estrutura proposta em cânone.
 
 Base documental em `feature/operacao-fundacao`, commit `b85db2a3ee6450fd3dd3eb7a900852c5e0d2a0ba`. O index.html dessa base indica 0.5.6b. Essa referência identifica apenas a cópia consultada. Conferir novamente a versão antes de qualquer implementação. Prevalece a seção “Consolidação narrativa — 20/12/2026” de [LORE.md](LORE.md).
@@ -77,3 +79,39 @@ A numeração organiza a experiência do jogador. O momento das revelações e a
 **Próximo passo de BRUCE** — aguardar a orientação de Bruno. Se ele escolher o Ato I, retomar pela vida dos irmãos e esclarecer a sequência da escolha, do resgate e da viagem antes de fechar o roteiro. Não presumir aprovação dos seis atos.
 
 **Evidência e limites** — conferência documental de LORE.md, AGENTS.md, HANDOFF.md, PROJECT_STATE.md e versão em index.html. Alteração restrita a HANDOFF.md. Sem mudanças de cânone, código, publicação ou testes de jogo.
+
+## 21/12/2026 — GAIA → BRUCE | Fase 02 · Entrega 02
+
+**Objetivo** — consolidar as definições de Bruno Marlony e retomar o arco inicial no presente. A ordem de aguardar da entrega anterior foi atendida e sucedida pela autorização de desenvolvimento direcionado.
+
+**DEFINIDO** — invasão e morte da irmã → missões, exploração e evolução no presente → primeiro confronto com Malphas, ainda em desvantagem → descoberta das trevas → conflito entre luz e trevas → viagem de 1.000 anos ao passado → treinamento prolongado e amadurecimento → retorno ao presente → novo confronto com Malphas → Lucina → Varkhan → Rei Demônio Supremo.
+
+**DEFINIDO** — magia inata rudimentar desde o início. Priorizar armas, técnicas físicas, força, velocidade, resistência, equipamentos, poções e manifestações básicas. Concentrar a aprendizagem elemental complexa no passado. Onda de choque, aceleração do golpe e relâmpago em área são exemplos de escala, sem árvore aprovada.
+
+**SUBSTITUÍDAS** — transição direta do antigo capítulo 04 para a chegada ao passado no 05 e leitura do antigo capítulo 16 como estreia de Malphas. Preservar a escolha e o guarda. O conflito de poderes durante o primeiro encontro é a causa da viagem.
+
+### PROPOSTO — redistribuição em seis atos e vinte capítulos
+
+| Ato | Capítulos de trabalho |
+| --- | --- |
+| I · A aldeia | 01 Vida dos irmãos e lago · 02 Invasão e perda · 03 Escolha e resgate |
+| II · O presente após a invasão | 04 Primeiras missões · 05 Exploração e evolução · 06 Malphas, descoberta das trevas e viagem |
+| III · Mil anos antes | 07 Chegada e taverna Olho Vivo · 08 Os dois amigos e a separação · 09 Os mestres e o amadurecimento · 10 Reencontro e resistência · 11 Profecia e destino dos povos · 12 Fundação do Império |
+| IV · O legado | 13 Retorno · 14 Aldeia, estátua e falsificação histórica · 15 Supremacia humana |
+| V · O Apocalipse | 16 Segundo confronto com Malphas · 17 Lucina · 18 Varkhan |
+| VI · O Soberano do Nexus | 19 Preparação final · 20 Rei Demônio Supremo |
+
+O antigo primeiro ato foi condensado em 01–03. O novo segundo ato ocupa 04–06. Os antigos atos II e III foram reunidos em 07–12, preservando a morte da irmã do futuro imperador, o ciclope aliado, as missões religiosas, as decisões sobre os povos e o conflito ancestral. Os capítulos 13–20 mantêm os temas, com o reencontro explicitado no 16. A numeração não fixa a duração, a ordem interna do resgate ou o momento da revelação da estátua. Planejar o retorno perto da metade do tempo jogado.
+
+### Pendências e próxima etapa
+
+- GAIA-001 parcialmente resolvida. Causa, ocasião e destino da ida definidos. Permanecem em aberto o retorno e as regras temporais. GAIA-011 parcialmente resolvida. Luz e trevas coexistem, com descoberta das trevas durante a luta. Afinidades elementais específicas e técnicas seguem abertas.
+- Preservar as demais pendências da Entrega 01, inclusive o paradoxo da aldeia, a profecia, o Nexus e os finais. Não deduzir vitória ou derrota no primeiro encontro, origem das trevas, resultado da escolha ou papel de Malphas na criação dos poderes.
+- Próxima etapa autorizada — detalhar o arco inicial no presente, especialmente a primeira missão após o resgate, o percurso até Malphas e a passagem do combate à viagem. Submeter novos acontecimentos ao diretor antes de incorporá-los ao cânone.
+
+### Rastreabilidade
+
+Branch `feature/operacao-fundacao` · base `f90d77f458938c7137d7aeae6595aed4a091c8ed` · versão local da branch em index.html `0.5.6b`. Arquivos modificados nesta entrega — [LORE.md](LORE.md) e [HANDOFF.md](HANDOFF.md).
+
+- [5c0a4d47](https://github.com/brunomarlony14-jpg/rpg-alpha-01/commit/5c0a4d479987564c4abf4ab77d15ae9bc098d425) — LORE.md, gravação conferida por releitura integral no GitHub.
+- Escopo documental. Sem código, promoção à main ou testes de jogo.
