@@ -179,15 +179,19 @@ O jogador vê Vittoria trabalhando nos últimos detalhes do cachecol amarelo à 
 
 **DEFINIDO por Bruno Marlony.** A aldeia fica ao lado do castelo de Malphas. Vittoria recupera o cachecol amarelo. Um soldado demoníaco a ataca e mata quando ela volta com o presente. Depois de perdê-la, Brennor vê Malphas e o Rei Demônio em sua forma base. Gareth percebe a força dos dois e permanece escondido.
 
-- **Atacar.** Malphas considera o jovem inferior. Com uma única magia, arremessa Brennor para longe e o deixa à beira da morte. O golpe faz Brennor perder permanentemente a visão de um dos olhos. Nessa rota, Brennor mantém o olho afetado fechado, com uma cicatriz visível sobre a pálpebra. Malphas comenta a fragilidade dos humanos. Os dois partem da aldeia e só então Gareth socorre Brennor.
+- **Atacar.** Malphas considera o jovem inferior. Com uma única magia, arremessa Brennor para longe e o deixa à beira da morte. O golpe faz Brennor perder permanentemente a visão do olho esquerdo. Nessa rota, Brennor mantém o olho afetado fechado, com uma cicatriz visível sobre a pálpebra. Malphas comenta a fragilidade dos humanos. Os dois partem da aldeia e só então Gareth socorre Brennor.
 - **Fugir.** A opção está definida. O percurso, as consequências e a forma como Gareth ajuda Brennor nessa rota permanecem em aberto.
 
 **PROPOSTO.** A culpa de Gareth por ter ficado escondido pode contribuir para sua decisão de se sacrificar no segundo encontro. A relação dessa culpa com a rota de fuga requer desenvolvimento.
 
-**PENDENTE.** Definir qual olho perde a visão na rota de ataque. A entrega em mãos do cachecol e a fala exata de Malphas seguem abertas.
+**PENDENTE.** A entrega em mãos do cachecol e a fala exata de Malphas seguem abertas.
 
 **SUBSTITUÍDA** a contagem anterior de dois encontros. O encontro da aldeia antecede a resistência. O despertar das trevas e a viagem temporal continuam ligados ao sacrifício de Gareth no segundo encontro. O terceiro encontro ocorre após o retorno ao presente.
 
 ### Brennor diante de Malphas após o retorno
 
 **DEFINIDO por Bruno Marlony.** No terceiro e último encontro com Malphas, Brennor já amadureceu física e mentalmente durante sua permanência na era ancestral. Os dois se enfrentam em pé de igualdade. Brennor sente indiferença diante de Malphas. A raiva que marcou o início da jornada já não dirige suas ações nesse confronto.
+
+### Brennor — Conceito visual pós-ferimento V01
+
+**APROVADO por Bruno Marlony.** Na rota de ataque, após o golpe de Malphas, o olho esquerdo de Brennor permanece fechado. Uma cicatriz vertical atravessa a sobrancelha e a pálpebra até a parte superior da bochecha. O olho direito permanece aberto e âmbar. A referência mostra cabelos loiros desalinhados, armadura escura desgastada e o cachecol amarelo de Vittoria.
