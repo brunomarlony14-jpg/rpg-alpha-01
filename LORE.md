@@ -263,3 +263,25 @@ Gareth entrega uma espada simples ao jovem.
 ### Ecos da aldeia — primeira missão da resistência
 
 Brennor volta às proximidades da aldeia destruída. Entre as casas e os estabelecimentos que conheceu antes da invasão, procura sobreviventes, recupera alimentos, coleta ervas medicinais e enfrenta pequenos grupos de goblins. O ferreiro que Brennor conheceu antes da invasão é o primeiro personagem importante que ele resgata. O retorno ao acampamento permite ao jogador ver o efeito de suas ações, incluindo a abertura da oficina.
+
+### Cena 03 — O reencontro
+
+**APROVADO por Bruno Marlony.** Haldor, 52 anos, é o ferreiro da aldeia. Robusto, de braços fortes, barba volumosa e cabelos grisalhos, é rabugento, trabalhador e generoso. Amigo dos pais de Brennor e Vittoria, acompanhou o crescimento dos irmãos. Especialista em fabricar e aprimorar equipamentos, permanece como personagem recorrente da era contemporânea.
+
+Brennor encontra Haldor preso entre os destroços da antiga oficina. O ferreiro se defende de goblins com um martelo. Brennor elimina as criaturas e o liberta.
+
+> **Haldor** — Brennor?! Por todos os deuses, garoto! Você está vivo!  
+> **Brennor** — Consigo tirar você daqui. Consegue andar?  
+> **Haldor** — Já estive melhor… Onde está sua irmã?
+
+Brennor permanece em silêncio. Haldor reconhece o cachecol amarelo.
+
+> **Haldor** — Então ela conseguiu terminar…  
+> **Brennor** — Você sabia?  
+> **Haldor** — Aquela menina passou semanas falando desse presente. Era difícil não saber.
+
+Haldor abaixa a cabeça por alguns instantes.
+
+> **Haldor** — Vamos embora, garoto. Já perdemos demais por hoje.
+
+Antes de sair, Brennor pode recuperar as ferramentas de Haldor no objetivo secundário **Ferramentas de uma vida**.
