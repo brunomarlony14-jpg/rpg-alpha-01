@@ -716,12 +716,21 @@ function update(t,delta){
      bladeUpdate(t);
     if(training)updateTraining(t,dt);else if(tower)towerUpdate(t,dt);if(explore){updateLabConnection(this);if(this.villageObjects){p.setDepth(2+(p.y+20)/4000);}const map=labMaps[labRegion];if(this.msg.text!==map.message)this.msg.setText(map.message);const label=map.label+' · teste 0.3.0';if(waveLabel.text!==label)waveLabel.setText(label);}
     if(explore&&exteriorCharacterShadows){
-      const g=exteriorCharacterShadows;g.clear();
+      const g=exteriorCharacterShadows;
+      const shadows=[];
       for(const o of [p,...mobs.filter(m=>m.hp>0).map(m=>m.sprite)]){
         if(!o.visible)continue;
-        const w=Math.max(24,Math.min(56,o.displayWidth*.48));
-        g.fillStyle(0x0b0a0d,.24).fillEllipse(o.x,o.y+12,w*1.35,20);
-        g.fillStyle(0x0b0a0d,.46).fillEllipse(o.x,o.y+12,w,13);
+        shadows.push(o.x,o.y+12,Math.max(24,Math.min(56,o.displayWidth*.48)));
+      }
+      const previous=g.nxShadowGeometry;
+      if(!previous||previous.length!==shadows.length||shadows.some((v,i)=>v!==previous[i])){
+        g.clear();
+        for(let i=0;i<shadows.length;i+=3){
+          const x=shadows[i],y=shadows[i+1],w=shadows[i+2];
+          g.fillStyle(0x0b0a0d,.24).fillEllipse(x,y,w*1.35,20);
+          g.fillStyle(0x0b0a0d,.46).fillEllipse(x,y,w,13);
+        }
+        g.nxShadowGeometry=shadows;
       }
     }
     if(finished||hp<=0)renderHUD(1);
