@@ -95,7 +95,7 @@ A numeração organiza a experiência do jogador. O momento das revelações e a
 | Ato | Capítulos de trabalho |
 | --- | --- |
 | I · A aldeia | 01 Um dia comum · 02 Pequenas aventuras (aprovado) · 03 Uma promessa (aprovado) · invasão no quarto dia |
-| II · O presente após a invasão | 04 Primeiras missões · 05 Exploração e evolução · 06 Malphas, descoberta das trevas e viagem |
+| II · O presente após a invasão | 04 Invasão · 05 Os sobreviventes · 06 Malphas, descoberta das trevas e viagem |
 | III · Mil anos antes | 07 Chegada e taverna Olho Vivo · 08 Os dois amigos e a separação · 09 Os mestres e o amadurecimento · 10 Reencontro e resistência · 11 Profecia e destino dos povos · 12 Fundação do Império |
 | IV · O legado | 13 Retorno · 14 Aldeia, estátua e falsificação histórica · 15 Supremacia humana |
 | V · O Apocalipse | 16 Terceiro encontro com Malphas · 17 Lucina · 18 Varkhan |
@@ -221,3 +221,11 @@ Base 0.5.6b em `feature/operacao-fundacao`. LORE.md em `b750f88bc3da110cdf73cb96
 **APROVADO.** Cenas 07B e 08 em LORE.md, commit `25079afd8de23d502ef943a55135d28558659a08`. Na fuga, Brennor recolhe o cachecol e mantém a visão dos dois olhos. Gareth o leva para um esconderijo enquanto os demônios ainda estão na aldeia. Só depois da partida deles os dois seguem até os sobreviventes. No ataque, Gareth aguarda a partida antes de socorrê-lo.
 
 Preservar a escolha até a fala de Gareth no sacrifício. As rotas convergem sem hierarquia moral. Próxima etapa proposta — chegada à resistência. Base documental 0.5.6b, `feature/operacao-fundacao`, partida `b4106eceb1a1d4ab25ab91333d246c75cb86041d`. Apenas LORE.md e HANDOFF.md.
+
+### GAIA → BRUCE · 22/12/2026 — Capítulo 05 aprovado
+
+**APROVADO.** Três dias após a invasão, Brennor desperta na caverna com o cachecol ao lado. Preservar as diferenças das rotas e a conversa anterior com Gareth na fuga. A recuperação do cachecol no ataque continua pendente. A primeira base evolui visualmente com resgates, suprimentos e missões.
+
+Os capítulos 04 (invasão) e 05 (Os sobreviventes) substituem a numeração provisória correspondente. Próximo passo proposto — detalhar a primeira missão e sua consequência visível no abrigo. Não fixar ainda a numeração posterior.
+
+Base 0.5.6b em `feature/operacao-fundacao`, partida `87d14610d7a5bce032d66a797ef93fdc8261a347`. LORE.md em `c6ab927dd3c36c70f5cbb0711fd90e10dbe0c838`, GAME_DESIGN.md em `987f0ec12e94309b67624c6973da2350bf274ed5` e HANDOFF.md. Apenas documentação, sem implementação.
