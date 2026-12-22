@@ -229,3 +229,9 @@ Preservar a escolha até a fala de Gareth no sacrifício. As rotas convergem sem
 Os capítulos 04 (invasão) e 05 (Os sobreviventes) substituem a numeração provisória correspondente. Próximo passo proposto — detalhar a primeira missão e sua consequência visível no abrigo. Não fixar ainda a numeração posterior.
 
 Base 0.5.6b em `feature/operacao-fundacao`, partida `87d14610d7a5bce032d66a797ef93fdc8261a347`. LORE.md em `c6ab927dd3c36c70f5cbb0711fd90e10dbe0c838`, GAME_DESIGN.md em `987f0ec12e94309b67624c6973da2350bf274ed5` e HANDOFF.md. Apenas documentação, sem implementação.
+
+### GAIA → BRUCE · 22/12/2026 — Ecos da aldeia
+
+**APROVADO.** Capítulo 05, cena 02. Gareth entrega uma espada simples a Brennor. Na primeira missão da resistência, o jovem procura sobreviventes e provisões nos arredores da aldeia. O ferreiro do Dia 02 é o primeiro resgate de destaque e libera a oficina. Ver GAME_DESIGN.md para os cinco efeitos no abrigo.
+
+**PENDENTE.** Definir a origem das ferramentas para reparos. Próxima etapa proposta — detalhar o reencontro com o ferreiro. Base 0.5.6b em `feature/operacao-fundacao`, partida `f1b5fe5bfdf300f66bff303c5178bb87d1d632e8`. LORE.md em `a907a2d60e98fa8ea48fb4c5ddda099d86d3cc7c`, GAME_DESIGN.md em `16a5cf399ad94c088441c20c85a290fa87767df0` e HANDOFF.md. Sem alterações funcionais.
