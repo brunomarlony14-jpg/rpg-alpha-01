@@ -241,3 +241,7 @@ Origem das ferramentas e reencontro detalhados na atualização sobre Haldor. Ba
 **APROVADO.** Haldor, ferreiro de 52 anos e amigo da família, reconhece o cachecol de Vittoria na cena 03 do capítulo 05. O resgate libera a oficina nas duas rotas. Ferramentas de uma vida é opcional e permite melhorias. Próxima etapa proposta — retorno ao abrigo, preservando as duas possibilidades de coleta.
 
 Branch `feature/operacao-fundacao`, versão 0.5.6b, partida `fe0eb57d9ed009353a36747e67fff97e787228ee`. LORE.md em `88f45272af1fd252114f3fd1f469da567567ee44`, GAME_DESIGN.md em `0683c4d7bd8c55e01264d4ab0b405b3f6cf551ee` e HANDOFF.md. Sem implementação.
+
+### GAIA → BRUCE · 22/12/2026 — Trajes de Haldor
+
+**DEFINIDO.** Personagem da V03 com roupa da V01 na aldeia. Manter a identidade ao trocar para traje especializado na resistência. A mudança acompanha a entrada de Haldor no grupo, independentemente da coleta opcional de ferramentas. Referência em LORE.md, commit `71f95abef117a68d0e57b41a048b0aaad96bc4af`. Registro documental, sem alteração de sprites.
