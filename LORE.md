@@ -92,6 +92,64 @@ A divisão revisada em atos e capítulos está em [HANDOFF.md](HANDOFF.md) como 
 
 **APROVADO por Bruno Marlony.** Brennor é o nome do protagonista, irmão mais velho de Vittoria e discípulo de Gareth. Tem 17 anos no início da campanha. O título **O Guerreiro Esquecido** identifica Brennor na homenagem que o Primeiro Imperador ergueu em sua aldeia.
 
+## Ato I · Capítulo 01 — Um dia comum
+
+### Entrega 01 — Residência dos irmãos
+
+**APROVADO por Bruno Marlony.** O pai morreu em serviço militar. A mãe faleceu posteriormente. Os irmãos perderam os pais há poucos meses e enfrentam dificuldades financeiras. O quarto dos pais permanece praticamente intocado. A primeira arma de Brennor é a antiga espada do pai, usada para treinamento. Os detalhes de uma possível ligação entre Gareth e o pai permanecem em aberto.
+
+A casa simples e acolhedora de madeira e pedra tem telhado de madeira desgastada, pequena chaminé, horta nos fundos, lenha empilhada na lateral, varal, cerca de madeira e flores amarelas cultivadas por Vittoria. A sala tem mesa, cadeiras, lareira e retrato familiar. Na cozinha há fogão a lenha, utensílios e alimentos. Brennor guarda a espada, o baú e os equipamentos no quarto. Vittoria tem livros, flores e materiais de costura no dela.
+
+#### Cena 01 — O despertar
+
+Tela escura. Ouvem-se pássaros, vento nas árvores e passos sobre o assoalho.
+
+> **Vittoria** — Brennor…  
+> **Vittoria** — Brennor!  
+> **Vittoria** — Se você não levantar agora, vou comer sua parte do café!
+
+Brennor abre lentamente os olhos.
+
+> **Brennor** — Mais cinco minutos…  
+> **Vittoria** — Você disse isso há uma hora!
+
+Ela joga um travesseiro sobre ele.
+
+> **Brennor** — Violência logo pela manhã?  
+> **Vittoria** — Funcionou, não funcionou?
+
+Vittoria sai sorrindo. A câmera se aproxima de Brennor. O jogador assume o controle com o objetivo “Encontre Vittoria na cozinha”.
+
+#### Cena 02 — Exploração da casa
+
+O retrato mostra os quatro integrantes da família.
+
+> **Brennor** — Ainda parece que foi ontem…
+
+Se Vittoria estiver por perto, a conversa continua.
+
+> **Vittoria** — Você estava tão estranho nessa pintura.  
+> **Brennor** — Eu tinha oito anos!  
+> **Vittoria** — E qual é sua desculpa agora?
+
+Ao examinar o novelo amarelo pela primeira vez:
+
+> **Brennor** — Mais lã amarela? Quanto disso ela precisa?
+
+Ao investigar novamente:
+
+> **Vittoria** — EI! Tira a mão daí!
+
+#### Cena 03 — Café da manhã
+
+Vittoria prepara pão, frutas e leite.
+
+> **Vittoria** — Precisamos comprar algumas coisas. E você ainda precisa passar no ferreiro.  
+> **Brennor** — Desde quando você virou minha chefe?  
+> **Vittoria** — Desde que percebi que alguém precisava manter esta casa funcionando.
+
+Ela entrega a lista de “Antes do anoitecer” a Brennor. Objetivos e interações em GAME_DESIGN.md.
+
 ## Ato I · Capítulo 02 — Pequenas aventuras
 
 **APROVADO por Bruno Marlony em 22/12/2026.** Segundo dos três dias de convivência antes da invasão do quarto dia. O jogador explora a aldeia e a floresta, conhece moradores e pratica combate.
