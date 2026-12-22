@@ -251,3 +251,9 @@ Branch `feature/operacao-fundacao`, versão 0.5.6b, partida `fe0eb57d9ed009353a3
 **DEFINIDO.** Sessões opcionais e repetíveis para ganhar XP, subir níveis e aprimorar manejo da espada e movimentação. Preservar a possibilidade de avançar sem treinos extras. **PROPOSTO.** Haldor e Gareth como instrutores, com especialidades complementares. Pendente validar exercícios, recompensas e domínio da arma.
 
 Base 0.5.6b em `feature/operacao-fundacao`, partida `46441ca4146ed8cda1173e779f8ad347b9f8ca49`. GAME_DESIGN.md em `e4bebde9998b27f9b3a835d53e5e1d81be121773` e HANDOFF.md. Somente documentação.
+
+### GAIA → BRUCE · 22/12/2026 — Limites do treino diante de Malphas
+
+**DEFINIDO.** A vitória opcional sobre Gareth no treino não permite superar Malphas no segundo encontro. Somente diálogos exclusivos podem refletir o treino nessa batalha. Descartada a proposta de variar sua duração conforme o treino. Falas e critérios pendentes. Preservar a equivalência de poder no terceiro encontro.
+
+Base 0.5.6b em `feature/operacao-fundacao`, partida `25155e53a55aad84b28591cb85ad3b74e952ca38`. GAME_DESIGN.md em `f7d4e5e9eafba38f067ef148f8b7efc11189e280` e HANDOFF.md. Somente documentação.
