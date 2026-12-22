@@ -196,7 +196,7 @@ Base documental 0.5.6b em `feature/operacao-fundacao`, partida `692e9bc6a211ca26
 
 **SUBSTITUÍDA** a contagem anterior. 1. Aldeia e escolha. 2. Batalha após as missões da resistência, sacrifício de Gareth e viagem. 3. Confronto em pé de igualdade após o retorno. Manter a Torre independente.
 
-**PROPOSTO** — culpa por ter se escondido como uma das motivações de Gareth. **PENDENTE** — detalhar fuga e resgate, definir qual olho é afetado na rota de ataque e definir como o cachecol passa a Brennor. Esta revisão prevalece sobre registros históricos conflitantes.
+**PROPOSTO** — culpa por ter se escondido como uma das motivações de Gareth. **PENDENTE** — detalhar fuga e resgate e definir como o cachecol passa a Brennor. Esta revisão prevalece sobre registros históricos conflitantes.
 
 Base 0.5.6b em `feature/operacao-fundacao`, partida `cdfa0783eb451b3f4141ed7d547202f7f0f58848`. LORE.md em `f1357686dae244e3fe2c4e19b2631eb7bbe0d7ef` e HANDOFF.md. Sem alteração funcional.
 
@@ -208,6 +208,10 @@ Base documental 0.5.6b em `feature/operacao-fundacao`, partida `07790e70a4cc78b4
 
 ### GAIA → BRUCE · 22/12/2026 — Consequência da escolha na aldeia
 
-**DEFINIDO por Bruno Marlony.** Apenas se atacar Malphas no primeiro encontro, Brennor perde permanentemente a visão de um olho em consequência da magia do general. A continuidade dessa condição acompanha a rota durante a era ancestral e após o retorno. **Visual definido por Bruno Marlony.** O olho afetado permanece fechado, com uma cicatriz visível sobre a pálpebra. Preservar esse detalhe nos retratos e sprites dessa rota após o ferimento. O lado afetado e eventuais efeitos de jogabilidade permanecem em aberto.
+**DEFINIDO por Bruno Marlony.** Apenas se atacar Malphas no primeiro encontro, Brennor perde permanentemente a visão do olho esquerdo em consequência da magia do general. A continuidade dessa condição acompanha a rota durante a era ancestral e após o retorno. **Visual definido por Bruno Marlony.** O olho afetado permanece fechado, com uma cicatriz visível sobre a pálpebra. Preservar esse detalhe nos retratos e sprites dessa rota após o ferimento. Eventuais efeitos de jogabilidade permanecem em aberto.
 
 Base 0.5.6b em `feature/operacao-fundacao`. LORE.md em `b750f88bc3da110cdf73cb96454138acd737dd85` e HANDOFF.md. Registro narrativo sem implementação.
+
+### GAIA → BRUCE · Brennor pós-ferimento V01
+
+**APROVADO.** Referência descrita em LORE.md, commit `016eb0eaa425082681ac8aca00b1ee41322d6623`. Preservar a esquerda anatômica de Brennor (à direita de quem vê o retrato frontal) ao compor sprites e retratos. Cicatriz vertical sobre o olho esquerdo fechado apenas na rota de ataque após a lesão. Olho direito âmbar. Aprovação visual, sem implementação.
