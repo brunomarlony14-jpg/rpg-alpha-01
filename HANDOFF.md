@@ -40,3 +40,40 @@ Commit analisado 60732f60b1e5d243eca992da7437bacf6fdce79f, branch fix/056c-estab
 
 ## Validação Codespaces e Android — 20/12/2026
 Base funcional confirmada 60732f60b1e5d243eca992da7437bacf6fdce79f; main preservada 524877bf1f80864fb0271f1bef0647f340498e53. Codespaces 2 núcleos, Node v24.22.2, 6/6 testes confirmados por capturas do diretor. Android via servidor temporário em origem distinta: validação preliminar por vídeo, ver TEST_CHECKLIST e BUGS. Orçamento adicional DEFINIDO pelo diretor: R$ 0; limites GitHub de gastos zero com bloqueio exibidos; Codespace aparentemente inativo após teste, armazenamento pode consumir franquia. Próximo: Phaser local e carregamento seletivo em etapas isoladas, regressões e Android. Feedback Dito (cunhado do diretor): assistência de mira opcional, javalis mais desafiadores, drops de cura/itens para crescimento nas hordas; somente feedback, sem implementação autorizada. Repositório de testes permanente ainda não implantado. Nenhuma promoção oficial.
+
+## 21/12/2026 — GAIA → BRUCE | Fase 02 · História principal
+
+**Entrega 01 apresentada a Bruno Marlony. Aguardando orientação do diretor para desenvolver cada ato.** Objetivo desta transferência — permitir a retomada da campanha sem transformar a estrutura proposta em cânone.
+
+Base documental em `feature/operacao-fundacao`, commit `b85db2a3ee6450fd3dd3eb7a900852c5e0d2a0ba`. O index.html dessa base indica 0.5.6b. Essa referência identifica apenas a cópia consultada. Conferir novamente a versão antes de qualquer implementação. Prevalece a seção “Consolidação narrativa — 20/12/2026” de [LORE.md](LORE.md).
+
+### Continuidade definida
+
+- Presente — três reinos humanos e um império. Protagonista de 17 anos e irmã de 14, órfãos. Aldeia, lago e píer, estátua com placa interativa. Invasão, morte da irmã, intervenção do guarda e escolha entre perder um sentido e aceitar a perda. Ordem exata da intervenção e escolha em aberto.
+- Passado — mil anos antes da era atual. O intervalo de 50 anos foi SUBSTITUÍDO. O protagonista inicialmente desconhece a viagem. Na taverna Olho Vivo, ajuda o órfão que roubou pão para a irmã doente. O ciclope se torna aliado. O jogador inicialmente desconhece que o jovem será o Primeiro Imperador.
+- Após a separação, a irmã do jovem morre e ele entra na resistência. O protagonista busca voltar, treina com anão e elfo e passa por um período de amadurecimento. Morte do elfo planejada. Os amigos se reencontram e lutam juntos. Interpretações rivais da profecia mobilizam demônios e Igreja. O jovem une povos humanos e funda o Império.
+- Legado — o Primeiro Imperador funda a aldeia descrita pelo amigo e ergue a estátua em sua homenagem. O Guerreiro Esquecido é o protagonista. Séculos depois, descendentes nobres atribuem seus feitos ao fundador. Não atribuir a fraude ao fundador ou ao imperador contemporâneo.
+- Retorno previsto perto da metade do jogo. A preservação opcional de povos pode ampliar o acesso a equipamentos anões e recursos élficos. Ordem de progressão do Apocalipse — Malphas, Lucina, Varkhan e Rei Demônio Supremo. Preservar independência entre Campanha e Torre.
+
+### PROPOSTO — seis atos e vinte capítulos
+
+A numeração organiza a experiência do jogador. O momento das revelações e a duração dos atos ainda dependem de Bruno.
+
+| Ato provisório | Capítulos provisórios |
+| --- | --- |
+| I · O fim da inocência | 01 Uma vida simples · 02 O lago · 03 A invasão · 04 O preço da perda |
+| II · Um mundo desconhecido | 05 Uma terra desconhecida · 06 A taverna Olho Vivo · 07 Dois irmãos |
+| III · O nascimento de uma lenda | 08 Os mestres · 09 A resistência · 10 A profecia · 11 O destino das civilizações · 12 O Primeiro Imperador |
+| IV · O legado de mil anos | 13 O retorno · 14 O Guerreiro Esquecido · 15 A supremacia humana |
+| V · O Apocalipse | 16 Malphas · 17 Lucina · 18 Varkhan |
+| VI · O Soberano do Nexus | 19 A preparação final · 20 O Rei Demônio Supremo |
+
+### PENDENTE — índice da entrega 01
+
+- GAIA-001 a 007 — viagem temporal, paradoxo da aldeia e estátua, alteração do passado, relação entre soberanos demoníacos, profecia, Nexus e desfecho. Preservar como referência a rota NG+ sem armas em que o protagonista se torna Rei Demônio e provoca a invasão inicial. Conferir a aplicação dos 50% e as regras antes de definir finais.
+- GAIA-008 a 015 — nomes dos irmãos e imperadores, magia do fundador e do protagonista, destino do anão, morte do elfo, lideranças religiosas e relação dos mestres com o guerreiro lendário.
+- GAIA-016 a 022 — nomes territoriais, duração da permanência no passado, idade após o salto temporal, sucessão imperial, revelação da fraude, condições de preservação dos povos e vínculo narrativo entre Campanha e Torre.
+
+**Próximo passo de BRUCE** — aguardar a orientação de Bruno. Se ele escolher o Ato I, retomar pela vida dos irmãos e esclarecer a sequência da escolha, do resgate e da viagem antes de fechar o roteiro. Não presumir aprovação dos seis atos.
+
+**Evidência e limites** — conferência documental de LORE.md, AGENTS.md, HANDOFF.md, PROJECT_STATE.md e versão em index.html. Alteração restrita a HANDOFF.md. Sem mudanças de cânone, código, publicação ou testes de jogo.
