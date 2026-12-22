@@ -234,4 +234,10 @@ Base 0.5.6b em `feature/operacao-fundacao`, partida `87d14610d7a5bce032d66a797ef
 
 **APROVADO.** Capítulo 05, cena 02. Gareth entrega uma espada simples a Brennor. Na primeira missão da resistência, o jovem procura sobreviventes e provisões nos arredores da aldeia. O ferreiro do Dia 02 é o primeiro resgate de destaque e libera a oficina. Ver GAME_DESIGN.md para os cinco efeitos no abrigo.
 
-**PENDENTE.** Definir a origem das ferramentas para reparos. Próxima etapa proposta — detalhar o reencontro com o ferreiro. Base 0.5.6b em `feature/operacao-fundacao`, partida `f1b5fe5bfdf300f66bff303c5178bb87d1d632e8`. LORE.md em `a907a2d60e98fa8ea48fb4c5ddda099d86d3cc7c`, GAME_DESIGN.md em `16a5cf399ad94c088441c20c85a290fa87767df0` e HANDOFF.md. Sem alterações funcionais.
+Origem das ferramentas e reencontro detalhados na atualização sobre Haldor. Base 0.5.6b em `feature/operacao-fundacao`, partida `f1b5fe5bfdf300f66bff303c5178bb87d1d632e8`. LORE.md em `a907a2d60e98fa8ea48fb4c5ddda099d86d3cc7c`, GAME_DESIGN.md em `16a5cf399ad94c088441c20c85a290fa87767df0` e HANDOFF.md. Sem alterações funcionais.
+
+### GAIA → BRUCE · 22/12/2026 — Haldor e a oficina
+
+**APROVADO.** Haldor, ferreiro de 52 anos e amigo da família, reconhece o cachecol de Vittoria na cena 03 do capítulo 05. O resgate libera a oficina nas duas rotas. Ferramentas de uma vida é opcional e permite melhorias. Próxima etapa proposta — retorno ao abrigo, preservando as duas possibilidades de coleta.
+
+Branch `feature/operacao-fundacao`, versão 0.5.6b, partida `fe0eb57d9ed009353a36747e67fff97e787228ee`. LORE.md em `88f45272af1fd252114f3fd1f469da567567ee44`, GAME_DESIGN.md em `0683c4d7bd8c55e01264d4ab0b405b3f6cf551ee` e HANDOFF.md. Sem implementação.
