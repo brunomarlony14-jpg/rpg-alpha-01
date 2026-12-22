@@ -129,3 +129,44 @@ Vittoria pede ao irmão que compre um novelo de lã amarela.
 > **Brennor** — Você anda cheia deles ultimamente.
 
 Ao comprar a lã, Brennor ajuda na confecção do próprio cachecol sem saber a finalidade do pedido. Preservar a surpresa.
+
+## Ato I · Capítulo 03 — Uma promessa
+
+**APROVADO por Bruno Marlony em 22/12/2026.** Terceiro e último dia de tranquilidade antes da invasão.
+
+### 1. Café da manhã
+
+Pela primeira vez, Brennor acorda antes de Vittoria e prepara o café da manhã.
+
+> **Vittoria** — Quem é você e o que fez com meu irmão?  
+> **Brennor** — Posso comer sua parte também.  
+> **Vittoria** — Ei! Eu não disse que estava reclamando!
+
+### 2. Uma aventura em família
+
+Vittoria acompanha Brennor por parte da floresta. Os irmãos colhem frutas silvestres, procuram flores amarelas, observam os coelhos e descobrem que Kiara os seguiu escondida.
+
+### 3. O sonho de Vittoria
+
+No píer, ao pôr do sol, Vittoria conta o que deseja para o futuro.
+
+> **Vittoria** — Quando eu crescer, quero conhecer o mundo inteiro.  
+> **Brennor** — O mundo inteiro? Você tem medo até de atravessar a floresta sozinha.  
+> **Vittoria** — Por isso você vai comigo, idiota!  
+> **Brennor** — E desde quando eu concordei com isso?  
+> **Vittoria** — Desde que nasceu primeiro.
+
+Os dois começam a rir.
+
+> **Vittoria** — Promete?  
+> **Brennor** — Prometo.
+
+### 4. O presente
+
+À noite, antes de dormir, Vittoria pede que Brennor reserve um tempo para ela no dia seguinte.
+
+> **Vittoria** — Amanhã tenho uma surpresa pra você.  
+> **Brennor** — Finalmente vou descobrir o que está fazendo com tanta lã?  
+> **Vittoria** — Talvez…
+
+O jogador vê Vittoria trabalhando nos últimos detalhes do cachecol amarelo à luz de uma vela. Brennor ainda desconhece o presente.
