@@ -208,6 +208,6 @@ Base documental 0.5.6b em `feature/operacao-fundacao`, partida `07790e70a4cc78b4
 
 ### GAIA → BRUCE · 22/12/2026 — Consequência da escolha na aldeia
 
-**DEFINIDO por Bruno Marlony.** Apenas se atacar Malphas no primeiro encontro, Brennor perde permanentemente a visão de um olho em consequência da magia do general. A continuidade dessa condição acompanha a rota durante a era ancestral e após o retorno. Lado afetado, representação visual e eventuais efeitos de jogabilidade permanecem em aberto.
+**DEFINIDO por Bruno Marlony.** Apenas se atacar Malphas no primeiro encontro, Brennor perde permanentemente a visão de um olho em consequência da magia do general. A continuidade dessa condição acompanha a rota durante a era ancestral e após o retorno. **Visual definido por Bruno Marlony.** O olho afetado permanece fechado, com uma cicatriz visível sobre a pálpebra. Preservar esse detalhe nos retratos e sprites dessa rota após o ferimento. O lado afetado e eventuais efeitos de jogabilidade permanecem em aberto.
 
-Base 0.5.6b em `feature/operacao-fundacao`. LORE.md em `62f47becba73e1ae95d932364f45ff5a6ac4ff31` e HANDOFF.md. Registro narrativo sem implementação.
+Base 0.5.6b em `feature/operacao-fundacao`. LORE.md em `b750f88bc3da110cdf73cb96454138acd737dd85` e HANDOFF.md. Registro narrativo sem implementação.
