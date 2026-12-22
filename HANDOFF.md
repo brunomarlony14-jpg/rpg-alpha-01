@@ -307,3 +307,9 @@ Base documental 0.5.6b em `feature/operacao-fundacao`. Apenas LORE.md e HANDOFF.
 **PENDENTE.** Causa da morte da mãe e detalhes de eventual vínculo entre o pai e Gareth. Próxima entrega — aldeia, moradores e rotinas. Restam especificações das missões, floresta, lago e transição para o Dia 02.
 
 Base 0.5.6b em `feature/operacao-fundacao`, partida `8ab815435a8f3d6d1aae78a25b2770f4308b183c`. LORE.md em `4f1c41a710ea101263383874af0fafdfd8a781cc`, GAME_DESIGN.md em `cfe32f24ee6dc8848a74500ea622eca7f74b2e83` e HANDOFF.md. Sem implementação.
+
+### GAIA → BRUCE · 22/12/2026 — Geografia das duas eras
+
+**DEFINIDO.** Um grande continente reúne todas as civilizações no escopo atual. Raizen localiza a região por referências válidas na era ancestral. Uma lembrança de Vittoria inspira o nome da aldeia. **PENDENTE.** Validar a posição do lago e das fronteiras antes de fechar os nomes.
+
+Base 0.5.6b em `feature/operacao-fundacao`, partida `304b369914affca4f4a06157203d3711b10e0cd0`. LORE.md em `a0cf96e463c6267b79ff08b5ab1d8b724ba20546` e HANDOFF.md. Somente documentação.
