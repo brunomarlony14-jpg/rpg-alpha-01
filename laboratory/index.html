@@ -711,7 +711,7 @@ function update(t,delta){
         enemyBar.fillStyle(0x333333).fillRect(e.x-28,e.y-37,56,7);
         enemyBar.fillStyle(0xdd4444).fillRect(e.x-28,e.y-37,56*Math.max(0,eh/em),7)
     }hudElapsed+=dt;if(t>=hudAt){renderHUD(hudElapsed);hudElapsed=0;hudAt=t+100;}
-        this.msg.setText(phase==='windup'?'PERIGO! Saia da área vermelha':phase==='recover'?'Agora é a sua chance!':'Observe o ataque e esquive!');
+        if(!explore&&!training&&!tower){const message=phase==='windup'?'PERIGO! Saia da área vermelha':phase==='recover'?'Agora é a sua chance!':'Observe o ataque e esquive!';if(this.msg.text!==message)this.msg.setText(message);}
     skillUpdate(t,dt);
      bladeUpdate(t);
     if(training)updateTraining(t,dt);else if(tower)towerUpdate(t,dt);if(explore){updateLabConnection(this);if(this.villageObjects){p.setDepth(2+(p.y+20)/4000);}const map=labMaps[labRegion];if(this.msg.text!==map.message)this.msg.setText(map.message);const label=map.label+' · teste 0.3.0';if(waveLabel.text!==label)waveLabel.setText(label);}
