@@ -114,4 +114,14 @@ O antigo primeiro ato foi condensado em 01–03. O novo segundo ato ocupa 04–0
 Branch `feature/operacao-fundacao` · base `f90d77f458938c7137d7aeae6595aed4a091c8ed` · versão local da branch em index.html `0.5.6b`. Arquivos modificados nesta entrega — [LORE.md](LORE.md) e [HANDOFF.md](HANDOFF.md).
 
 - [5c0a4d47](https://github.com/brunomarlony14-jpg/rpg-alpha-01/commit/5c0a4d479987564c4abf4ab77d15ae9bc098d425) — LORE.md, gravação conferida por releitura integral no GitHub.
+- [6ba3d659](https://github.com/brunomarlony14-jpg/rpg-alpha-01/commit/6ba3d659a241906442acc3974283d75eab789992) — HANDOFF.md, revisão estrutural conferida por releitura integral no GitHub.
 - Escopo documental. Sem código, promoção à main ou testes de jogo.
+
+### Retomada do arco inicial — PROPOSTA para avaliação
+
+| Trecho | Experiência do jogador | Limite de continuidade |
+| --- | --- | --- |
+| Antes da invasão | Conhecer a irmã no contexto da aldeia e reconhecer o píer como lugar importante para ela. | Preservar o segredo da estátua. |
+| Primeira missão após o resgate | Proposta de objetivo local — verificar se o caminho entre a aldeia e o lago continua transitável. Reutilizar o percurso conhecido para mostrar o que mudou e permitir resolver obstáculos com arma e recursos básicos. | A rota, os obstáculos e a motivação ainda precisam de aprovação. Não exigir uma magia específica. |
+| Exploração até Malphas | Aumentar gradualmente a exigência de preparação, escolha de equipamento e uso de poções. | Definir territórios e motivo concreto para procurar Malphas antes de escrever diálogos. |
+| Primeiro encontro | Permitir que o jogador aplique as técnicas aprendidas antes da descoberta das trevas. Distinguir a manifestação das trevas do conflito com a luz que causa a viagem. | Não fixar derrota obrigatória, limiar de vida, poder desbloqueável ou domínio elemental antecipado. |
