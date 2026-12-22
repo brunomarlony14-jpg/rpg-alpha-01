@@ -299,3 +299,11 @@ Base 0.5.6b em `feature/operacao-fundacao`, partida `c99fedce57307eedcf7720a1ca3
 **PENDENTE.** Fechar diálogos, objetivos obrigatórios e opcionais, suprimentos, condições de conclusão e transição para o despertar com Kiara no Dia 02. Não antecipar a aula de Gareth do Dia 02 nem usar coelhos como alvos. Inspeção estática de interface/menu.js em main 03f5b38 e develop a8e48f1 (0.5.6c) — campanha indisponível no menu oficial. Sem teste de execução.
 
 Base documental 0.5.6b em `feature/operacao-fundacao`. Apenas LORE.md e HANDOFF.md.
+
+### GAIA → BRUCE · Capítulo 01 — Residência aprovada
+
+**APROVADO.** A Entrega 01 substitui a abertura preliminar acima. O pai morreu em serviço militar e a mãe faleceu depois. A espada antiga do pai é a primeira arma de treino. Preservar as duas entregas posteriores de Gareth. Abertura, residência, diálogos, objetos e lista de Antes do anoitecer em LORE.md e GAME_DESIGN.md.
+
+**PENDENTE.** Causa da morte da mãe e detalhes de eventual vínculo entre o pai e Gareth. Próxima entrega — aldeia, moradores e rotinas. Restam especificações das missões, floresta, lago e transição para o Dia 02.
+
+Base 0.5.6b em `feature/operacao-fundacao`, partida `8ab815435a8f3d6d1aae78a25b2770f4308b183c`. LORE.md em `4f1c41a710ea101263383874af0fafdfd8a781cc`, GAME_DESIGN.md em `cfe32f24ee6dc8848a74500ea622eca7f74b2e83` e HANDOFF.md. Sem implementação.
