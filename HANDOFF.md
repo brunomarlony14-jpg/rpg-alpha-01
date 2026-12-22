@@ -277,3 +277,9 @@ Ver atualização de aprovação abaixo. Base 0.5.6b em `feature/operacao-fundac
 **PENDENTE.** Situar o sacrifício em relação à viagem temporal, preservar os três encontros com Malphas e os confrontos posteriores de Brennor com os generais. Detalhar contagem das aldeias, janela da conversa e novas tentativas.
 
 Base 0.5.6b em `feature/operacao-fundacao`, partida `ffa598954b84e5689a1e3e50858c19f039b8eace`. LORE.md em `2d8c0a8f0009a9dafb4d28a72da943f314c537ba`, GAME_DESIGN.md em `8b4738b53c4de7812778e8fdc490b7df412d28b6` e HANDOFF.md. Aprovação narrativa e de design, sem implementação.
+
+### GAIA → BRUCE · Motivação do Primeiro Imperador
+
+**DEFINIDO.** O jovem ambiciona uma vida melhor para a irmã. Com a morte dela, abandona esse projeto e entra na resistência movido pela raiva. Sua ascensão decorre de suas ações. Ao escrever as cenas, deixar que o jogador perceba essa transformação pelas escolhas do personagem. A fala sobre conquistar o mundo era uma sugestão e não integra o cânone.
+
+Base 0.5.6b em `feature/operacao-fundacao`, partida `c99fedce57307eedcf7720a1ca3a22bebf9ce2d2`. LORE.md em `0b723d25b92970e27a62c5e88c30bd1044822982` e HANDOFF.md. Apenas documentação.
