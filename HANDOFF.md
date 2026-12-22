@@ -125,3 +125,11 @@ Branch `feature/operacao-fundacao` · base `f90d77f458938c7137d7aeae6595aed4a091
 | Primeira missão após o resgate | Proposta de objetivo local — verificar se o caminho entre a aldeia e o lago continua transitável. Reutilizar o percurso conhecido para mostrar o que mudou e permitir resolver obstáculos com arma e recursos básicos. | A rota, os obstáculos e a motivação ainda precisam de aprovação. Não exigir uma magia específica. |
 | Exploração até Malphas | Aumentar gradualmente a exigência de preparação, escolha de equipamento e uso de poções. | Definir territórios e motivo concreto para procurar Malphas antes de escrever diálogos. |
 | Primeiro encontro | Permitir que o jogador aplique as técnicas aprendidas antes da descoberta das trevas. Distinguir a manifestação das trevas do conflito com a luz que causa a viagem. | Não fixar derrota obrigatória, limiar de vida, poder desbloqueável ou domínio elemental antecipado. |
+
+### GAIA → BRUCE · 21/12/2026 — Resistência da era atual
+
+Base documental 0.5.6b em `feature/operacao-fundacao`, partida `c91385c780a385a7413db39c6e859aacdfdbb423`. Registro em LORE.md no commit `acac490241123aa7fe0b1d6474f4f26dfbedfc60`. Esta atualização complementa HANDOFF.md.
+
+- **DEFINIDO** — após perder a irmã, o protagonista está desorientado e deseja vingança. A raiva o leva a entrar na pequena resistência antes da primeira luta contra Malphas.
+- **APROVADO** — sobreviventes de diferentes aldeias formam o grupo liderado pelo guarda que salvou o protagonista. Distinguir esse grupo da resistência ancestral do futuro Primeiro Imperador.
+- **PENDENTE** — definir a primeira missão do protagonista no grupo e o caminho até Malphas. A ida ao lago continua como proposta. A motivação individual não estabelece o objetivo coletivo.
