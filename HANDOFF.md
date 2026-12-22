@@ -94,7 +94,7 @@ A numeração organiza a experiência do jogador. O momento das revelações e a
 
 | Ato | Capítulos de trabalho |
 | --- | --- |
-| I · A aldeia | 01 Um dia comum · 02 Pequenas aventuras (aprovado) · 03 Uma promessa (proposto) · invasão no quarto dia |
+| I · A aldeia | 01 Um dia comum · 02 Pequenas aventuras (aprovado) · 03 Uma promessa (aprovado) · invasão no quarto dia |
 | II · O presente após a invasão | 04 Primeiras missões · 05 Exploração e evolução · 06 Malphas, descoberta das trevas e viagem |
 | III · Mil anos antes | 07 Chegada e taverna Olho Vivo · 08 Os dois amigos e a separação · 09 Os mestres e o amadurecimento · 10 Reencontro e resistência · 11 Profecia e destino dos povos · 12 Fundação do Império |
 | IV · O legado | 13 Retorno · 14 Aldeia, estátua e falsificação histórica · 15 Supremacia humana |
@@ -172,6 +172,14 @@ Base 0.5.6b da branch `feature/operacao-fundacao`, partida `4a220c1549456fb952e1
 
 **APROVADO por Bruno Marlony.** Dia 02 — Pequenas aventuras. Kiara acorda Brennor, cinco missões apresentam a rotina da aldeia e o combate, Gareth orienta Brennor no encontro com o javali e Vittoria pede lã amarela para o presente ainda secreto. Cenas e diálogos em LORE.md, commit `160424f3fbe5ec55c9cd8bc6fa74e0383e0e3b95`. Os nomes das missões continuam provisórios.
 
-**SUBSTITUÍDA** a proposta de situar a invasão no capítulo 02 e o resgate no 03. A invasão ocorre no quarto dia. Preservar a escolha e o resgate. A numeração posterior e o total de capítulos seguem em revisão. Próxima etapa — propor o Dia 03 para avaliação do diretor.
+**SUBSTITUÍDA** a proposta de situar a invasão no capítulo 02 e o resgate no 03. A invasão ocorre no quarto dia. Preservar a escolha e o resgate. A numeração posterior e o total de capítulos seguem em revisão. A continuação está registrada no Dia 03 abaixo.
 
 Base documental 0.5.6b em `feature/operacao-fundacao`, partida `e87a4b4cec29aac1fcb7966b3e8ec2e7f7ea08a0`. Alterações em LORE.md e HANDOFF.md. Aprovação narrativa, sem implementação ou testes de jogo.
+
+### GAIA → BRUCE · 22/12/2026 — Capítulo 03 aprovado
+
+**APROVADO** — Uma promessa. Brennor prepara o café, Vittoria o acompanha pela floresta e ele promete viajar com ela pelo mundo. À noite, o jogador vê o cachecol que continua sendo surpresa para Brennor. Diálogos em LORE.md, commit `64b17248357c09b59b0016bc0df37757254d86a3`.
+
+**PROPOSTO separadamente** — lembranças de Vittoria ao explorar novas regiões. A recuperação do cachecol e o apelido Vivi continuam pendentes.
+
+Próxima etapa — apresentar a abertura da invasão no quarto dia. Base 0.5.6b em `feature/operacao-fundacao`, partida `1fef507c36f9254be33a974d5dd7d2d466cdf6da`. Apenas LORE.md e HANDOFF.md, sem implementação.
