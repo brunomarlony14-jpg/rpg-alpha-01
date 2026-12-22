@@ -62,3 +62,9 @@ A divisão revisada em atos e capítulos está em [HANDOFF.md](HANDOFF.md) como 
 **DEFINIDO por Bruno Marlony.** Após a morte da irmã, o protagonista fica desorientado e deseja vingança. A raiva o leva a ingressar em uma pequena resistência antes do primeiro confronto com Malphas.
 
 **APROVADO pelo diretor.** O grupo reúne sobreviventes de diferentes aldeias. Quem o lidera é o mesmo guarda que salvou o protagonista durante a invasão.
+
+### Roubo — tradição familiar do guarda
+
+**DEFINIDO por Bruno Marlony.** No presente, durante uma conversa em uma caverna, o guarda ensina Roubo ao protagonista. Depois de beber um pouco, tenta atrair uma caneca e traz por engano a calcinha de uma NPC. Mil anos antes, o protagonista ensina deliberadamente a mesma magia ao ancestral do guarda para que ele a transmita às próximas gerações. A tradição familiar explica como o guarda pôde ensinar a magia ao jovem.
+
+**APROVADO.** A magia também permite abrir baús complexos durante a exploração. Ver [GAME_DESIGN.md](GAME_DESIGN.md).
