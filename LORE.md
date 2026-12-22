@@ -41,9 +41,9 @@ Divisão em seis atos, títulos de arcos, sistema de influência, categorias de 
 ### Ordem dos acontecimentos
 
 1. **Presente após a invasão.** Durante a invasão, a irmã volta para casa para tentar recuperar o cachecol amarelo que vinha fazendo à mão havia algum tempo para presentear o irmão. Essa decisão leva à sua morte. O protagonista continua na era atual, realiza missões, explora territórios e evolui. Preservar o resgate pelo guarda e a escolha ligada à perda de um sentido. A ordem precisa desses dois acontecimentos continua em aberto.
-2. **Primeiro confronto com Malphas.** Culmina aqui a primeira grande etapa. Ainda relativamente fraco, o protagonista descobre durante a luta que também possui o poder das trevas. O conflito entre seus poderes de luz e trevas provoca a viagem para **1.000 anos antes da era atual**. Malphas vence o primeiro confronto. A sequência do sacrifício está detalhada abaixo.
+2. **Segundo encontro com Malphas, após a resistência se formar.** Culmina aqui a primeira grande etapa. Ainda relativamente fraco, o protagonista descobre durante a luta que também possui o poder das trevas. O conflito entre seus poderes de luz e trevas provoca a viagem para **1.000 anos antes da era atual**. Malphas vence essa batalha. A sequência do sacrifício está detalhada abaixo.
 3. **Era ancestral.** A permanência prolongada permite treinamento, amadurecimento e evolução. Preservar a descoberta gradual da época, os mestres, a amizade com o futuro Primeiro Imperador, a resistência, a profecia e as possíveis consequências para as civilizações.
-4. **Presente após o retorno.** O protagonista enfrenta Malphas novamente. Seguem-se Lucina, Varkhan e o Rei Demônio Supremo. São dois encontros com Malphas na Campanha. A ordem de progressão da Torre e a independência dos modos permanecem intactas.
+4. **Presente após o retorno.** O protagonista enfrenta Malphas novamente. Seguem-se Lucina, Varkhan e o Rei Demônio Supremo. Este é o terceiro encontro com Malphas na Campanha. A ordem de progressão da Torre e a independência dos modos permanecem intactas.
 
 ### Desenvolvimento físico e mágico
 
@@ -59,7 +59,7 @@ A divisão revisada em atos e capítulos está em [HANDOFF.md](HANDOFF.md) como 
 
 ### A pequena resistência do presente — 21/12/2026
 
-**DEFINIDO por Bruno Marlony.** Após a morte da irmã, o protagonista fica desorientado e deseja vingança. A raiva o leva a ingressar em uma pequena resistência antes do primeiro confronto com Malphas.
+**DEFINIDO por Bruno Marlony.** Após a morte da irmã, o protagonista fica desorientado e deseja vingança. A raiva o leva a ingressar em uma pequena resistência depois do encontro na aldeia e antes da batalha em que Gareth se sacrifica.
 
 **APROVADO pelo diretor.** O grupo reúne sobreviventes de diferentes aldeias. Quem o lidera é o mesmo guarda que salvou o protagonista durante a invasão.
 
@@ -71,7 +71,7 @@ A divisão revisada em atos e capítulos está em [HANDOFF.md](HANDOFF.md) como 
 
 ### O sacrifício do mestre e a espada — 21/12/2026
 
-**APROVADO por Bruno Marlony.** **Gareth, o Guardião do Legado**, é o guarda que salva o protagonista na invasão, lidera a pequena resistência do presente e se torna seu mestre. Na primeira luta contra Malphas, o jovem é derrotado. O mestre intervém para salvá-lo pela segunda vez, entrega-lhe a espada e morre. A perda desencadeia a manifestação das trevas que o jovem já possui. O conflito com a luz provoca a viagem de mil anos ao passado. O jovem leva consigo a espada herdada.
+**APROVADO por Bruno Marlony.** **Gareth, o Guardião do Legado**, é o guarda que salva o protagonista na invasão, lidera a pequena resistência do presente e se torna seu mestre. No segundo encontro com Malphas, após as missões da resistência, o jovem é derrotado. O mestre intervém para salvá-lo pela segunda vez, entrega-lhe a espada e morre. A perda desencadeia a manifestação das trevas que o jovem já possui. O conflito com a luz provoca a viagem de mil anos ao passado. O jovem leva consigo a espada herdada.
 
 **Trajetória da espada.** Na era ancestral, o protagonista reconhece em uma loja a versão recém-fabricada da arma que traz consigo. É uma espada rara, ainda acessível para compra naquela época. Ele compra a nova e a entrega ao ancestral do guarda. A família a preserva por gerações, até que no presente ela é considerada quase divina. É essa a espada que o mestre usa no resgate e depois deixa ao jovem. Na era ancestral coexistem a mesma lâmina em duas idades. O protagonista conserva a versão envelhecida que recebeu do mestre.
 
@@ -174,3 +174,16 @@ O jogador vê Vittoria trabalhando nos últimos detalhes do cachecol amarelo à 
 ## Ato I · Dia 04 — Reencontro durante a invasão
 
 **APROVADO por Bruno Marlony.** Brennor encontra Vittoria viva durante a invasão. Os irmãos começam a fugir juntos. É durante a fuga que Vittoria se lembra do cachecol amarelo que fez para Brennor e decide voltar para casa para buscá-lo. O reencontro dá ao jogador um breve momento de alívio antes da separação.
+
+### Dia 04 — A morte de Vittoria e a escolha
+
+**DEFINIDO por Bruno Marlony.** A aldeia fica ao lado do castelo de Malphas. Vittoria recupera o cachecol amarelo. Um soldado demoníaco a ataca e mata quando ela volta com o presente. Depois de perdê-la, Brennor vê Malphas e o Rei Demônio em sua forma base. Gareth percebe a força dos dois e permanece escondido.
+
+- **Atacar.** Malphas considera o jovem inferior. Com uma única magia, arremessa Brennor para longe e o deixa à beira da morte. Comenta a fragilidade dos humanos. Os dois partem da aldeia e só então Gareth socorre Brennor.
+- **Fugir.** A opção está definida. O percurso, as consequências e a forma como Gareth ajuda Brennor nessa rota permanecem em aberto.
+
+**PROPOSTO.** A culpa de Gareth por ter ficado escondido pode contribuir para sua decisão de se sacrificar no segundo encontro. A relação dessa culpa com a rota de fuga requer desenvolvimento.
+
+**PENDENTE.** Confirmar se a perda de um sentido continua como consequência de atacar. A entrega em mãos do cachecol e a fala exata de Malphas seguem abertas.
+
+**SUBSTITUÍDA** a contagem anterior de dois encontros. O encontro da aldeia antecede a resistência. O despertar das trevas e a viagem temporal continuam ligados ao sacrifício de Gareth no segundo encontro. A revanche ocorre após o retorno ao presente.
