@@ -180,9 +180,9 @@ O jogador vê Vittoria trabalhando nos últimos detalhes do cachecol amarelo à 
 **DEFINIDO por Bruno Marlony.** A aldeia fica ao lado do castelo de Malphas. Vittoria recupera o cachecol amarelo. Um soldado demoníaco a ataca e mata quando ela volta com o presente. Depois de perdê-la, Brennor vê Malphas e o Rei Demônio em sua forma base. Gareth percebe a força dos dois e permanece escondido.
 
 - **Atacar.** Malphas considera o jovem inferior. Com uma única magia, arremessa Brennor para longe e o deixa à beira da morte. O golpe faz Brennor perder permanentemente a visão do olho esquerdo. Nessa rota, Brennor mantém o olho afetado fechado, com uma cicatriz visível sobre a pálpebra. Malphas comenta a fragilidade dos humanos. Os dois partem da aldeia e só então Gareth socorre Brennor.
-- **Fugir.** A opção está definida. O percurso, as consequências e a forma como Gareth ajuda Brennor nessa rota permanecem em aberto.
+- **Fugir.** Brennor recolhe o cachecol e preserva a visão dos dois olhos. Gareth o ajuda a se esconder antes da partida dos demônios e depois o conduz até os sobreviventes. Ver cenas 07B e 08.
 
-**PROPOSTO.** A culpa de Gareth por ter ficado escondido pode contribuir para sua decisão de se sacrificar no segundo encontro. A relação dessa culpa com a rota de fuga requer desenvolvimento.
+**PROPOSTO.** A culpa de Gareth por ter ficado escondido pode contribuir para sua decisão de se sacrificar no segundo encontro. Na fuga, os dois compartilham a culpa de ter recuado.
 
 **PENDENTE.** A entrega em mãos do cachecol e a fala exata de Malphas seguem abertas.
 
@@ -195,3 +195,37 @@ O jogador vê Vittoria trabalhando nos últimos detalhes do cachecol amarelo à 
 ### Brennor — Conceito visual pós-ferimento V01
 
 **APROVADO por Bruno Marlony.** Na rota de ataque, após o golpe de Malphas, o olho esquerdo de Brennor permanece fechado. Uma cicatriz vertical atravessa a sobrancelha e a pálpebra até a parte superior da bochecha. O olho direito permanece aberto e âmbar. A referência mostra cabelos loiros desalinhados, armadura escura desgastada e o cachecol amarelo de Vittoria.
+
+### Capítulo 04 · Rota de fuga — 22/12/2026
+
+**APROVADO por Bruno Marlony.**
+
+#### Cena 07B — O medo
+
+Diante de Malphas e do Rei Demônio, a mão de Brennor treme no punho da espada. Ao escolher fugir, ele recolhe o cachecol de Vittoria e corre. Tropeça entre os destroços e cai de joelhos. Gareth segura seu braço e o leva para um esconderijo.
+
+> **Brennor** — Eu… eu não consegui…  
+> **Gareth** — Fique quieto, garoto.  
+> **Brennor** — Eles estavam bem ali…  
+> **Gareth** — Eu sei. Também os vi.  
+> **Brennor** — Então por que não fez nada?
+
+Gareth fica em silêncio. Ambos carregam a mesma culpa.
+
+#### Cena 08 — O sobrevivente
+
+Após a partida dos demônios, Gareth conduz Brennor até os sobreviventes.
+
+> **Brennor** — Eu sou um covarde.  
+> **Gareth** — Quantos anos você tem?  
+> **Brennor** — Dezessete.  
+> **Gareth** — Tenho mais que o dobro da sua idade. Passei boa parte da minha vida empunhando uma espada. E hoje tive tanto medo quanto você.
+
+#### Continuidade emocional
+
+Na fuga, Brennor sente vergonha e culpa. O medo compartilhado aproxima os dois, e o jovem treina para desenvolver coragem. Na rota de ataque, a impotência e a revolta levam Brennor a querer superar sua fraqueza e dominar a raiva. Ele sente gratidão pelo resgate. Nenhuma escolha recebe julgamento moral superior. Ambas preservam o ingresso na resistência, o sacrifício de Gareth, o despertar das trevas e a viagem temporal.
+
+Falas de Gareth na cena do sacrifício, conforme a escolha na aldeia.
+
+- **Atacar** — “Você nunca soube quando recuar, garoto…”
+- **Fugir** — “Naquele dia, nós dois fugimos. Hoje, você tem força para continuar.”
