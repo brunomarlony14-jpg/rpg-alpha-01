@@ -1,6 +1,8 @@
 # Universo — registro inicial
 Campanha narrativa em desenvolvimento, não disponível na candidata 0.5.6b. Torre do Apocalipse e Malphas são referências existentes; não confundir conteúdo planejado com implementado. Aldeia experimental não integra Novo Jogo. História detalhada e decisões narrativas anteriores devem ser recuperadas e conferidas antes de consolidar; não inventar lacunas.
 
+> Para a sequência vigente da Campanha e a progressão mágica, consultar a revisão de 21/12/2026 ao fim deste documento.
+
 ## Referência narrativa recuperada — histórica
 **SUBSTITUÍDO:** o intervalo de 50 anos, inclusive a referência à forma histórica do Rei Demônio nesse intervalo, não representa a cronologia vigente. A consolidação de aproximadamente mil anos abaixo prevalece. Os demais elementos desta seção não são automaticamente substituídos; conservar como referências sujeitas à validação indicada.
 Design narrativo anterior, não conteúdo jogável confirmado. Nomes não recuperados permanecem em aberto.
@@ -31,3 +33,26 @@ Missões opcionais no passado e transformação da visão do primeiro imperador 
 
 ### Limites de consolidação
 Divisão em seis atos, títulos de arcos, sistema de influência, categorias de equipamentos e poções, regras de linhas temporais e finais são propostas ou pendências, não decisões definitivas. Nexus/NG+ preservado como referência anterior, com regras exatas pendentes. Não assumir que a Igreja contemporânea possui documentos secretos ou que o imperador contemporâneo participa da falsificação histórica. Diretor autorizou encerrar busca extensiva de conversas antigas e avançar com a base essencial disponível.
+
+## Campanha e progressão — 21/12/2026
+
+**DEFINIDO por Bruno Marlony.** Esta revisão prevalece nos pontos de conflito. Mantêm-se as demais decisões da consolidação de 20/12, inclusive a previsão de retorno por volta da metade do jogo. Trata-se de direção narrativa para a Campanha.
+
+### Ordem dos acontecimentos
+
+1. **Presente após a invasão.** A irmã morre. O protagonista continua na era atual, realiza missões, explora territórios e evolui. Preservar o resgate pelo guarda e a escolha ligada à perda de um sentido. A ordem precisa desses dois acontecimentos continua em aberto.
+2. **Primeiro confronto com Malphas.** Culmina aqui a primeira grande etapa. Ainda relativamente fraco, o protagonista descobre durante a luta que também possui o poder das trevas. O conflito entre seus poderes de luz e trevas provoca a viagem para **1.000 anos antes da era atual**. O resultado militar do encontro permanece em aberto.
+3. **Era ancestral.** A permanência prolongada permite treinamento, amadurecimento e evolução. Preservar a descoberta gradual da época, os mestres, a amizade com o futuro Primeiro Imperador, a resistência, a profecia e as possíveis consequências para as civilizações.
+4. **Presente após o retorno.** O protagonista enfrenta Malphas novamente. Seguem-se Lucina, Varkhan e o Rei Demônio Supremo. São dois encontros com Malphas na Campanha. A ordem de progressão da Torre e a independência dos modos permanecem intactas.
+
+### Desenvolvimento físico e mágico
+
+**DEFINIDO.** A magia é inata desde o início, com domínio rudimentar. Antes da viagem, priorizar combate físico, técnicas com armas, aprimoramentos de força, velocidade e resistência, equipamentos e poções. A evolução é gradual e já admite manifestações mágicas básicas. O aprendizado elemental complexo ocorre principalmente durante a permanência no passado. Descobrir as trevas no confronto inicial não implica dominá-las.
+
+**REFERÊNCIAS CONCEITUAIS.** Uma onda de choque ou a aceleração de um golpe de espada ilustram a escala inicial. Um grande relâmpago com explosão em área ilustra a escala avançada. Esses exemplos não fixam habilidades, afinidade elemental, desbloqueios ou árvore de progressão.
+
+### Revisão de continuidade
+
+**SUBSTITUÍDAS** as leituras da proposta anterior que ligavam diretamente o luto à chegada ao passado ou reservavam a estreia de Malphas para depois do retorno. A causa da ida está definida. Continuam pendentes o mecanismo de retorno, as regras temporais e os finais. O conflito entre luz e trevas, por si só, não resolve as regras do Evento Nexus.
+
+A divisão revisada em atos e capítulos está em [HANDOFF.md](HANDOFF.md) como proposta de trabalho.
