@@ -196,7 +196,7 @@ Base documental 0.5.6b em `feature/operacao-fundacao`, partida `692e9bc6a211ca26
 
 **SUBSTITUÍDA** a contagem anterior. 1. Aldeia e escolha. 2. Batalha após as missões da resistência, sacrifício de Gareth e viagem. 3. Confronto em pé de igualdade após o retorno. Manter a Torre independente.
 
-**PROPOSTO** — culpa por ter se escondido como uma das motivações de Gareth. **PENDENTE** — detalhar fuga e resgate e definir como o cachecol passa a Brennor. Esta revisão prevalece sobre registros históricos conflitantes.
+**PROPOSTO** — culpa por ter se escondido como uma das motivações de Gareth. **PENDENTE** — definir como o cachecol passa a Brennor na rota de ataque. Esta revisão prevalece sobre registros históricos conflitantes.
 
 Base 0.5.6b em `feature/operacao-fundacao`, partida `cdfa0783eb451b3f4141ed7d547202f7f0f58848`. LORE.md em `f1357686dae244e3fe2c4e19b2631eb7bbe0d7ef` e HANDOFF.md. Sem alteração funcional.
 
@@ -215,3 +215,9 @@ Base 0.5.6b em `feature/operacao-fundacao`. LORE.md em `b750f88bc3da110cdf73cb96
 ### GAIA → BRUCE · Brennor pós-ferimento V01
 
 **APROVADO.** Referência descrita em LORE.md, commit `016eb0eaa425082681ac8aca00b1ee41322d6623`. Preservar a esquerda anatômica de Brennor (à direita de quem vê o retrato frontal) ao compor sprites e retratos. Cicatriz vertical sobre o olho esquerdo fechado apenas na rota de ataque após a lesão. Olho direito âmbar. Aprovação visual, sem implementação.
+
+### GAIA → BRUCE · 22/12/2026 — Rota de fuga aprovada
+
+**APROVADO.** Cenas 07B e 08 em LORE.md, commit `25079afd8de23d502ef943a55135d28558659a08`. Na fuga, Brennor recolhe o cachecol e mantém a visão dos dois olhos. Gareth o leva para um esconderijo enquanto os demônios ainda estão na aldeia. Só depois da partida deles os dois seguem até os sobreviventes. No ataque, Gareth aguarda a partida antes de socorrê-lo.
+
+Preservar a escolha até a fala de Gareth no sacrifício. As rotas convergem sem hierarquia moral. Próxima etapa proposta — chegada à resistência. Base documental 0.5.6b, `feature/operacao-fundacao`, partida `b4106eceb1a1d4ab25ab91333d246c75cb86041d`. Apenas LORE.md e HANDOFF.md.
