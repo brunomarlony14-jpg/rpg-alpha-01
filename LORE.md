@@ -71,7 +71,7 @@ A divisão revisada em atos e capítulos está em [HANDOFF.md](HANDOFF.md) como 
 
 ### O sacrifício do mestre e a espada — 21/12/2026
 
-**APROVADO por Bruno Marlony.** O guarda que salva o protagonista na invasão torna-se seu mestre. Na primeira luta contra Malphas, o jovem é derrotado. O mestre intervém para salvá-lo pela segunda vez, entrega-lhe a espada e morre. A perda desencadeia a manifestação das trevas que o jovem já possui. O conflito com a luz provoca a viagem de mil anos ao passado. O jovem leva consigo a espada herdada.
+**APROVADO por Bruno Marlony.** **Gareth** é o guarda que salva o protagonista na invasão, lidera a pequena resistência do presente e se torna seu mestre. Na primeira luta contra Malphas, o jovem é derrotado. O mestre intervém para salvá-lo pela segunda vez, entrega-lhe a espada e morre. A perda desencadeia a manifestação das trevas que o jovem já possui. O conflito com a luz provoca a viagem de mil anos ao passado. O jovem leva consigo a espada herdada.
 
 **Trajetória da espada.** Na era ancestral, o protagonista reconhece em uma loja a versão recém-fabricada da arma que traz consigo. É uma espada rara, ainda acessível para compra naquela época. Ele compra a nova e a entrega ao ancestral do guarda. A família a preserva por gerações, até que no presente ela é considerada quase divina. É essa a espada que o mestre usa no resgate e depois deixa ao jovem. Na era ancestral coexistem a mesma lâmina em duas idades. O protagonista conserva a versão envelhecida que recebeu do mestre.
 
