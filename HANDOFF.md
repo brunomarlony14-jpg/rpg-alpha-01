@@ -313,3 +313,7 @@ Base 0.5.6b em `feature/operacao-fundacao`, partida `8ab815435a8f3d6d1aae78a25b2
 **DEFINIDO.** Um grande continente reúne todas as civilizações no escopo atual. Raizen localiza a região por referências válidas na era ancestral. Uma lembrança de Vittoria inspira o nome da aldeia. **PENDENTE.** Validar a posição do lago e das fronteiras antes de fechar os nomes.
 
 Base 0.5.6b em `feature/operacao-fundacao`, partida `304b369914affca4f4a06157203d3711b10e0cd0`. LORE.md em `a0cf96e463c6267b79ff08b5ab1d8b724ba20546` e HANDOFF.md. Somente documentação.
+
+### GAIA → BRUCE · Dragões no continente
+
+**DEFINIDO.** Muitas lendas, poucos avistamentos. A presença de dragões não estabelece uma nova potência territorial. **PROPOSTO.** Encontro com um dragão zumbi, sem capítulo ou classificação de chefe definidos. Referência em LORE.md, commit `84c484eae804595991874fda284b3be3215b5938`. Base 0.5.6b em `feature/operacao-fundacao`. Apenas documentação.
