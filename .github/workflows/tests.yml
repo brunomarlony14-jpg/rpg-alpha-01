@@ -14,6 +14,38 @@ jobs:
         with:
           node-version: '22'
       - run: node --test tests/*.test.cjs
+      - name: Browser smoke test
+        if: github.ref == 'refs/heads/feature/057-consolidacao'
+        run: |
+          npm install --prefix "$RUNNER_TEMP/nx-browser" --no-save --package-lock=false playwright@1.51.1
+          "$RUNNER_TEMP/nx-browser/node_modules/.bin/playwright" install --with-deps chromium
+          python3 -m http.server 8765 --bind 127.0.0.1 > "$RUNNER_TEMP/nx-http.log" 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          NODE_PATH="$RUNNER_TEMP/nx-browser/node_modules" node <<'JS'
+          const { chromium } = require('playwright');
+          const assert = require('node:assert/strict');
+          (async () => {
+            const browser = await chromium.launch({args:['--enable-unsafe-swiftshader']});
+            try {
+              for (const mode of ['arena','laboratory']) {
+                const page = await browser.newPage({viewport:{width:960,height:540}});
+                const errors = [];
+                page.on('pageerror', e => errors.push(e.message));
+                page.on('response', r => {if(r.status() >= 400) errors.push(r.status()+' '+r.url());});
+                await page.goto('http://127.0.0.1:8765/'+mode+'/index.html',{waitUntil:'load'});
+                await page.waitForFunction(() => window.arenaReady === true,{},{timeout:35000});
+                await page.waitForTimeout(1000);
+                assert.ok(await page.locator('#game canvas').count(),mode+' canvas missing');
+                assert.deepEqual(await page.evaluate(()=>window.arenaErrors),[]);
+                assert.deepEqual(errors,[]);
+                console.log(mode+' boot OK');
+                await page.close();
+              }
+            } finally { await browser.close(); }
+          })().catch(e=>{console.error(e);process.exitCode=1;});
+          JS
       - name: Package candidate
         if: github.ref == 'refs/heads/feature/057-consolidacao'
         run: |
