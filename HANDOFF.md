@@ -196,7 +196,7 @@ Base documental 0.5.6b em `feature/operacao-fundacao`, partida `692e9bc6a211ca26
 
 **SUBSTITUÍDA** a contagem anterior. 1. Aldeia e escolha. 2. Batalha após as missões da resistência, sacrifício de Gareth e viagem. 3. Confronto em pé de igualdade após o retorno. Manter a Torre independente.
 
-**PROPOSTO** — culpa por ter se escondido como uma das motivações de Gareth. **PENDENTE** — detalhar fuga e resgate, confirmar a perda de um sentido na rota de ataque e definir como o cachecol passa a Brennor. Esta revisão prevalece sobre registros históricos conflitantes.
+**PROPOSTO** — culpa por ter se escondido como uma das motivações de Gareth. **PENDENTE** — detalhar fuga e resgate, definir qual olho é afetado na rota de ataque e definir como o cachecol passa a Brennor. Esta revisão prevalece sobre registros históricos conflitantes.
 
 Base 0.5.6b em `feature/operacao-fundacao`, partida `cdfa0783eb451b3f4141ed7d547202f7f0f58848`. LORE.md em `f1357686dae244e3fe2c4e19b2631eb7bbe0d7ef` e HANDOFF.md. Sem alteração funcional.
 
@@ -205,3 +205,9 @@ Base 0.5.6b em `feature/operacao-fundacao`, partida `cdfa0783eb451b3f4141ed7d547
 **DEFINIDO** — após o amadurecimento físico e mental na era ancestral, Brennor enfrenta Malphas em pé de igualdade e sente indiferença diante dele. Descartar a provocação sobre a fragilidade humana sugerida para Brennor. Falas e encenação continuam abertas. A equivalência narrativa de poder não fixa atributos de combate.
 
 Base documental 0.5.6b em `feature/operacao-fundacao`, partida `07790e70a4cc78b4f805d43e4f99097b42f33f09`. LORE.md em `dc56b632f466ba431d8a0b12e15edaaf54ab32b0` e HANDOFF.md. Sem mudanças de código.
+
+### GAIA → BRUCE · 22/12/2026 — Consequência da escolha na aldeia
+
+**DEFINIDO por Bruno Marlony.** Apenas se atacar Malphas no primeiro encontro, Brennor perde permanentemente a visão de um olho em consequência da magia do general. A continuidade dessa condição acompanha a rota durante a era ancestral e após o retorno. Lado afetado, representação visual e eventuais efeitos de jogabilidade permanecem em aberto.
+
+Base 0.5.6b em `feature/operacao-fundacao`. LORE.md em `62f47becba73e1ae95d932364f45ff5a6ac4ff31` e HANDOFF.md. Registro narrativo sem implementação.
