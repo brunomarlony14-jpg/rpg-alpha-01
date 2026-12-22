@@ -21,4 +21,18 @@ Referência de design, não confirmação de implementação na 0.5.6b.
 
 **APROVADO por Bruno Marlony.** A caverna funciona como primeira base operacional da resistência no presente. O espaço inclui área de descanso e recuperação, fogueira central, depósito de suprimentos, espaço de treinamento, enfermaria improvisada, quadro de missões e área de planejamento de Gareth.
 
-O jogador acompanha visualmente a evolução do acampamento conforme resgata sobreviventes, recupera suprimentos e realiza missões. O abrigo começa com recursos escassos. Etapas, requisitos e mudanças específicas de cada área ainda dependem de definição.
+O jogador acompanha visualmente a evolução do acampamento conforme resgata sobreviventes, recupera suprimentos e realiza missões. O abrigo começa com recursos escassos. As primeiras melhorias estão descritas abaixo. A sequência das etapas e os requisitos detalhados permanecem em aberto.
+
+### Ecos da aldeia — primeira missão da resistência
+
+**APROVADO por Bruno Marlony.** Após receber a espada simples de Gareth, Brennor retorna aos arredores da aldeia, procura sobreviventes, recupera alimentos, coleta ervas medicinais, elimina pequenos grupos de goblins e volta ao acampamento. O primeiro resgate de destaque é o do ferreiro já conhecido no Dia 02.
+
+| Ação ou recurso | Efeito no abrigo |
+| --- | --- |
+| Recuperar alimentos | Preparação das primeiras refeições |
+| Coletar ervas medicinais | Melhoria da enfermaria |
+| Recuperar ferramentas | Reparos no abrigo |
+| Resgatar sobreviventes | Novos habitantes e serviços |
+| Resgatar o ferreiro | Liberação da oficina |
+
+**PENDENTE.** Definir onde e quando obter as ferramentas. A lista de objetivos de Ecos da aldeia não especifica uma coleta obrigatória de ferramentas. Quantidades e requisitos detalhados continuam em aberto.
