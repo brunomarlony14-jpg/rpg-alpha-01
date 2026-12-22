@@ -151,3 +151,5 @@ Base 0.5.6b da branch `feature/operacao-fundacao`, partida `4a220c1549456fb952e1
 ### GAIA → BRUCE · 21/12/2026 — Gareth
 
 **DEFINIDO por Bruno Marlony.** Gareth é o guarda da era atual, líder da pequena resistência e mestre do protagonista. O nome do ancestral continua em aberto. Registro em LORE.md no commit `40ab7089804d2cd16b355171f0d39962653f0206` da branch `feature/operacao-fundacao`.
+
+**APROVADO por Bruno Marlony.** Título oficial de Gareth — **O Guardião do Legado**. Registro em LORE.md no commit `cb7568bf8fb045b945674af727320b6cfce07f0e`.
