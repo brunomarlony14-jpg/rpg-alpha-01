@@ -77,6 +77,8 @@ A divisão revisada em atos e capítulos está em [HANDOFF.md](HANDOFF.md) como 
 
 **Limites.** A derrota é narrativa. A execução jogável, as falas finais e o uso obrigatório da espada na revanche permanecem em aberto.
 
-### A irmã do protagonista — o amarelo
+### Vittoria — A Menina do Laço Amarelo
+
+**APROVADO por Bruno Marlony.** Vittoria é o nome oficial da irmã do protagonista. Seu título é **A Menina do Laço Amarelo**.
 
 **DEFINIDO por Bruno Marlony.** Aos 14 anos, a irmã usa um laço amarelo nos cabelos castanho-claros. Amarelo é sua cor favorita e a cor do cachecol que ela prepara para o irmão. O laço amarelo substitui o vermelho dos esboços anteriores.
