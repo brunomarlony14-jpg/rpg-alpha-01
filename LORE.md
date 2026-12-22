@@ -285,3 +285,7 @@ Haldor abaixa a cabeça por alguns instantes.
 > **Haldor** — Vamos embora, garoto. Já perdemos demais por hoje.
 
 Antes de sair, Brennor pode recuperar as ferramentas de Haldor no objetivo secundário **Ferramentas de uma vida**.
+
+### Haldor — continuidade visual
+
+**DEFINIDO por Bruno Marlony.** Preservar a identidade da V03 nas duas fases, com cabelo curto, têmporas grisalhas, barba quadrada e óculos de bronze na testa. Na aldeia, usar a roupa da V01, com camisa clara de mangas arregaçadas e avental de couro avermelhado com remendos. Ao integrar a resistência, Haldor passa a usar roupa mais especializada, com a V03 como referência.
