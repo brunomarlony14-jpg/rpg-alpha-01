@@ -45,3 +45,7 @@ O jogador acompanha visualmente a evolução do acampamento conforme resgata sob
 **DEFINIDO por Bruno Marlony.** O jogador pode seguir a campanha de imediato ou dedicar tempo a treinos opcionais e repetíveis no acampamento. Treinar concede experiência para subir níveis de Brennor e permite aperfeiçoar o manejo da espada e a movimentação. A referência é a liberdade de repetir combates nos mapas iniciais. As sessões extras não são pré-requisito para continuar a história.
 
 **PROPOSTO.** Haldor orienta o manejo da lâmina e Gareth conduz exercícios de movimentação e combate. Usar a progressão de XP existente. Permanecem em aberto a distribuição das aulas, os valores de XP e a forma de representar o domínio da espada. Não presumir uma segunda barra de experiência.
+
+#### Segundo encontro com Malphas
+
+**DEFINIDO por Bruno Marlony.** Brennor pode vencer Gareth em duelo de treino. Mesmo assim, por mais que treine, perde para Malphas antes da viagem temporal. Nesse confronto, a única variação específica por treinamento permitida são falas exclusivas. Não criar fases, mudanças de duração, recompensas ou desfechos condicionados ao treino. Preservar a progressão normal de XP, as falas ligadas à escolha na aldeia, o sacrifício de Gareth e a viagem. Texto e critérios das falas de treino permanecem em aberto.
