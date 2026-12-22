@@ -14,3 +14,12 @@ Testes automatizados e Android real; exploração >=50 FPS, combate >=45 FPS, id
 
 ## Pendências iniciais
 Pages não confirmado; vídeo Android não recebido; métricas e persistência pendentes. Nenhum agente autônomo acionado. Plano de execução sequencial sob BRUCE.
+
+
+## Consolidação técnica — 21/12/2026
+- 6c1f01f: consulta de interação única por quadro.
+- eb7b71d: elimina mensagens intermediárias redundantes.
+- d757542: redesenho de sombras condicionado à geometria.
+- CI 50953306164: sucesso no commit d757542; FPS e regressão visual Android pendentes.
+- Diretriz do diretor: família Coelho apenas conceitos visuais, sem produção para combate ou drops; proposta monstruosa descartada. Substitui integração de combate do coelho prevista neste ciclo.
+- Próxima etapa: comparar Android com 0.5.6c. Sem publicação oficial.
