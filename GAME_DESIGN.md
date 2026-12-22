@@ -35,4 +35,7 @@ O jogador acompanha visualmente a evolução do acampamento conforme resgata sob
 | Resgatar sobreviventes | Novos habitantes e serviços |
 | Resgatar o ferreiro | Liberação da oficina |
 
-**PENDENTE.** Definir onde e quando obter as ferramentas. A lista de objetivos de Ecos da aldeia não especifica uma coleta obrigatória de ferramentas. Quantidades e requisitos detalhados continuam em aberto.
+
+#### Ferramentas de uma vida
+
+**APROVADO.** Objetivo secundário de Ecos da aldeia. Após libertar Haldor e antes de deixar a antiga oficina, Brennor pode recuperar as ferramentas do ferreiro. O resgate por si só libera a oficina no acampamento. Recuperar as ferramentas permite reparos no abrigo e uma oficina mais completa para aprimorar equipamentos. Quantidades, custos e benefícios específicos permanecem em aberto.
