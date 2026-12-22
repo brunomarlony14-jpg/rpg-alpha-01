@@ -73,7 +73,7 @@ A numeração organiza a experiência do jogador. O momento das revelações e a
 ### PENDENTE — índice da entrega 01
 
 - GAIA-001 a 007 — viagem temporal, paradoxo da aldeia e estátua, alteração do passado, relação entre soberanos demoníacos, profecia, Nexus e desfecho. Preservar como referência a rota NG+ sem armas em que o protagonista se torna Rei Demônio e provoca a invasão inicial. Conferir a aplicação dos 50% e as regras antes de definir finais.
-- GAIA-008 a 015 — nomes dos irmãos e imperadores, magia do fundador e do protagonista, destino do anão, morte do elfo, lideranças religiosas e relação dos mestres com o guerreiro lendário.
+- GAIA-008 a 015 — nomes do protagonista e dos imperadores, magia do fundador e do protagonista, destino do anão, morte do elfo, lideranças religiosas e relação dos mestres com o guerreiro lendário.
 - GAIA-016 a 022 — nomes territoriais, duração da permanência no passado, idade após o salto temporal, sucessão imperial, revelação da fraude, condições de preservação dos povos e vínculo narrativo entre Campanha e Torre.
 
 **Próximo passo de BRUCE** — aguardar a orientação de Bruno. Se ele escolher o Ato I, retomar pela vida dos irmãos e esclarecer a sequência da escolha, do resgate e da viagem antes de fechar o roteiro. Não presumir aprovação dos seis atos.
@@ -159,3 +159,7 @@ Base 0.5.6b da branch `feature/operacao-fundacao`, partida `4a220c1549456fb952e1
 **DEFINIDO por Bruno Marlony.** O amarelo é a cor favorita da irmã. Usar laço amarelo em lugar do vermelho. Durante a invasão, ela volta para casa para tentar buscar o cachecol amarelo que vinha fazendo à mão havia algum tempo para o irmão. Essa volta leva à sua morte. Registro em LORE.md no commit `f1f452efb27c7f52e6498f7d23ad8a0dac606db9`.
 
 **PENDENTE.** Se ela alcança o presente, o estado da peça e como o irmão descobre o motivo da volta continuam em aberto.
+
+### GAIA → BRUCE · Vittoria — A Menina do Laço Amarelo
+
+**APROVADO por Bruno Marlony.** Nome e título oficiais da irmã do protagonista. Registro em LORE.md no commit `bbe98f9b011821c1b25e1b08c0dec25b6e6a20ea`. GAIA-008 parcialmente resolvida. O nome do protagonista continua pendente. O apelido Vivi permanece como proposta.
