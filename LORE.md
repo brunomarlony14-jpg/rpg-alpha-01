@@ -40,7 +40,7 @@ Divisão em seis atos, títulos de arcos, sistema de influência, categorias de 
 
 ### Ordem dos acontecimentos
 
-1. **Presente após a invasão.** Durante a invasão, a irmã volta para casa para tentar recuperar o cachecol amarelo que vinha fazendo à mão havia algum tempo para presentear o irmão. Essa decisão leva à sua morte. O protagonista continua na era atual, realiza missões, explora territórios e evolui. Preservar o resgate pelo guarda e a escolha ligada à perda de um sentido. A ordem precisa desses dois acontecimentos continua em aberto.
+1. **Presente após a invasão.** Durante a invasão, a irmã volta para casa para tentar recuperar o cachecol amarelo que vinha fazendo à mão havia algum tempo para presentear o irmão. Essa decisão leva à sua morte. O protagonista continua na era atual, realiza missões, explora territórios e evolui. Após a morte de Vittoria, Brennor escolhe entre atacar e fugir antes do resgate por Gareth.
 2. **Segundo encontro com Malphas, após a resistência se formar.** Culmina aqui a primeira grande etapa. Ainda relativamente fraco, o protagonista descobre durante a luta que também possui o poder das trevas. O conflito entre seus poderes de luz e trevas provoca a viagem para **1.000 anos antes da era atual**. Malphas vence essa batalha. A sequência do sacrifício está detalhada abaixo.
 3. **Era ancestral.** A permanência prolongada permite treinamento, amadurecimento e evolução. Preservar a descoberta gradual da época, os mestres, a amizade com o futuro Primeiro Imperador, a resistência, a profecia e as possíveis consequências para as civilizações.
 4. **Presente após o retorno.** O protagonista enfrenta Malphas novamente. Seguem-se Lucina, Varkhan e o Rei Demônio Supremo. Este é o terceiro encontro com Malphas na Campanha. A ordem de progressão da Torre e a independência dos modos permanecem intactas.
@@ -179,12 +179,12 @@ O jogador vê Vittoria trabalhando nos últimos detalhes do cachecol amarelo à 
 
 **DEFINIDO por Bruno Marlony.** A aldeia fica ao lado do castelo de Malphas. Vittoria recupera o cachecol amarelo. Um soldado demoníaco a ataca e mata quando ela volta com o presente. Depois de perdê-la, Brennor vê Malphas e o Rei Demônio em sua forma base. Gareth percebe a força dos dois e permanece escondido.
 
-- **Atacar.** Malphas considera o jovem inferior. Com uma única magia, arremessa Brennor para longe e o deixa à beira da morte. Comenta a fragilidade dos humanos. Os dois partem da aldeia e só então Gareth socorre Brennor.
+- **Atacar.** Malphas considera o jovem inferior. Com uma única magia, arremessa Brennor para longe e o deixa à beira da morte. O golpe faz Brennor perder permanentemente a visão de um dos olhos. Comenta a fragilidade dos humanos. Os dois partem da aldeia e só então Gareth socorre Brennor.
 - **Fugir.** A opção está definida. O percurso, as consequências e a forma como Gareth ajuda Brennor nessa rota permanecem em aberto.
 
 **PROPOSTO.** A culpa de Gareth por ter ficado escondido pode contribuir para sua decisão de se sacrificar no segundo encontro. A relação dessa culpa com a rota de fuga requer desenvolvimento.
 
-**PENDENTE.** Confirmar se a perda de um sentido continua como consequência de atacar. A entrega em mãos do cachecol e a fala exata de Malphas seguem abertas.
+**PENDENTE.** Definir qual olho perde a visão na rota de ataque. A entrega em mãos do cachecol e a fala exata de Malphas seguem abertas.
 
 **SUBSTITUÍDA** a contagem anterior de dois encontros. O encontro da aldeia antecede a resistência. O despertar das trevas e a viagem temporal continuam ligados ao sacrifício de Gareth no segundo encontro. O terceiro encontro ocorre após o retorno ao presente.
 
