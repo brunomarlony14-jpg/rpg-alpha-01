@@ -133,3 +133,9 @@ Base documental 0.5.6b em `feature/operacao-fundacao`, partida `c91385c780a385a7
 - **DEFINIDO** — após perder a irmã, o protagonista está desorientado e deseja vingança. A raiva o leva a entrar na pequena resistência antes da primeira luta contra Malphas.
 - **APROVADO** — sobreviventes de diferentes aldeias formam o grupo liderado pelo guarda que salvou o protagonista. Distinguir esse grupo da resistência ancestral do futuro Primeiro Imperador.
 - **PENDENTE** — definir a primeira missão do protagonista no grupo e o caminho até Malphas. A ida ao lago continua como proposta. A motivação individual não estabelece o objetivo coletivo.
+
+### GAIA → BRUCE · 21/12/2026 — Roubo e exploração
+
+Base documental 0.5.6b em `feature/operacao-fundacao`, partida `802297d0e7161765923d03a8a1eb7d8d0bb47311`. Atualizados GAME_DESIGN.md, LORE.md e HANDOFF.md.
+
+**APROVADO** — Roubo será uma das principais magias utilitárias para explorar e abrir baús complexos. Preservar o ensino na caverna e a transmissão deliberada ao ancestral mil anos antes. Próximo ponto para avaliação — definir o primeiro baú acessível após a aula e o que ficará para uma visita posterior. Categorias, níveis, requisitos e interação entre eras continuam como propostas. Registro documental, sem implementação.
