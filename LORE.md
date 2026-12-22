@@ -246,3 +246,20 @@ Brennor vê o cachecol amarelo ao lado dele.
 O jogador retoma o controle e explora o primeiro acampamento da resistência. A passagem de três dias vale para ambas as rotas, sem fixar quanto tempo Brennor dormiu. Na fuga, preservar o diálogo anterior com Gareth e a visão intacta. No ataque, manter o olho esquerdo fechado e a cicatriz. A forma de recuperação do cachecol nessa rota permanece em aberto.
 
 O abrigo começa com poucos recursos. Resgates, suprimentos recuperados e missões transformam gradualmente sua aparência, ajudando Brennor a construir novos vínculos.
+
+### Cena 02 — Uma nova razão para lutar
+
+**APROVADO por Bruno Marlony.** Depois de conhecer os sobreviventes, Brennor encontra Gareth na entrada da caverna, observando o horizonte.
+
+> **Brennor** — Quero aprender a lutar.  
+> **Gareth** — Para quê?  
+> **Brennor** — Quero matar todos eles.  
+> **Gareth** — Entendo.  
+> **Brennor** — Então vai me ensinar?  
+> **Gareth** — Antes disso, preciso descobrir se você consegue manter alguém vivo.
+
+Gareth entrega uma espada simples ao jovem.
+
+### Ecos da aldeia — primeira missão da resistência
+
+Brennor volta às proximidades da aldeia destruída. Entre as casas e os estabelecimentos que conheceu antes da invasão, procura sobreviventes, recupera alimentos, coleta ervas medicinais e enfrenta pequenos grupos de goblins. O ferreiro que Brennor conheceu antes da invasão é o primeiro personagem importante que ele resgata. O retorno ao acampamento permite ao jogador ver o efeito de suas ações, incluindo a abertura da oficina.
