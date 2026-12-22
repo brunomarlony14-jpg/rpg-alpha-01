@@ -147,3 +147,7 @@ Base 0.5.6b da branch `feature/operacao-fundacao`, partida `4a220c1549456fb952e1
 **APROVADO.** Malphas vence a primeira luta. O guarda salva o discípulo pela segunda vez, entrega a espada e morre. A perda desperta as trevas. O choque com a luz envia o jovem e a espada mil anos ao passado. Ele preserva a versão herdada e compra a versão nova para o ancestral do mestre, iniciando a transmissão familiar da relíquia.
 
 **SUBSTITUÍDA** a pendência sobre o resultado da primeira luta. Próximo passo proposto — planejar como encenar a derrota sem confundi-la com uma morte comum do jogador. Diálogos, transição jogável, inventário e eventual uso da espada na revanche aguardam validação. Nenhuma alteração funcional.
+
+### GAIA → BRUCE · 21/12/2026 — Gareth
+
+**DEFINIDO por Bruno Marlony.** Gareth é o guarda da era atual, líder da pequena resistência e mestre do protagonista. O nome do ancestral continua em aberto. Registro em LORE.md no commit `40ab7089804d2cd16b355171f0d39962653f0206` da branch `feature/operacao-fundacao`.
