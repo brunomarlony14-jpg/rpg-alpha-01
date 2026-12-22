@@ -86,3 +86,46 @@ A divisão revisada em atos e capítulos está em [HANDOFF.md](HANDOFF.md) como 
 ### Brennor — O Guerreiro Esquecido
 
 **APROVADO por Bruno Marlony.** Brennor é o nome do protagonista, irmão mais velho de Vittoria e discípulo de Gareth. Tem 17 anos no início da campanha. O título **O Guerreiro Esquecido** identifica Brennor na homenagem que o Primeiro Imperador ergueu em sua aldeia.
+
+## Ato I · Capítulo 02 — Pequenas aventuras
+
+**APROVADO por Bruno Marlony em 22/12/2026.** Segundo dos três dias de convivência antes da invasão do quarto dia. O jogador explora a aldeia e a floresta, conhece moradores e pratica combate.
+
+### 1. Uma manhã diferente
+
+Kiara acorda Brennor mordiscando seus pés.
+
+> **Brennor** — Ai! Kiara!  
+> **Vittoria** — Pelo menos alguém consegue te acordar sem precisar gritar.  
+> **Brennor** — Você ensinou ela a fazer isso?  
+> **Vittoria** — Talvez…
+
+### 2. Missões da aldeia
+
+| Nome provisório | Aprendizado previsto |
+| --- | --- |
+| Um favor ao ferreiro | Equipamentos e manutenção |
+| Ervas medicinais | Coleta e fabricação de poções |
+| Problemas na floresta | Combate contra slimes |
+| O javali territorial | Esquiva e leitura de ataques |
+| Uma pequena encomenda | Comércio e uso de moedas |
+
+### 3. O primeiro encontro com Gareth
+
+Durante uma patrulha perto da floresta, Gareth observa Brennor enfrentar um javali e percebe sua inexperiência.
+
+> **Gareth** — Você segura essa espada como se estivesse tentando cortar lenha.  
+> **Brennor** — E funcionou, não funcionou?  
+> **Gareth** — Dessa vez.
+
+Gareth demonstra uma postura básica de combate e retoma a patrulha. O breve encontro permite reconhecê-lo quando voltar para salvar Brennor na invasão.
+
+### 4. Uma encomenda especial
+
+Vittoria pede ao irmão que compre um novelo de lã amarela.
+
+> **Brennor** — Mais lã? O que você está fazendo com tudo isso?  
+> **Vittoria** — Um segredo.  
+> **Brennor** — Você anda cheia deles ultimamente.
+
+Ao comprar a lã, Brennor ajuda na confecção do próprio cachecol sem saber a finalidade do pedido. Preservar a surpresa.
