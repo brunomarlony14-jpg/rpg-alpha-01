@@ -229,3 +229,20 @@ Falas de Gareth na cena do sacrifício, conforme a escolha na aldeia.
 
 - **Atacar** — “Você nunca soube quando recuar, garoto…”
 - **Fugir** — “Naquele dia, nós dois fugimos. Hoje, você tem força para continuar.”
+
+## Capítulo 05 — Os sobreviventes
+
+**APROVADO por Bruno Marlony em 22/12/2026.** Três dias após a destruição da aldeia, Brennor desperta numa caverna improvisada como abrigo. Há feridos, crianças assustadas e soldados exaustos. Gareth afia a espada junto à fogueira.
+
+> **Gareth** — Finalmente acordou.  
+> **Brennor** — Onde estamos?  
+> **Gareth** — Em um dos poucos lugares que eles ainda não encontraram.
+
+Brennor vê o cachecol amarelo ao lado dele.
+
+> **Brennor** — Minha irmã…  
+> **Gareth** — Encontramos alguns sobreviventes. Fizemos o que pudemos pelos demais.
+
+O jogador retoma o controle e explora o primeiro acampamento da resistência. A passagem de três dias vale para ambas as rotas, sem fixar quanto tempo Brennor dormiu. Na fuga, preservar o diálogo anterior com Gareth e a visão intacta. No ataque, manter o olho esquerdo fechado e a cicatriz. A forma de recuperação do cachecol nessa rota permanece em aberto.
+
+O abrigo começa com poucos recursos. Resgates, suprimentos recuperados e missões transformam gradualmente sua aparência, ajudando Brennor a construir novos vínculos.
