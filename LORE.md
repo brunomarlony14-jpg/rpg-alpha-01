@@ -428,3 +428,11 @@ O imperador desembainha a espada.
 O jogador assume o controle do imperador e enfrenta Lucina e Varkhan simultaneamente. Quando o último soldado cruza o ponto de segurança, a retirada está concluída. A missão termina em vitória e o imperador sucumbe.
 
 **PENDENTE.** Posição exata da última batalha em relação à viagem temporal de Brennor.
+
+## Geografia das duas eras — escopo atual
+
+**DEFINIDO por Bruno Marlony.** Por enquanto, todas as civilizações compartilham um único grande continente. Os mapas das duas eras representam esse mesmo continente, com mil anos de diferença. Essa decisão deixa aberta a expansão futura do mundo.
+
+Brennor descreve a região natal a Raizen por referências que o amigo pode reconhecer na era ancestral, sem recorrer ao nome do reino humano contemporâneo. Uma lembrança de Vittoria influencia Raizen na escolha do nome da aldeia. A nomenclatura deve considerar os povos e reinos vizinhos.
+
+**PROPOSTO.** Usar o lago ligado a Vittoria como marco para localizar a região próxima à fronteira entre anões e demônios. **PENDENTE.** Delimitar os territórios e escolher os nomes do continente, do lago e da aldeia. Aurendale foi descartado.
