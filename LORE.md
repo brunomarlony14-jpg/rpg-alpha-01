@@ -40,7 +40,7 @@ Divisão em seis atos, títulos de arcos, sistema de influência, categorias de 
 
 ### Ordem dos acontecimentos
 
-1. **Presente após a invasão.** A irmã morre. O protagonista continua na era atual, realiza missões, explora territórios e evolui. Preservar o resgate pelo guarda e a escolha ligada à perda de um sentido. A ordem precisa desses dois acontecimentos continua em aberto.
+1. **Presente após a invasão.** Durante a invasão, a irmã volta para casa para tentar recuperar o cachecol amarelo que vinha fazendo à mão havia algum tempo para presentear o irmão. Essa decisão leva à sua morte. O protagonista continua na era atual, realiza missões, explora territórios e evolui. Preservar o resgate pelo guarda e a escolha ligada à perda de um sentido. A ordem precisa desses dois acontecimentos continua em aberto.
 2. **Primeiro confronto com Malphas.** Culmina aqui a primeira grande etapa. Ainda relativamente fraco, o protagonista descobre durante a luta que também possui o poder das trevas. O conflito entre seus poderes de luz e trevas provoca a viagem para **1.000 anos antes da era atual**. Malphas vence o primeiro confronto. A sequência do sacrifício está detalhada abaixo.
 3. **Era ancestral.** A permanência prolongada permite treinamento, amadurecimento e evolução. Preservar a descoberta gradual da época, os mestres, a amizade com o futuro Primeiro Imperador, a resistência, a profecia e as possíveis consequências para as civilizações.
 4. **Presente após o retorno.** O protagonista enfrenta Malphas novamente. Seguem-se Lucina, Varkhan e o Rei Demônio Supremo. São dois encontros com Malphas na Campanha. A ordem de progressão da Torre e a independência dos modos permanecem intactas.
@@ -76,3 +76,7 @@ A divisão revisada em atos e capítulos está em [HANDOFF.md](HANDOFF.md) como 
 **Trajetória da espada.** Na era ancestral, o protagonista reconhece em uma loja a versão recém-fabricada da arma que traz consigo. É uma espada rara, ainda acessível para compra naquela época. Ele compra a nova e a entrega ao ancestral do guarda. A família a preserva por gerações, até que no presente ela é considerada quase divina. É essa a espada que o mestre usa no resgate e depois deixa ao jovem. Na era ancestral coexistem a mesma lâmina em duas idades. O protagonista conserva a versão envelhecida que recebeu do mestre.
 
 **Limites.** A derrota é narrativa. A execução jogável, as falas finais e o uso obrigatório da espada na revanche permanecem em aberto.
+
+### A irmã do protagonista — o amarelo
+
+**DEFINIDO por Bruno Marlony.** Aos 14 anos, a irmã usa um laço amarelo nos cabelos castanho-claros. Amarelo é sua cor favorita e a cor do cachecol que ela prepara para o irmão. O laço amarelo substitui o vermelho dos esboços anteriores.
