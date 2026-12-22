@@ -49,3 +49,9 @@ O jogador acompanha visualmente a evolução do acampamento conforme resgata sob
 #### Segundo encontro com Malphas
 
 **DEFINIDO por Bruno Marlony.** Brennor pode vencer Gareth em duelo de treino. Mesmo assim, por mais que treine, perde para Malphas antes da viagem temporal. Nesse confronto, a única variação específica por treinamento permitida são falas exclusivas. Não criar fases, mudanças de duração, recompensas ou desfechos condicionados ao treino. Preservar a progressão normal de XP, as falas ligadas à escolha na aldeia, o sacrifício de Gareth e a viagem. Texto e critérios das falas de treino permanecem em aberto.
+
+## Reconquista · Encontro com o imperador contemporâneo
+
+**DEFINIDO.** Antes da morte do imperador, atingir o percentual exigido de aldeias salvas por Brennor libera a oportunidade de encontrá-lo no campo de batalha. O reconhecimento decorre da atuação em defesa da humanidade. O encontro é opcional. Abaixo do limiar ou sem realizar a conversa, a história prossegue e o imperador ainda se sacrifica para proteger a família e os soldados.
+
+**PENDENTE.** Percentual, conjunto de aldeias considerado no cálculo, critério de salvamento, tratamento de reocupações e janela de acesso à conversa. Nenhum valor numérico aprovado.
