@@ -170,3 +170,7 @@ Os dois começam a rir.
 > **Vittoria** — Talvez…
 
 O jogador vê Vittoria trabalhando nos últimos detalhes do cachecol amarelo à luz de uma vela. Brennor ainda desconhece o presente.
+
+## Ato I · Dia 04 — Reencontro durante a invasão
+
+**APROVADO por Bruno Marlony.** Brennor encontra Vittoria viva durante a invasão. Os irmãos começam a fugir juntos. É durante a fuga que Vittoria se lembra do cachecol amarelo que fez para Brennor e decide voltar para casa para buscá-lo. O reencontro dá ao jogador um breve momento de alívio antes da separação.
