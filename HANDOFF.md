@@ -263,3 +263,9 @@ Base 0.5.6b em `feature/operacao-fundacao`, partida `25155e53a55aad84b28591cb85a
 **DEFINIDO.** O imperador contemporâneo resiste e reagrupa o exército desde a invasão. A resistência organizada de Gareth se integra às forças imperiais antes do segundo encontro com Malphas. Brennor participa da libertação de aldeias com soldados experientes, cavaleiros e aventureiros. Mostrar perdas humanas expressivas e vitórias locais simultâneas.
 
 **PENDENTE.** Forma do primeiro contato, comando das operações, situação de cada reino e divisão em capítulos. Próximo passo — propor a missão de transição. Base 0.5.6b em `feature/operacao-fundacao`, partida `5035165269442181ea34b9a5f8769d1ecde1c39a`. LORE.md em `f8c0a76b19fcc99077632d48428794e13011c2fe` e HANDOFF.md. Apenas documentação.
+
+### GAIA → BRUCE · 22/12/2026 — Imperador contemporâneo
+
+**DEFINIDO.** O imperador luta pessoalmente. Salvar um percentual de aldeias permite que Brennor seja reconhecido e possa conversar com ele diante de soldados. O imperador admite ter tolerado corrupção da nobreza e atos questionáveis da Igreja pelo que entendia como bem maior. Independentemente da conversa, enfrenta sozinho dois generais e morre protegendo a fuga da família e dos soldados.
+
+**PENDENTE.** Validar a cena, definir o limiar e a contagem de aldeias, identificar os generais e situar o sacrifício sem conflitar com os três encontros de Malphas. Base 0.5.6b em `feature/operacao-fundacao`, partida `1f739577c85354abc0dca15cc4bb3a9fdd7fb69b`. LORE.md em `6cee04679541d57765cc6df64e539b64e9feae1e`, GAME_DESIGN.md em `9f6e72334a6e5c111b44a546b9b9fa85ee0fe7e7` e HANDOFF.md. Registro documental, sem implementação.
