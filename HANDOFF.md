@@ -84,7 +84,7 @@ A numeração organiza a experiência do jogador. O momento das revelações e a
 
 **Objetivo** — consolidar as definições de Bruno Marlony e retomar o arco inicial no presente. A ordem de aguardar da entrega anterior foi atendida e sucedida pela autorização de desenvolvimento direcionado.
 
-**DEFINIDO** — invasão e morte da irmã → encontro na aldeia e escolha → resgate → missões, exploração e evolução no presente → derrota diante de Malphas → sacrifício do mestre e herança da espada → descoberta das trevas → conflito entre luz e trevas → viagem de 1.000 anos ao passado → treinamento prolongado e amadurecimento → retorno ao presente → novo confronto com Malphas → Lucina → Varkhan → Rei Demônio Supremo.
+**DEFINIDO** — invasão e morte da irmã → encontro na aldeia e escolha → resgate → missões, exploração e evolução no presente → integração ao exército imperial e libertação de aldeias → derrota diante de Malphas → sacrifício do mestre e herança da espada → descoberta das trevas → conflito entre luz e trevas → viagem de 1.000 anos ao passado → treinamento prolongado e amadurecimento → retorno ao presente → novo confronto com Malphas → Lucina → Varkhan → Rei Demônio Supremo.
 
 **DEFINIDO** — magia inata rudimentar desde o início. Priorizar armas, técnicas físicas, força, velocidade, resistência, equipamentos, poções e manifestações básicas. Concentrar a aprendizagem elemental complexa no passado. Onda de choque, aceleração do golpe e relâmpago em área são exemplos de escala, sem árvore aprovada.
 
@@ -95,7 +95,7 @@ A numeração organiza a experiência do jogador. O momento das revelações e a
 | Ato | Capítulos de trabalho |
 | --- | --- |
 | I · A aldeia | 01 Um dia comum · 02 Pequenas aventuras (aprovado) · 03 Uma promessa (aprovado) · invasão no quarto dia |
-| II · O presente após a invasão | 04 Invasão · 05 Os sobreviventes · 06 Malphas, descoberta das trevas e viagem |
+| II · O presente após a invasão | 04 Invasão · 05 Os sobreviventes · Integração ao exército e libertação de aldeias · Malphas, descoberta das trevas e viagem (numeração em revisão) |
 | III · Mil anos antes | 07 Chegada e taverna Olho Vivo · 08 Os dois amigos e a separação · 09 Os mestres e o amadurecimento · 10 Reencontro e resistência · 11 Profecia e destino dos povos · 12 Fundação do Império |
 | IV · O legado | 13 Retorno · 14 Aldeia, estátua e falsificação histórica · 15 Supremacia humana |
 | V · O Apocalipse | 16 Terceiro encontro com Malphas · 17 Lucina · 18 Varkhan |
@@ -257,3 +257,9 @@ Base 0.5.6b em `feature/operacao-fundacao`, partida `46441ca4146ed8cda1173e779f8
 **DEFINIDO.** A vitória opcional sobre Gareth no treino não permite superar Malphas no segundo encontro. Somente diálogos exclusivos podem refletir o treino nessa batalha. Descartada a proposta de variar sua duração conforme o treino. Falas e critérios pendentes. Preservar a equivalência de poder no terceiro encontro.
 
 Base 0.5.6b em `feature/operacao-fundacao`, partida `25155e53a55aad84b28591cb85ad3b74e952ca38`. GAME_DESIGN.md em `f7d4e5e9eafba38f067ef148f8b7efc11189e280` e HANDOFF.md. Somente documentação.
+
+### GAIA → BRUCE · 22/12/2026 — Reação imperial
+
+**DEFINIDO.** O imperador contemporâneo resiste e reagrupa o exército desde a invasão. A resistência organizada de Gareth se integra às forças imperiais antes do segundo encontro com Malphas. Brennor participa da libertação de aldeias com soldados experientes, cavaleiros e aventureiros. Mostrar perdas humanas expressivas e vitórias locais simultâneas.
+
+**PENDENTE.** Forma do primeiro contato, comando das operações, situação de cada reino e divisão em capítulos. Próximo passo — propor a missão de transição. Base 0.5.6b em `feature/operacao-fundacao`, partida `5035165269442181ea34b9a5f8769d1ecde1c39a`. LORE.md em `f8c0a76b19fcc99077632d48428794e13011c2fe` e HANDOFF.md. Apenas documentação.
