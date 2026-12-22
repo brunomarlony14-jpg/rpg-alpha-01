@@ -14,3 +14,18 @@ jobs:
         with:
           node-version: '22'
       - run: node --test tests/*.test.cjs
+      - name: Package candidate
+        if: github.ref == 'refs/heads/feature/057-consolidacao'
+        run: |
+          mkdir -p "$RUNNER_TEMP/nexoryn-build"
+          git archive --format=zip --output="$RUNNER_TEMP/nexoryn-build/nexoryn-${GITHUB_SHA}.zip" HEAD
+          sha256sum "$RUNNER_TEMP/nexoryn-build/nexoryn-${GITHUB_SHA}.zip" > "$RUNNER_TEMP/nexoryn-build/SHA256SUMS.txt"
+      - name: Upload candidate
+        if: github.ref == 'refs/heads/feature/057-consolidacao'
+        uses: actions/upload-artifact@v4
+        with:
+          name: nexoryn-candidate-${{ github.sha }}
+          path: ${{ runner.temp }}/nexoryn-build/
+          retention-days: 3
+          compression-level: 0
+          if-no-files-found: error
