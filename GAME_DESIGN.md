@@ -10,3 +10,9 @@ Referência de design, não confirmação de implementação na 0.5.6b.
 - Kiara: conceito visual aprovado 18/12, gata filhote cinza rajada, patas brancas, peito/queixo claros, orelhas grandes, olhos expressivos, cauda rajada escura na ponta. Criatura única amigável da vila. Comportamento brincalhão e mordidinha inofensiva, imunidade a ataques e animações idle/walk/run/sneak/attack/sit/sleep/play são propostas de implementação, não concluídas.
 - HUD: personalização por arraste, tamanho e transparência; preservar preferências. HUD adaptativo apenas proposta opcional, nunca mover botões durante combate sem aprovação.
 - Mapas: aldeia, floresta, exterior e Torre; laboratório visual e combate separados. Mapa-múndi estilo Chrono Trigger/Zelda/Pokémon. Ver LORE.md.
+
+## Campanha — magia Roubo e baús
+
+**APROVADO por Bruno Marlony.** Roubo é uma das principais magias utilitárias de exploração. Permite abrir baús complexos para obter itens. Diferentes tipos de baú podem exigir maior domínio da magia, incentivando o retorno a locais já explorados.
+
+**PROPOSTO.** A classificação em sete tipos de baú, os cinco níveis de Roubo, as chaves alternativas e os selos especiais continuam sujeitos a avaliação. A hipótese de conservar itens em baús entre eras também permanece em aberto. Nenhuma tabela de requisitos ou recompensas está fechada.
