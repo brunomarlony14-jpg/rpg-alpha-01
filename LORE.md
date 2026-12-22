@@ -75,7 +75,7 @@ A divisão revisada em atos e capítulos está em [HANDOFF.md](HANDOFF.md) como 
 
 **Trajetória da espada.** Na era ancestral, o protagonista reconhece em uma loja a versão recém-fabricada da arma que traz consigo. É uma espada rara, ainda acessível para compra naquela época. Ele compra a nova e a entrega ao ancestral do guarda. A família a preserva por gerações, até que no presente ela é considerada quase divina. É essa a espada que o mestre usa no resgate e depois deixa ao jovem. Na era ancestral coexistem a mesma lâmina em duas idades. O protagonista conserva a versão envelhecida que recebeu do mestre.
 
-**Limites.** A derrota é narrativa. A execução jogável, as falas finais e o uso obrigatório da espada na revanche permanecem em aberto.
+**Limites.** A derrota é narrativa. A execução jogável, as falas finais e o uso obrigatório da espada no terceiro encontro permanecem em aberto.
 
 ### Vittoria — A Menina do Laço Amarelo
 
@@ -186,4 +186,8 @@ O jogador vê Vittoria trabalhando nos últimos detalhes do cachecol amarelo à 
 
 **PENDENTE.** Confirmar se a perda de um sentido continua como consequência de atacar. A entrega em mãos do cachecol e a fala exata de Malphas seguem abertas.
 
-**SUBSTITUÍDA** a contagem anterior de dois encontros. O encontro da aldeia antecede a resistência. O despertar das trevas e a viagem temporal continuam ligados ao sacrifício de Gareth no segundo encontro. A revanche ocorre após o retorno ao presente.
+**SUBSTITUÍDA** a contagem anterior de dois encontros. O encontro da aldeia antecede a resistência. O despertar das trevas e a viagem temporal continuam ligados ao sacrifício de Gareth no segundo encontro. O terceiro encontro ocorre após o retorno ao presente.
+
+### Brennor diante de Malphas após o retorno
+
+**DEFINIDO por Bruno Marlony.** No terceiro e último encontro com Malphas, Brennor já amadureceu física e mentalmente durante sua permanência na era ancestral. Os dois se enfrentam em pé de igualdade. Brennor sente indiferença diante de Malphas. A raiva que marcou o início da jornada já não dirige suas ações nesse confronto.
