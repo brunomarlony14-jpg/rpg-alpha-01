@@ -21,6 +21,8 @@ Humanos dispersos em tribos e aldeias, algumas multirraciais sob domínio demon�
 
 ### Primeiro Imperador
 
+**APROVADO por Bruno Marlony.** Raizen — O Primeiro Imperador. Preservar a revelação posterior do título na campanha.
+
 **DEFINIDO por Bruno Marlony — motivação e ascensão.** Enquanto a irmã vive, o jovem quer subir na vida para que ela tenha conforto e segurança. Quando ela morre, ele abandona esse sonho. A raiva o leva à resistência. A ascensão que deixou de buscar acaba acontecendo pelas escolhas que faz e pela maneira como age. Mostrar a mudança por meio das decisões do jovem e da confiança que conquista, preservando a revelação posterior de sua identidade imperial.
 
 Órfão que vive nas ruas de aldeia multirracial dominada por demônios, hostilizado por ser humano; irmã mais nova doente. Talentoso com espada e magia; poder específico pendente. Inspiração principal: Qin Shi Huang de Record of Ragnarok, na interpretação musical de Kaito Rapper.
