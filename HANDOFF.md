@@ -98,7 +98,7 @@ A numeração organiza a experiência do jogador. O momento das revelações e a
 | II · O presente após a invasão | 04 Primeiras missões · 05 Exploração e evolução · 06 Malphas, descoberta das trevas e viagem |
 | III · Mil anos antes | 07 Chegada e taverna Olho Vivo · 08 Os dois amigos e a separação · 09 Os mestres e o amadurecimento · 10 Reencontro e resistência · 11 Profecia e destino dos povos · 12 Fundação do Império |
 | IV · O legado | 13 Retorno · 14 Aldeia, estátua e falsificação histórica · 15 Supremacia humana |
-| V · O Apocalipse | 16 Revanche contra Malphas · 17 Lucina · 18 Varkhan |
+| V · O Apocalipse | 16 Terceiro encontro com Malphas · 17 Lucina · 18 Varkhan |
 | VI · O Soberano do Nexus | 19 Preparação final · 20 Rei Demônio Supremo |
 
 O antigo primeiro ato foi condensado em 01–03. O novo segundo ato ocupa 04–06. Os antigos atos II e III foram reunidos em 07–12, preservando a morte da irmã do futuro imperador, o ciclope aliado, as missões religiosas, as decisões sobre os povos e o conflito ancestral. Os capítulos 13–20 mantêm os temas, com o reencontro explicitado no 16. A numeração não fixa a duração, a ordem interna do resgate ou o momento da revelação da estátua. Planejar o retorno perto da metade do tempo jogado.
@@ -146,7 +146,7 @@ Base 0.5.6b da branch `feature/operacao-fundacao`, partida `4a220c1549456fb952e1
 
 **APROVADO.** Malphas vence a batalha após as missões da resistência. O guarda salva o discípulo pela segunda vez, entrega a espada e morre. A perda desperta as trevas. O choque com a luz envia o jovem e a espada mil anos ao passado. Ele preserva a versão herdada e compra a versão nova para o ancestral do mestre, iniciando a transmissão familiar da relíquia.
 
-**SUBSTITUÍDA** a pendência sobre o resultado da primeira luta. Próximo passo proposto — planejar como encenar a derrota sem confundi-la com uma morte comum do jogador. Diálogos, transição jogável, inventário e eventual uso da espada na revanche aguardam validação. Nenhuma alteração funcional.
+**SUBSTITUÍDA** a pendência sobre o resultado da primeira luta. Próximo passo proposto — planejar como encenar a derrota sem confundi-la com uma morte comum do jogador. Diálogos, transição jogável, inventário e eventual uso da espada no terceiro encontro aguardam validação. Nenhuma alteração funcional.
 
 ### GAIA → BRUCE · 21/12/2026 — Gareth
 
@@ -194,8 +194,14 @@ Base documental 0.5.6b em `feature/operacao-fundacao`, partida `692e9bc6a211ca26
 
 **DEFINIDO.** No quarto dia, um soldado demoníaco mata Vittoria quando ela retorna com o cachecol. Ao lado do castelo de Malphas, Brennor vê o general e o Rei Demônio em forma base. Pode atacar ou fugir. Se atacar, Malphas o arremessa com magia, deixa-o à beira da morte e comenta a fragilidade humana. Gareth reconhece o perigo, permanece escondido e socorre Brennor após a partida dos dois.
 
-**SUBSTITUÍDA** a contagem anterior. 1. Aldeia e escolha. 2. Batalha após as missões da resistência, sacrifício de Gareth e viagem. 3. Revanche após o retorno. Manter a Torre independente.
+**SUBSTITUÍDA** a contagem anterior. 1. Aldeia e escolha. 2. Batalha após as missões da resistência, sacrifício de Gareth e viagem. 3. Confronto em pé de igualdade após o retorno. Manter a Torre independente.
 
 **PROPOSTO** — culpa por ter se escondido como uma das motivações de Gareth. **PENDENTE** — detalhar fuga e resgate, confirmar a perda de um sentido na rota de ataque e definir como o cachecol passa a Brennor. Esta revisão prevalece sobre registros históricos conflitantes.
 
 Base 0.5.6b em `feature/operacao-fundacao`, partida `cdfa0783eb451b3f4141ed7d547202f7f0f58848`. LORE.md em `f1357686dae244e3fe2c4e19b2631eb7bbe0d7ef` e HANDOFF.md. Sem alteração funcional.
+
+### GAIA → BRUCE · 22/12/2026 — Terceiro encontro com Malphas
+
+**DEFINIDO** — após o amadurecimento físico e mental na era ancestral, Brennor enfrenta Malphas em pé de igualdade e sente indiferença diante dele. Descartar a provocação sobre a fragilidade humana sugerida para Brennor. Falas e encenação continuam abertas. A equivalência narrativa de poder não fixa atributos de combate.
+
+Base documental 0.5.6b em `feature/operacao-fundacao`, partida `07790e70a4cc78b4f805d43e4f99097b42f33f09`. LORE.md em `dc56b632f466ba431d8a0b12e15edaaf54ab32b0` e HANDOFF.md. Sem mudanças de código.
