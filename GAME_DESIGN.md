@@ -39,3 +39,9 @@ O jogador acompanha visualmente a evolução do acampamento conforme resgata sob
 #### Ferramentas de uma vida
 
 **APROVADO.** Objetivo secundário de Ecos da aldeia. Após libertar Haldor e antes de deixar a antiga oficina, Brennor pode recuperar as ferramentas do ferreiro. O resgate por si só libera a oficina no acampamento. Recuperar as ferramentas permite reparos no abrigo e uma oficina mais completa para aprimorar equipamentos. Quantidades, custos e benefícios específicos permanecem em aberto.
+
+### Acampamento da resistência — treino livre
+
+**DEFINIDO por Bruno Marlony.** O jogador pode seguir a campanha de imediato ou dedicar tempo a treinos opcionais e repetíveis no acampamento. Treinar concede experiência para subir níveis de Brennor e permite aperfeiçoar o manejo da espada e a movimentação. A referência é a liberdade de repetir combates nos mapas iniciais. As sessões extras não são pré-requisito para continuar a história.
+
+**PROPOSTO.** Haldor orienta o manejo da lâmina e Gareth conduz exercícios de movimentação e combate. Usar a progressão de XP existente. Permanecem em aberto a distribuição das aulas, os valores de XP e a forma de representar o domínio da espada. Não presumir uma segunda barra de experiência.
