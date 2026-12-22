@@ -16,3 +16,9 @@ Referência de design, não confirmação de implementação na 0.5.6b.
 **APROVADO por Bruno Marlony.** Roubo é uma das principais magias utilitárias de exploração. Permite abrir baús complexos para obter itens. Diferentes tipos de baú podem exigir maior domínio da magia, incentivando o retorno a locais já explorados.
 
 **PROPOSTO.** A classificação em sete tipos de baú, os cinco níveis de Roubo, as chaves alternativas e os selos especiais continuam sujeitos a avaliação. A hipótese de conservar itens em baús entre eras também permanece em aberto. Nenhuma tabela de requisitos ou recompensas está fechada.
+
+## Campanha · Capítulo 05 — Abrigo da resistência
+
+**APROVADO por Bruno Marlony.** A caverna funciona como primeira base operacional da resistência no presente. O espaço inclui área de descanso e recuperação, fogueira central, depósito de suprimentos, espaço de treinamento, enfermaria improvisada, quadro de missões e área de planejamento de Gareth.
+
+O jogador acompanha visualmente a evolução do acampamento conforme resgata sobreviventes, recupera suprimentos e realiza missões. O abrigo começa com recursos escassos. Etapas, requisitos e mudanças específicas de cada área ainda dependem de definição.
