@@ -82,3 +82,7 @@ A divisão revisada em atos e capítulos está em [HANDOFF.md](HANDOFF.md) como 
 **APROVADO por Bruno Marlony.** Vittoria é o nome oficial da irmã do protagonista. Seu título é **A Menina do Laço Amarelo**.
 
 **DEFINIDO por Bruno Marlony.** Aos 14 anos, a irmã usa um laço amarelo nos cabelos castanho-claros. Amarelo é sua cor favorita e a cor do cachecol que ela prepara para o irmão. O laço amarelo substitui o vermelho dos esboços anteriores.
+
+### Brennor — O Guerreiro Esquecido
+
+**APROVADO por Bruno Marlony.** Brennor é o nome do protagonista, irmão mais velho de Vittoria e discípulo de Gareth. Tem 17 anos no início da campanha. O título **O Guerreiro Esquecido** identifica Brennor na homenagem que o Primeiro Imperador ergueu em sua aldeia.
