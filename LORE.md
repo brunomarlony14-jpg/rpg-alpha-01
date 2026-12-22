@@ -41,7 +41,7 @@ Divisão em seis atos, títulos de arcos, sistema de influência, categorias de 
 ### Ordem dos acontecimentos
 
 1. **Presente após a invasão.** Durante a invasão, a irmã volta para casa para tentar recuperar o cachecol amarelo que vinha fazendo à mão havia algum tempo para presentear o irmão. Essa decisão leva à sua morte. O protagonista continua na era atual, realiza missões, explora territórios e evolui. Após a morte de Vittoria, Brennor escolhe entre atacar e fugir antes do resgate por Gareth.
-2. **Segundo encontro com Malphas, após a resistência se formar.** Culmina aqui a primeira grande etapa. Ainda relativamente fraco, o protagonista descobre durante a luta que também possui o poder das trevas. O conflito entre seus poderes de luz e trevas provoca a viagem para **1.000 anos antes da era atual**. Malphas vence essa batalha. A sequência do sacrifício está detalhada abaixo.
+2. **Segundo encontro com Malphas, após a integração ao exército imperial.** Culmina aqui a primeira grande etapa. Ainda relativamente fraco, o protagonista descobre durante a luta que também possui o poder das trevas. O conflito entre seus poderes de luz e trevas provoca a viagem para **1.000 anos antes da era atual**. Malphas vence essa batalha. A sequência do sacrifício está detalhada abaixo.
 3. **Era ancestral.** A permanência prolongada permite treinamento, amadurecimento e evolução. Preservar a descoberta gradual da época, os mestres, a amizade com o futuro Primeiro Imperador, a resistência, a profecia e as possíveis consequências para as civilizações.
 4. **Presente após o retorno.** O protagonista enfrenta Malphas novamente. Seguem-se Lucina, Varkhan e o Rei Demônio Supremo. Este é o terceiro encontro com Malphas na Campanha. A ordem de progressão da Torre e a independência dos modos permanecem intactas.
 
@@ -71,7 +71,7 @@ A divisão revisada em atos e capítulos está em [HANDOFF.md](HANDOFF.md) como 
 
 ### O sacrifício do mestre e a espada — 21/12/2026
 
-**APROVADO por Bruno Marlony.** **Gareth, o Guardião do Legado**, é o guarda que salva o protagonista na invasão, lidera a pequena resistência do presente e se torna seu mestre. No segundo encontro com Malphas, após as missões da resistência, o jovem é derrotado. O mestre intervém para salvá-lo pela segunda vez, entrega-lhe a espada e morre. A perda desencadeia a manifestação das trevas que o jovem já possui. O conflito com a luz provoca a viagem de mil anos ao passado. O jovem leva consigo a espada herdada.
+**APROVADO por Bruno Marlony.** **Gareth, o Guardião do Legado**, é o guarda que salva o protagonista na invasão, lidera a pequena resistência do presente e se torna seu mestre. No segundo encontro com Malphas, já integrado às forças imperiais, o jovem é derrotado. O mestre intervém para salvá-lo pela segunda vez, entrega-lhe a espada e morre. A perda desencadeia a manifestação das trevas que o jovem já possui. O conflito com a luz provoca a viagem de mil anos ao passado. O jovem leva consigo a espada herdada.
 
 **Trajetória da espada.** Na era ancestral, o protagonista reconhece em uma loja a versão recém-fabricada da arma que traz consigo. É uma espada rara, ainda acessível para compra naquela época. Ele compra a nova e a entrega ao ancestral do guarda. A família a preserva por gerações, até que no presente ela é considerada quase divina. É essa a espada que o mestre usa no resgate e depois deixa ao jovem. Na era ancestral coexistem a mesma lâmina em duas idades. O protagonista conserva a versão envelhecida que recebeu do mestre.
 
@@ -289,3 +289,11 @@ Antes de sair, Brennor pode recuperar as ferramentas de Haldor no objetivo secun
 ### Haldor — continuidade visual
 
 **DEFINIDO por Bruno Marlony.** Preservar a identidade da V03 nas duas fases, com cabelo curto, têmporas grisalhas, barba quadrada e óculos de bronze na testa. Na aldeia, usar a roupa da V01, com camisa clara de mangas arregaçadas e avental de couro avermelhado com remendos. Ao integrar a resistência, Haldor passa a usar roupa mais especializada, com a V03 como referência.
+
+## Era contemporânea — A reação do Império
+
+**DEFINIDO por Bruno Marlony.** Desde o início do Apocalipse, apesar da devastação, o imperador contemporâneo resiste à invasão, reagrupa suas forças e reúne um exército para enfrentar os demônios. Essa mobilização já está em curso enquanto Gareth organiza os sobreviventes das aldeias.
+
+A resistência local se torna uma força organizada. Antes da primeira batalha contra um chefe, Brennor e a resistência de Gareth se juntam ao exército imperial. Ao lado de soldados experientes, cavaleiros e aventureiros, participam de operações para libertar aldeias ocupadas. A humanidade sofre grandes perdas, mas consegue vitórias locais e recupera parte do território enquanto a guerra continua em outras frentes.
+
+A batalha contra o primeiro chefe corresponde ao segundo encontro com Malphas. O encontro na aldeia continua anterior à formação da resistência. Preservar a derrota de Brennor, o sacrifício de Gareth e a viagem temporal.
