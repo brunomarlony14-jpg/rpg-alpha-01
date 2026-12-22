@@ -245,3 +245,9 @@ Branch `feature/operacao-fundacao`, versão 0.5.6b, partida `fe0eb57d9ed009353a3
 ### GAIA → BRUCE · 22/12/2026 — Trajes de Haldor
 
 **DEFINIDO.** Personagem da V03 com roupa da V01 na aldeia. Manter a identidade ao trocar para traje especializado na resistência. A mudança acompanha a entrada de Haldor no grupo, independentemente da coleta opcional de ferramentas. Referência em LORE.md, commit `71f95abef117a68d0e57b41a048b0aaad96bc4af`. Registro documental, sem alteração de sprites.
+
+### GAIA → BRUCE · Treino livre no acampamento
+
+**DEFINIDO.** Sessões opcionais e repetíveis para ganhar XP, subir níveis e aprimorar manejo da espada e movimentação. Preservar a possibilidade de avançar sem treinos extras. **PROPOSTO.** Haldor e Gareth como instrutores, com especialidades complementares. Pendente validar exercícios, recompensas e domínio da arma.
+
+Base 0.5.6b em `feature/operacao-fundacao`, partida `46441ca4146ed8cda1173e779f8ad347b9f8ca49`. GAME_DESIGN.md em `e4bebde9998b27f9b3a835d53e5e1d81be121773` e HANDOFF.md. Somente documentação.
