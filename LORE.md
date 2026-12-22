@@ -56,3 +56,9 @@ Divisão em seis atos, títulos de arcos, sistema de influência, categorias de 
 **SUBSTITUÍDAS** as leituras da proposta anterior que ligavam diretamente o luto à chegada ao passado ou reservavam a estreia de Malphas para depois do retorno. A causa da ida está definida. Continuam pendentes o mecanismo de retorno, as regras temporais e os finais. O conflito entre luz e trevas, por si só, não resolve as regras do Evento Nexus.
 
 A divisão revisada em atos e capítulos está em [HANDOFF.md](HANDOFF.md) como proposta de trabalho.
+
+### A pequena resistência do presente — 21/12/2026
+
+**DEFINIDO por Bruno Marlony.** Após a morte da irmã, o protagonista fica desorientado e deseja vingança. A raiva o leva a ingressar em uma pequena resistência antes do primeiro confronto com Malphas.
+
+**APROVADO pelo diretor.** O grupo reúne sobreviventes de diferentes aldeias. Quem o lidera é o mesmo guarda que salvou o protagonista durante a invasão.
