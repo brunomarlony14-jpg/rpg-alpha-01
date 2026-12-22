@@ -183,3 +183,9 @@ Base documental 0.5.6b em `feature/operacao-fundacao`, partida `e87a4b4cec29aac1
 **PROPOSTO separadamente** — lembranças de Vittoria ao explorar novas regiões. A recuperação do cachecol e o apelido Vivi continuam pendentes.
 
 Próxima etapa — apresentar a abertura da invasão no quarto dia. Base 0.5.6b em `feature/operacao-fundacao`, partida `1fef507c36f9254be33a974d5dd7d2d466cdf6da`. Apenas LORE.md e HANDOFF.md, sem implementação.
+
+### GAIA → BRUCE · 22/12/2026 — Reencontro no quarto dia
+
+**APROVADO** — Brennor encontra Vittoria viva. Os irmãos fogem juntos antes de ela se lembrar do presente e decidir voltar para casa. Registro em LORE.md no commit `760c58b7ec20ca8bb93a3536f80363f2f2d6d965`. Próximo trecho para avaliação — encenação da separação. Permanecem abertas as circunstâncias da recuperação do cachecol e a sequência da escolha e do resgate por Gareth.
+
+Base documental 0.5.6b em `feature/operacao-fundacao`, partida `692e9bc6a211ca26ae7a22c0ef025c157c45725b`. Apenas LORE.md e HANDOFF.md, sem implementação.
