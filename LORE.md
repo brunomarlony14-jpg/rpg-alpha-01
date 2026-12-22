@@ -179,7 +179,7 @@ O jogador vê Vittoria trabalhando nos últimos detalhes do cachecol amarelo à 
 
 **DEFINIDO por Bruno Marlony.** A aldeia fica ao lado do castelo de Malphas. Vittoria recupera o cachecol amarelo. Um soldado demoníaco a ataca e mata quando ela volta com o presente. Depois de perdê-la, Brennor vê Malphas e o Rei Demônio em sua forma base. Gareth percebe a força dos dois e permanece escondido.
 
-- **Atacar.** Malphas considera o jovem inferior. Com uma única magia, arremessa Brennor para longe e o deixa à beira da morte. O golpe faz Brennor perder permanentemente a visão de um dos olhos. Comenta a fragilidade dos humanos. Os dois partem da aldeia e só então Gareth socorre Brennor.
+- **Atacar.** Malphas considera o jovem inferior. Com uma única magia, arremessa Brennor para longe e o deixa à beira da morte. O golpe faz Brennor perder permanentemente a visão de um dos olhos. Nessa rota, Brennor mantém o olho afetado fechado, com uma cicatriz visível sobre a pálpebra. Malphas comenta a fragilidade dos humanos. Os dois partem da aldeia e só então Gareth socorre Brennor.
 - **Fugir.** A opção está definida. O percurso, as consequências e a forma como Gareth ajuda Brennor nessa rota permanecem em aberto.
 
 **PROPOSTO.** A culpa de Gareth por ter ficado escondido pode contribuir para sua decisão de se sacrificar no segundo encontro. A relação dessa culpa com a rota de fuga requer desenvolvimento.
