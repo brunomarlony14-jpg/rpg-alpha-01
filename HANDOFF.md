@@ -268,4 +268,12 @@ Base 0.5.6b em `feature/operacao-fundacao`, partida `25155e53a55aad84b28591cb85a
 
 **DEFINIDO.** O imperador luta pessoalmente. Salvar um percentual de aldeias permite que Brennor seja reconhecido e possa conversar com ele diante de soldados. O imperador admite ter tolerado corrupção da nobreza e atos questionáveis da Igreja pelo que entendia como bem maior. Independentemente da conversa, enfrenta sozinho dois generais e morre protegendo a fuga da família e dos soldados.
 
-**PENDENTE.** Validar a cena, definir o limiar e a contagem de aldeias, identificar os generais e situar o sacrifício sem conflitar com os três encontros de Malphas. Base 0.5.6b em `feature/operacao-fundacao`, partida `1f739577c85354abc0dca15cc4bb3a9fdd7fb69b`. LORE.md em `6cee04679541d57765cc6df64e539b64e9feae1e`, GAME_DESIGN.md em `9f6e72334a6e5c111b44a546b9b9fa85ee0fe7e7` e HANDOFF.md. Registro documental, sem implementação.
+Ver atualização de aprovação abaixo. Base 0.5.6b em `feature/operacao-fundacao`, partida `1f739577c85354abc0dca15cc4bb3a9fdd7fb69b`. LORE.md em `6cee04679541d57765cc6df64e539b64e9feae1e`, GAME_DESIGN.md em `9f6e72334a6e5c111b44a546b9b9fa85ee0fe7e7` e HANDOFF.md. Registro documental, sem implementação.
+
+### GAIA → BRUCE · 22/12/2026 — Arco imperial aprovado
+
+**APROVADO.** Reconhecimento aos 25%, 50%, 75% e 100%. Aos 75%, conversa opcional com três respostas. Independentemente da conversa, o jogador controla o imperador sozinho contra Lucina e Varkhan. A missão é bem-sucedida quando o último soldado chega à segurança. O imperador morre após garantir a fuga.
+
+**PENDENTE.** Situar o sacrifício em relação à viagem temporal, preservar os três encontros com Malphas e os confrontos posteriores de Brennor com os generais. Detalhar contagem das aldeias, janela da conversa e novas tentativas.
+
+Base 0.5.6b em `feature/operacao-fundacao`, partida `ffa598954b84e5689a1e3e50858c19f039b8eace`. LORE.md em `2d8c0a8f0009a9dafb4d28a72da943f314c537ba`, GAME_DESIGN.md em `8b4738b53c4de7812778e8fdc490b7df412d28b6` e HANDOFF.md. Aprovação narrativa e de design, sem implementação.
