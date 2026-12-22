@@ -84,7 +84,7 @@ A numeração organiza a experiência do jogador. O momento das revelações e a
 
 **Objetivo** — consolidar as definições de Bruno Marlony e retomar o arco inicial no presente. A ordem de aguardar da entrega anterior foi atendida e sucedida pela autorização de desenvolvimento direcionado.
 
-**DEFINIDO** — invasão e morte da irmã → missões, exploração e evolução no presente → primeiro confronto com Malphas, ainda em desvantagem → descoberta das trevas → conflito entre luz e trevas → viagem de 1.000 anos ao passado → treinamento prolongado e amadurecimento → retorno ao presente → novo confronto com Malphas → Lucina → Varkhan → Rei Demônio Supremo.
+**DEFINIDO** — invasão e morte da irmã → missões, exploração e evolução no presente → derrota diante de Malphas → sacrifício do mestre e herança da espada → descoberta das trevas → conflito entre luz e trevas → viagem de 1.000 anos ao passado → treinamento prolongado e amadurecimento → retorno ao presente → novo confronto com Malphas → Lucina → Varkhan → Rei Demônio Supremo.
 
 **DEFINIDO** — magia inata rudimentar desde o início. Priorizar armas, técnicas físicas, força, velocidade, resistência, equipamentos, poções e manifestações básicas. Concentrar a aprendizagem elemental complexa no passado. Onda de choque, aceleração do golpe e relâmpago em área são exemplos de escala, sem árvore aprovada.
 
@@ -106,7 +106,7 @@ O antigo primeiro ato foi condensado em 01–03. O novo segundo ato ocupa 04–0
 ### Pendências e próxima etapa
 
 - GAIA-001 parcialmente resolvida. Causa, ocasião e destino da ida definidos. Permanecem em aberto o retorno e as regras temporais. GAIA-011 parcialmente resolvida. Luz e trevas coexistem, com descoberta das trevas durante a luta. Afinidades elementais específicas e técnicas seguem abertas.
-- Preservar as demais pendências da Entrega 01, inclusive o paradoxo da aldeia, a profecia, o Nexus e os finais. Não deduzir vitória ou derrota no primeiro encontro, origem das trevas, resultado da escolha ou papel de Malphas na criação dos poderes.
+- Preservar as demais pendências da Entrega 01, inclusive o paradoxo da aldeia, a profecia, o Nexus e os finais. Resultado do primeiro encontro atualizado abaixo. Não deduzir origem das trevas, resultado da escolha ou papel de Malphas na criação dos poderes.
 - Próxima etapa autorizada — detalhar o arco inicial no presente, especialmente a primeira missão após o resgate, o percurso até Malphas e a passagem do combate à viagem. Submeter novos acontecimentos ao diretor antes de incorporá-los ao cânone.
 
 ### Rastreabilidade
@@ -124,7 +124,7 @@ Branch `feature/operacao-fundacao` · base `f90d77f458938c7137d7aeae6595aed4a091
 | Antes da invasão | Conhecer a irmã no contexto da aldeia e reconhecer o píer como lugar importante para ela. | Preservar o segredo da estátua. |
 | Primeira missão após o resgate | Proposta de objetivo local — verificar se o caminho entre a aldeia e o lago continua transitável. Reutilizar o percurso conhecido para mostrar o que mudou e permitir resolver obstáculos com arma e recursos básicos. | A rota, os obstáculos e a motivação ainda precisam de aprovação. Não exigir uma magia específica. |
 | Exploração até Malphas | Aumentar gradualmente a exigência de preparação, escolha de equipamento e uso de poções. | Definir territórios e motivo concreto para procurar Malphas antes de escrever diálogos. |
-| Primeiro encontro | Permitir que o jogador aplique as técnicas aprendidas antes da descoberta das trevas. Distinguir a manifestação das trevas do conflito com a luz que causa a viagem. | Não fixar derrota obrigatória, limiar de vida, poder desbloqueável ou domínio elemental antecipado. |
+| Primeiro encontro | Permitir que o jogador aplique as técnicas aprendidas antes da descoberta das trevas. Distinguir a manifestação das trevas do conflito com a luz que causa a viagem. | Derrota narrativa aprovada. Não fixar limiar de vida, poder desbloqueável ou domínio elemental antecipado. |
 
 ### GAIA → BRUCE · 21/12/2026 — Resistência da era atual
 
@@ -139,3 +139,11 @@ Base documental 0.5.6b em `feature/operacao-fundacao`, partida `c91385c780a385a7
 Base documental 0.5.6b em `feature/operacao-fundacao`, partida `802297d0e7161765923d03a8a1eb7d8d0bb47311`. Atualizados GAME_DESIGN.md, LORE.md e HANDOFF.md.
 
 **APROVADO** — Roubo será uma das principais magias utilitárias para explorar e abrir baús complexos. Preservar o ensino na caverna e a transmissão deliberada ao ancestral mil anos antes. Próximo ponto para avaliação — definir o primeiro baú acessível após a aula e o que ficará para uma visita posterior. Categorias, níveis, requisitos e interação entre eras continuam como propostas. Registro documental, sem implementação.
+
+### GAIA → BRUCE · 21/12/2026 — Sacrifício do mestre
+
+Base 0.5.6b da branch `feature/operacao-fundacao`, partida `4a220c1549456fb952e1365573ca8b3e24c0b396`. Arquivos alterados — LORE.md (`4fe7686441436ca27108a1c450246ed4c49a4854`) e HANDOFF.md.
+
+**APROVADO.** Malphas vence a primeira luta. O guarda salva o discípulo pela segunda vez, entrega a espada e morre. A perda desperta as trevas. O choque com a luz envia o jovem e a espada mil anos ao passado. Ele preserva a versão herdada e compra a versão nova para o ancestral do mestre, iniciando a transmissão familiar da relíquia.
+
+**SUBSTITUÍDA** a pendência sobre o resultado da primeira luta. Próximo passo proposto — planejar como encenar a derrota sem confundi-la com uma morte comum do jogador. Diálogos, transição jogável, inventário e eventual uso da espada na revanche aguardam validação. Nenhuma alteração funcional.
