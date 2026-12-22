@@ -73,7 +73,7 @@ A numeração organiza a experiência do jogador. O momento das revelações e a
 ### PENDENTE — índice da entrega 01
 
 - GAIA-001 a 007 — viagem temporal, paradoxo da aldeia e estátua, alteração do passado, relação entre soberanos demoníacos, profecia, Nexus e desfecho. Preservar como referência a rota NG+ sem armas em que o protagonista se torna Rei Demônio e provoca a invasão inicial. Conferir a aplicação dos 50% e as regras antes de definir finais.
-- GAIA-009 a 015 — nomes dos imperadores, magia do fundador e do protagonista, destino do anão, morte do elfo, lideranças religiosas e relação dos mestres com o guerreiro lendário.
+- GAIA-009 a 015 — nome do imperador contemporâneo, magia do fundador e do protagonista, destino do anão, morte do elfo, lideranças religiosas e relação dos mestres com o guerreiro lendário.
 - GAIA-016 a 022 — nomes territoriais, duração da permanência no passado, idade após o salto temporal, sucessão imperial, revelação da fraude, condições de preservação dos povos e vínculo narrativo entre Campanha e Torre.
 
 **Próximo passo de BRUCE** — aguardar a orientação de Bruno. Se ele escolher o Ato I, retomar pela vida dos irmãos e esclarecer a sequência da escolha, do resgate e da viagem antes de fechar o roteiro. Não presumir aprovação dos seis atos.
@@ -283,3 +283,19 @@ Base 0.5.6b em `feature/operacao-fundacao`, partida `ffa598954b84e5689a1e3e50858
 **DEFINIDO.** O jovem ambiciona uma vida melhor para a irmã. Com a morte dela, abandona esse projeto e entra na resistência movido pela raiva. Sua ascensão decorre de suas ações. Ao escrever as cenas, deixar que o jogador perceba essa transformação pelas escolhas do personagem. A fala sobre conquistar o mundo era uma sugestão e não integra o cânone.
 
 Base 0.5.6b em `feature/operacao-fundacao`, partida `c99fedce57307eedcf7720a1ca3a22bebf9ce2d2`. LORE.md em `0b723d25b92970e27a62c5e88c30bd1044822982` e HANDOFF.md. Apenas documentação.
+
+### GAIA → BRUCE · 22/12/2026 — Raizen e revisão do Dia 01
+
+**APROVADO.** Raizen — O Primeiro Imperador. GAIA-009 parcialmente resolvida. Nome do imperador contemporâneo ainda pendente. LORE.md em `10513e8ac1021c991e9d49e95717f6396be2c660`.
+
+**Capítulo 01 — Um dia comum.** Roteiro preliminar recuperado da conversa, pendente de consolidação cena a cena. O bloco de três dias antes da invasão está definido.
+
+1. Vittoria acorda Brennor com um travesseiro. O jogador assume o controle.
+2. Exploração da casa, retrato dos pais, baú, espada simples e pista da lã amarela.
+3. Missão proposta “Antes do anoitecer” — visitar Haldor, conhecer a praça e os moradores, buscar suprimentos na floresta e encontrar Vittoria no lago.
+4. Interação com a placa do Guerreiro Esquecido na praça. Preservar o segredo da identidade.
+5. Pôr do sol no píer. Os irmãos falam da ausência dos pais. Reservar a promessa de conhecer o mundo para o Dia 03.
+
+**PENDENTE.** Fechar diálogos, objetivos obrigatórios e opcionais, suprimentos, condições de conclusão e transição para o despertar com Kiara no Dia 02. Não antecipar a aula de Gareth do Dia 02 nem usar coelhos como alvos. Inspeção estática de interface/menu.js em main 03f5b38 e develop a8e48f1 (0.5.6c) — campanha indisponível no menu oficial. Sem teste de execução.
+
+Base documental 0.5.6b em `feature/operacao-fundacao`. Apenas LORE.md e HANDOFF.md.
