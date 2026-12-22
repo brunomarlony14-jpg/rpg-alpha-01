@@ -52,6 +52,22 @@ O jogador acompanha visualmente a evolução do acampamento conforme resgata sob
 
 ## Reconquista · Encontro com o imperador contemporâneo
 
-**DEFINIDO.** Antes da morte do imperador, atingir o percentual exigido de aldeias salvas por Brennor libera a oportunidade de encontrá-lo no campo de batalha. O reconhecimento decorre da atuação em defesa da humanidade. O encontro é opcional. Abaixo do limiar ou sem realizar a conversa, a história prossegue e o imperador ainda se sacrifica para proteger a família e os soldados.
+**DEFINIDO.** Antes da morte do imperador, atingir 75% de aldeias salvas por Brennor libera a oportunidade de encontrá-lo no campo de batalha. O reconhecimento decorre da atuação em defesa da humanidade. O encontro é opcional. Abaixo do limiar ou sem realizar a conversa, a história prossegue e o imperador ainda se sacrifica para proteger a família e os soldados.
 
-**PENDENTE.** Percentual, conjunto de aldeias considerado no cálculo, critério de salvamento, tratamento de reocupações e janela de acesso à conversa. Nenhum valor numérico aprovado.
+
+**APROVADO em 22/12/2026.** Marcos de reconhecimento por aldeias libertadas.
+
+| Percentual alcançado | Reconhecimento |
+| --- | --- |
+| 25% | Soldados |
+| 50% | Comandantes |
+| 75% | Acesso à conversa opcional O preço de governar |
+| 100% | Reconhecimento máximo pela campanha |
+
+As três respostas da conversa convergem para a reflexão registrada em LORE.md. A última batalha é jogável em todas as rotas, inclusive abaixo de 75% ou se o jogador dispensar a conversa.
+
+### A última batalha do imperador
+
+O jogador controla temporariamente o imperador sozinho contra Lucina e Varkhan. Objetivo — resistir até que a família, os sobreviventes e os soldados escapem. A passagem do último soldado pelo ponto de segurança confirma o sucesso. A morte do imperador após a retirada é o desfecho da missão vitoriosa. Vencer não exige derrotar os generais.
+
+**PENDENTE.** Conjunto de aldeias elegíveis, critério de libertação, tratamento de reocupações, janela da conversa e regras de nova tentativa em caso de falha antes da retirada.
