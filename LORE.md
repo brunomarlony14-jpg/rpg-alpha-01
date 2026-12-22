@@ -436,3 +436,9 @@ O jogador assume o controle do imperador e enfrenta Lucina e Varkhan simultaneam
 Brennor descreve a região natal a Raizen por referências que o amigo pode reconhecer na era ancestral, sem recorrer ao nome do reino humano contemporâneo. Uma lembrança de Vittoria influencia Raizen na escolha do nome da aldeia. A nomenclatura deve considerar os povos e reinos vizinhos.
 
 **PROPOSTO.** Usar o lago ligado a Vittoria como marco para localizar a região próxima à fronteira entre anões e demônios. **PENDENTE.** Delimitar os territórios e escolher os nomes do continente, do lago e da aldeia. Aurendale foi descartado.
+
+### Dragões e tradição oral
+
+**DEFINIDO por Bruno Marlony.** Muitas lendas sobre dragões circulam pelo continente, mas poucos são avistados. A raridade dos encontros não determina quantos dragões existem.
+
+**PROPOSTO pelo diretor.** Brennor poderá enfrentar um dragão zumbi durante a campanha. A época, o local, a origem da criatura e a importância do combate para a progressão permanecem em aberto.
