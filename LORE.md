@@ -306,4 +306,62 @@ A batalha contra o primeiro chefe corresponde ao segundo encontro com Malphas. O
 
 **Sacrifício.** Mais tarde, o imperador enfrenta sozinho dois generais demoníacos. Permanece em combate para dar tempo à família e aos soldados de escapar. Morre por ter escolhido proteger a retirada. O acontecimento independe do encontro opcional.
 
-**PENDENTE.** Identidade dos generais, posição exata da batalha em relação à viagem temporal, texto do diálogo e circunstâncias específicas das concessões políticas.
+
+#### O preço de governar — encontro opcional aos 75%
+
+**APROVADO por Bruno Marlony em 22/12/2026.** Após uma batalha, Brennor é convocado. Entre os feridos, o imperador observa os soldados que retornam. Sua armadura está danificada e a espada, fincada no chão.
+
+> **Imperador** — Então você é Brennor.  
+> **Brennor** — Sim, Vossa Majestade.  
+> **Imperador** — Tenho ouvido seu nome com frequência. Dizem que algumas aldeias ainda existem graças a você.  
+> **Brennor** — Fiz apenas o que estava ao meu alcance.  
+> **Imperador** — Gostaria que mais homens neste Império pensassem assim.
+
+O imperador observa os estandartes destruídos.
+
+> **Imperador** — Diga-me, garoto… o que pensa de mim?
+
+Brennor hesita.
+
+> **Imperador** — Pode falar. Hoje já perdi homens demais para desperdiçar outro por dizer a verdade.
+
+O jogador escolhe uma resposta.
+
+- Um grande imperador.
+- Um conquistador ambicioso.
+- Um homem que abandonou seu povo.
+
+As três respostas conduzem à mesma reflexão.
+
+> **Imperador** — Sempre soube que havia corrupção neste Império.  
+> **Imperador** — Conheço nobres que enriqueceram enquanto famílias inteiras passavam fome. Conheço homens da Igreja que cometeram atrocidades em nome da própria fé.  
+> **Imperador** — E, ainda assim, permiti que muitos deles permanecessem onde estavam.  
+> **Brennor** — Por quê?  
+> **Imperador** — Porque alguns desses nobres sustentavam meus exércitos. Porque a Igreja mantinha unidos povos que jamais aceitariam dividir a mesma mesa.  
+> **Imperador** — Passei anos tentando decidir quais injustiças poderia tolerar para impedir outras ainda maiores.
+
+Ele olha para os soldados feridos.
+
+> **Imperador** — Aos poucos, fui me acostumando a chamar isso de bem maior.  
+> **Imperador** — E hoje me pergunto quantas vezes usei essas palavras apenas para conseguir dormir.
+
+Após alguns instantes de silêncio, aproxima-se de Brennor.
+
+> **Imperador** — Continue salvando essas pessoas, garoto. Mesmo aquelas que jamais conhecerão seu nome.
+
+#### A última batalha do imperador
+
+**APROVADO.** Cercado pelas forças demoníacas, o imperador ordena a retirada de sua família, dos soldados e dos sobreviventes.
+
+> **Comandante** — Vossa Majestade, ainda podemos lutar!  
+> **Imperador** — Eu sei. Por isso preciso que estejam vivos amanhã.  
+> **Comandante** — Não podemos abandoná-lo!  
+> **Imperador** — Passei minha vida inteira dando ordens para que homens morressem por mim.
+
+O imperador desembainha a espada.
+
+> **Imperador** — Permita-me, ao menos uma vez, fazer o mesmo por eles.
+
+O jogador assume o controle do imperador e enfrenta Lucina e Varkhan simultaneamente. Quando o último soldado cruza o ponto de segurança, a retirada está concluída. A missão termina em vitória e o imperador sucumbe.
+
+**PENDENTE.** Posição exata da última batalha em relação à viagem temporal de Brennor.
