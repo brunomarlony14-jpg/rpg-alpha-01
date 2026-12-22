@@ -652,7 +652,7 @@ let hudAt=0, hudElapsed=0, fpsAt=0;
 function update(t,delta){
  if(t>=fpsAt){fpsAt=t+500;const el=document.getElementById('labFps');if(el)el.textContent='FPS '+Math.round(this.game.loop.actualFps);}
     if(readingOpen)return;
-    if(interactionButton){const hidden=!nearbyInteraction();if(interactionButton.hidden!==hidden)interactionButton.hidden=hidden;const o=nearbyInteraction();if(o){const label=o.label||(o.destination?(labRegion==='house'?'Sair da casa':'Entrar na casa'):'Interagir · Ler placa');if(interactionButton.textContent!==label)interactionButton.textContent=label;}}
+    if(interactionButton){const o=nearbyInteraction();const hidden=!o;if(interactionButton.hidden!==hidden)interactionButton.hidden=hidden;if(o){const label=o.label||(o.destination?(labRegion==='house'?'Sair da casa':'Entrar na casa'):'Interagir · Ler placa');if(interactionButton.textContent!==label)interactionButton.textContent=label;}}
     if(dead||finished||document.getElementById("towerStart"))return;
     let dt=Math.min(delta,100)/1000;
     let x=vec.x,y=vec.y;
