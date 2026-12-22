@@ -153,3 +153,9 @@ Base 0.5.6b da branch `feature/operacao-fundacao`, partida `4a220c1549456fb952e1
 **DEFINIDO por Bruno Marlony.** Gareth é o guarda da era atual, líder da pequena resistência e mestre do protagonista. O nome do ancestral continua em aberto. Registro em LORE.md no commit `40ab7089804d2cd16b355171f0d39962653f0206` da branch `feature/operacao-fundacao`.
 
 **APROVADO por Bruno Marlony.** Título oficial de Gareth — **O Guardião do Legado**. Registro em LORE.md no commit `cb7568bf8fb045b945674af727320b6cfce07f0e`.
+
+### GAIA → BRUCE · A irmã e o cachecol amarelo
+
+**DEFINIDO por Bruno Marlony.** O amarelo é a cor favorita da irmã. Usar laço amarelo em lugar do vermelho. Durante a invasão, ela volta para casa para tentar buscar o cachecol amarelo que vinha fazendo à mão havia algum tempo para o irmão. Essa volta leva à sua morte. Registro em LORE.md no commit `f1f452efb27c7f52e6498f7d23ad8a0dac606db9`.
+
+**PENDENTE.** Se ela alcança o presente, o estado da peça e como o irmão descobre o motivo da volta continuam em aberto.
