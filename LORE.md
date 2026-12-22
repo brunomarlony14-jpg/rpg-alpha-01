@@ -297,3 +297,13 @@ Antes de sair, Brennor pode recuperar as ferramentas de Haldor no objetivo secun
 A resistência local se torna uma força organizada. Antes da primeira batalha contra um chefe, Brennor e a resistência de Gareth se juntam ao exército imperial. Ao lado de soldados experientes, cavaleiros e aventureiros, participam de operações para libertar aldeias ocupadas. A humanidade sofre grandes perdas, mas consegue vitórias locais e recupera parte do território enquanto a guerra continua em outras frentes.
 
 A batalha contra o primeiro chefe corresponde ao segundo encontro com Malphas. O encontro na aldeia continua anterior à formação da resistência. Preservar a derrota de Brennor, o sacrifício de Gareth e a viagem temporal.
+
+### O imperador contemporâneo no campo de batalha
+
+**DEFINIDO por Bruno Marlony.** O imperador contemporâneo participa pessoalmente dos combates. Durante a reconquista, Brennor pode se destacar por salvar aldeias e ter a oportunidade de conhecê-lo antes de sua morte.
+
+**Encontro opcional.** Em meio à guerra, diante dos soldados que o cercam, o imperador reconhece o esforço de Brennor em defesa da humanidade. Admite que conhecia a corrupção de muitos nobres e que a Igreja tomou decisões questionáveis. Explica que, como governante, julgou necessário tolerar essas condutas para garantir um bem maior. Essa é a justificativa do próprio imperador. A cena deixa ao jogador o julgamento de suas escolhas. Não há confirmação de participação na falsificação dos feitos do Guerreiro Esquecido.
+
+**Sacrifício.** Mais tarde, o imperador enfrenta sozinho dois generais demoníacos. Permanece em combate para dar tempo à família e aos soldados de escapar. Morre por ter escolhido proteger a retirada. O acontecimento independe do encontro opcional.
+
+**PENDENTE.** Identidade dos generais, posição exata da batalha em relação à viagem temporal, texto do diálogo e circunstâncias específicas das concessões políticas.
