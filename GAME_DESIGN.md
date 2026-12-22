@@ -71,3 +71,25 @@ As três respostas da conversa convergem para a reflexão registrada em LORE.md.
 O jogador controla temporariamente o imperador sozinho contra Lucina e Varkhan. Objetivo — resistir até que a família, os sobreviventes e os soldados escapem. A passagem do último soldado pelo ponto de segurança confirma o sucesso. A morte do imperador após a retirada é o desfecho da missão vitoriosa. Vencer não exige derrotar os generais.
 
 **PENDENTE.** Conjunto de aldeias elegíveis, critério de libertação, tratamento de reocupações, janela da conversa e regras de nova tentativa em caso de falha antes da retirada.
+
+## Campanha · Dia 01 — Residência dos irmãos
+
+**APROVADO.** Após o despertar, o jogador controla Brennor e recebe “Encontre Vittoria na cozinha”. Pode explorar livremente a residência. A abertura introduz movimentação, interação, diálogos, inventário, equipamentos e registro de missões.
+
+| Objeto | Interação |
+| --- | --- |
+| Cama | Descansar |
+| Baú | Acessar armazenamento |
+| Espada do pai | Equipar a primeira arma de treinamento |
+| Espelho | Observar aparência |
+| Retrato | Ver a família. Se Vittoria estiver próxima, incluir a troca de provocações |
+| Estante | Consultar livros |
+| Lareira | Examinar |
+| Novelo amarelo | Primeira inspeção com fala de Brennor. Segunda com reação de Vittoria |
+| Portas | Passar entre ambientes |
+
+### Antes do anoitecer
+
+Ao receber a lista no café da manhã, Brennor deve equipar a espada, visitar Haldor, comprar mantimentos, coletar ingredientes na floresta e encontrar Vittoria no píer. Preservar a distinção entre a espada inicial do pai, a espada simples entregue por Gareth antes de Ecos da aldeia e a relíquia herdada no sacrifício do mestre.
+
+**PENDENTE.** Detalhar itens, quantidades e condições de conclusão. Para implementação, prever a espada já equipada ao receber a lista e estabelecer quando Vittoria estará ao alcance do retrato e do novelo.
