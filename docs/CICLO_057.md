@@ -23,3 +23,9 @@ Pages não confirmado; vídeo Android não recebido; métricas e persistência p
 - CI 50953306164: sucesso no commit d757542; FPS e regressão visual Android pendentes.
 - Diretriz do diretor: família Coelho apenas conceitos visuais, sem produção para combate ou drops; proposta monstruosa descartada. Substitui integração de combate do coelho prevista neste ciclo.
 - Próxima etapa: comparar Android com 0.5.6c. Sem publicação oficial.
+
+## Operação Autonomia e retorno Android — 26/12/2026
+- Base candidata testada: 14e55872e7ace0f3c9e8fe0af0b09a375998a773, Codespace separado da origem oficial.
+- CI 50958314505: 18/18 testes Node.js, inicialização Arena e Laboratório no Chromium, pacote e upload bem-sucedidos.
+- Diretor relata funcionamento satisfatório no Android; exterior da Torre antes livre, agora avanço condicionado à eliminação de hordas. Diretor informa que a diferença não é um problema. Origem e escopo da mudança pendentes de verificação; não constitui aprovação de alteração estrutural nem bug confirmado.
+- Gravação recebida, sem análise de quadros ou FPS confirmada. Persistência, regressões completas e homologação final pendentes. Sem publicação oficial.
