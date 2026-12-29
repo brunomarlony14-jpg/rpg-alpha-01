@@ -36,3 +36,10 @@ Pages não confirmado; vídeo Android não recebido; métricas e persistência p
 - Automação de testes e pacotes concluída. Link permanente pendente; Codespace retornou 404. Não bloquear desenvolvimento.
 - Homologação final: FPS, persistência Android, regressões e confirmação Pages pendentes. Sem publicação oficial.
 - Retomar bestiário: inventariar sprites aprovados e preparar integração visual não combatente do Coelho Marrom, condicionada à disponibilidade dos recursos.
+
+
+## Decisão criativa — 29/12/2026
+- APROVADO pelo diretor: primeira região da Torre dedicada à Necromancia, cinco andares: 1 Lich I; 2 Death Knight; 3 Cavaleiro Espectral; 4 Cavaleiro Abissal; 5 Lich II.
+- SUBSTITUÍDO: Malphas como primeiro chefe da Torre. Generais do Apocalipse reservados para etapas avançadas; posições futuras ainda pendentes. Não altera por si só a narrativa da Campanha.
+- Meta de 31/12: Capítulo 01 e primeiro andar com Lich I. Priorizar esqueletos comum e soldado e recursos existentes; atributos e mecânicas detalhadas pendentes.
+- ATLAS: revisar limite anterior de quatro andares e compatibilidade dos saves, sem apagar progresso nem unificar Campanha e Torre. Preservar URLs. NOVA: recuperar e validar sprites essenciais; ARGUS: regressões e Android. Nenhuma implementação ou publicação oficial nesta alteração documental.
