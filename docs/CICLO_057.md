@@ -91,3 +91,8 @@ Pages não confirmado; vídeo Android não recebido; métricas e persistência p
 - Proposta de composição 45: exterior 15 selvagens + guardião soldado; salão 6 selvagens + 4 soldados; passagem 2 selvagens + 6 soldados; câmara 5 soldados; chefe Elite; reforços 2 selvagens + 3 soldados. Substitui Elites comuns no plano, implementação e balanceamento pendentes.
 - P1: diretor relata retorno pelo menu principal iniciando diretamente andar 01 sem seleção. Persistência real ainda não comprovada nem refutada. Priorizar menu que consulte save existente, permita repetir andar 01 e distinga desbloqueio de disponibilidade; não apagar saves nem liberar conteúdo inexistente.
 - Base verificada 13c7552d3d90bccdbde483fc234df19b69e358d7. Registro documental apenas, sem publicação oficial.
+
+### Balanceamento entre famílias
+- DEFINIDO pelo diretor: aplicar hierarquia proporcional a cada família, sem equiparar atributos absolutos de categorias iguais entre espécies. Esqueleto comum deve ser naturalmente mais forte que Goblin Soldado no contexto indicado; HP 100 versus 115 ou 150 são exemplos, não valores fixados.
+- Diretor delega balanceamento técnico a BRUCE. Modelo técnico: base por família, progressão hierárquica, especialização individual e modificadores de encontro separados. Preservar superioridade intrafamiliar definida e diferenças naturais entre famílias. Centralizar dados, evitar duplicação e validar dificuldade, tempo de combate, IA e desempenho antes de homologação.
+- Implementação e valores finais pendentes de testes. Base documental 778917869385e9e1697fdc52554748297556dd56; sem publicação oficial.
