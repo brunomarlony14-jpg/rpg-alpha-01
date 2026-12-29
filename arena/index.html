@@ -284,7 +284,7 @@ function updateTowerInterior(t){
           const phase=bossSummons++;const kind=['wild','soldier','elite'][phase];
           spawnBossRoomMob(t,kind,400,430);if(phase<2)spawnBossRoomMob(t,kind,800,430);
         }
-        if(bossMob.hp<=0&&!mobs.some(m=>m.hp>0)){bossStage=3;bossSaved=towerSave.completeFloor(1);}
+        if(bossMob.hp<=0&&!mobs.some(m=>m.hp>0)){bossStage=3;bossSaved=towerSave.completeFloor(1);showTowerVictory(t);}
       }
     }
     togglePortal('bossSouth',inspection||bossStage===3);
@@ -475,6 +475,17 @@ let towerDamageUntil=0;
 const stats={start:null,damage:0,hits:0,normal:0,special:0,ultimate:0,dodge:0};
 function beginStats(){stats.start=scene.time.now;}
 function takeDamage(amount){const actual=Math.min(hp,amount);hp-=actual;if(actual>0){stats.damage+=actual;stats.hits++;}}
+function showTowerVictory(t){
+ const camera=scene.cameras.main,cx=camera.width/2,cy=camera.height/2;
+ const width=Math.min(460,camera.width-32),seconds=Math.max(0,Math.floor((t-(stats.start??t))/1000));
+ const objects=[];
+ const panel=scene.add.rectangle(cx,cy,width,310,0x19151e,.98).setStrokeStyle(2,0xb49860).setDepth(30).setScrollFactor(0).setInteractive();objects.push(panel);
+ const lines=[['ANDAR 01 CONCLUÍDO',25,'#e7c780'],['Goblin de Elite derrotado',18,'#e7c780'],['Abates: '+kills+'  |  Nível: '+level,18,'#ffffff'],['Tempo: '+Math.floor(seconds/60)+'m '+seconds%60+'s  |  Vida: '+hp+'/100',16,'#ffffff'],[bossSaved?'Segundo andar desbloqueado':'Falha ao salvar o progresso',16,bossSaved?'#91c6a0':'#ff8888']];
+ lines.forEach(([label,size,color],i)=>objects.push(text(scene,cx,cy-110+i*40,label,size,color).setOrigin(.5).setDepth(31).setScrollFactor(0)));
+ const close=text(scene,cx,cy+116,'CONTINUAR',22,'#e7c780').setOrigin(.5).setDepth(31).setScrollFactor(0).setInteractive();objects.push(close);
+ const previous=finished;finished=true;if(towerDoorButton)towerDoorButton.hidden=true;
+ close.on('pointerdown',()=>{objects.forEach(o=>o.destroy());finished=previous;});
+}
 function showResults(win,t){
  const seconds=Math.max(0,Math.floor((t-(stats.start??t))/1000));
  scene.add.rectangle(480,285,510,410,0x100d18,.96).setDepth(10).setScrollFactor(explore?0:1);
