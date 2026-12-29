@@ -68,3 +68,8 @@ Pages não confirmado; vídeo Android não recebido; métricas e persistência p
 - Exterior e guardião soldado precedem três seções internas distintas: 01 recepção (selvagens e soldados); 02 salão interior (soldados e elites); 03 câmara do chefe (elite fortalecido e reforços invocados durante o combate).
 - APROVADO como balanceamento inicial: invocações únicas ao atingir 75% HP (2 selvagens), 50% (2 soldados), 25% (1 elite comum). Sem geração infinita. Substitui proposta de horda prévia na câmara do chefe.
 - Vitória e desbloqueio persistente do segundo andar. Implementação das seções e invocações, critérios de vitória com reforços vivos e testes pendentes. Guardião já alterado no código em 7f5c3d0, ainda não homologado.
+
+
+## Correção do diretor — terceira horda
+- DEFINIDO: preservar três seções internas. A terceira horda ocorre na própria câmara do chefe, antes do confronto final. Somente após eliminar essa horda começa o combate contra o Elite fortalecido, que invoca reforços adicionais durante a luta. Substitui explicitamente a exclusão da horda prévia registrada na seção anterior.
+- Preservar composição da terceira horda (soldados e elites) e gatilhos de invocação aprovados. Distribuição detalhada das duas primeiras seções internas ainda requer confirmação; não presumir uma horda adicional obrigatória. Implementação e testes pendentes.
