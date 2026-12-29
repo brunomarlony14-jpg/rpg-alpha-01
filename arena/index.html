@@ -185,8 +185,8 @@ function makeInterior(s,region){
  g.lineStyle(3,0x8c6842,.85).strokeRect(500,190,200,780);
  for(let y=230;y<970;y+=110){g.lineStyle(2,0x94724a,.65).strokePoints([{x:600,y:y-20},{x:620,y},{x:600,y:y+20},{x:580,y}],true);}
  const blocks=[];
- if(region==='hall'){
-   towerPortal(s,600,200,'hallNorth');towerPortal(s,600,1100,'hallSouth',174,135);
+ if(region==='hall'||region==='passage'){
+   towerPortal(s,600,200,region+'North');towerPortal(s,600,1100,region+'South',174,135);
    for(const x of [270,930])for(const y of [310,540,770]){
      towerDecor(s,'pillar',x,y,68,130);towerDecor(s,'brazier',x+(x<600?100:-100),y+30,35,88);blocks.push({x,y:y-10,r:26});
    }
@@ -224,7 +224,7 @@ function enterTowerRegion(region,from,t){
  towerRegion=region;
  if(region!=='exterior')makeInterior(scene,region);
  const next=towerSceneObjects[region];next.objects.forEach(o=>o.setVisible(true));rocks=next.rocks;
- const y=region==='exterior'?240:from==='boss'?260:910;
+ const y=region==='exterior'?240:(from==='boss'||from==='passage'&&region==='hall')?260:910;
  p.setPosition(region==='exterior'?gateX():600,y);p.setDepth(3);
  vec={x:0,y:0};joy=null;knob.setPosition(joyX,joyY);
  actionUntil=0;dodgeUntil=0;hurtUntil=0;p.setAlpha(1);
@@ -239,10 +239,11 @@ function updateTowerDoor(t){
  const near=(x,y)=>Math.abs(p.x-x)<92&&Math.abs(p.y-y)<95;
  if(towerRegion==='exterior'&&near(gateX(),200)){locked=!exteriorCleared&&!inspection;label=locked?'Portão fechado · elimine os guardiões':'Entrar no primeiro salão';action=()=>enterTowerRegion('hall','exterior',scene.time.now);}
  if(towerRegion==='hall'){
-   if(near(600,215)){locked=!hallCleared&&!inspection;label=locked?'Portão fechado · elimine as criaturas':'Entrar na câmara do chefe';action=()=>enterTowerRegion('boss','hall',scene.time.now);}
+   if(near(600,215)){locked=!hallCleared&&!inspection;label=locked?'Portão fechado · elimine as criaturas':'Entrar na segunda seção';action=()=>enterTowerRegion('passage','hall',scene.time.now);}
    else if(near(600,970)){locked=!hallCleared&&!inspection;label=locked?'Combate em andamento':'Voltar ao exterior';action=()=>enterTowerRegion('exterior','hall',scene.time.now);}
  }
- if(towerRegion==='boss'&&near(600,970)){locked=!inspection&&bossStage!==3;label=locked?'Combate em andamento':'Voltar ao primeiro salão';action=()=>enterTowerRegion('hall','boss',scene.time.now);}
+ if(towerRegion==='passage'){if(near(600,215)){label='Entrar na câmara do chefe';action=()=>enterTowerRegion('boss','passage',scene.time.now);}else if(near(600,970)){label='Voltar ao primeiro salão';action=()=>enterTowerRegion('hall','passage',scene.time.now);}}
+ if(towerRegion==='boss'&&near(600,970)){locked=!inspection&&bossStage!==3;label=locked?'Combate em andamento':'Voltar à segunda seção';action=()=>enterTowerRegion('passage','boss',scene.time.now);}
  doorAction=!locked&&t>=doorCooldown?action:null;towerDoorButton.hidden=!action;towerDoorButton.disabled=locked||t<doorCooldown;
  if(action&&towerDoorButton.textContent!==label)towerDoorButton.textContent=label;
  if(doorAction&&Phaser.Input.Keyboard.JustDown(keys.E))doorAction();
@@ -253,6 +254,9 @@ function updateTowerInterior(t){
    togglePortal('hallNorth',hallCleared||inspection);togglePortal('hallSouth',hallCleared||inspection);
    scene.msg.setText(inspection?'Inspeção do cenário':hallCleared?'Portão do chefe liberado':'Elimine as criaturas do salão');
    waveLabel.setText('Andar 01 · Primeiro salão'+(inspection?' · laboratório':' · '+(6-alive)+'/6 abates'));
+ }else if(towerRegion==='passage'){
+   togglePortal('passageNorth',true);togglePortal('passageSouth',true);
+   scene.msg.setText('Prepare-se para a terceira horda');waveLabel.setText('Andar 01 · Segunda seção');
  }else if(towerRegion==='boss'){
    if(!inspection&&hp>0&&!dead){
       if(bossStage===1&&!mobs.some(m=>m.hp>0)){bossStage=2;bossMob=spawnBossRoomMob(t,'elite',600,395,true);}
