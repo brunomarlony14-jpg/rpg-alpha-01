@@ -275,7 +275,9 @@ function updateTowerInterior(t){
    scene.msg.setText(inspection?'Inspeção do cenário':passageCleared?'Câmara do chefe liberada':'Elimine as criaturas da segunda seção');waveLabel.setText('Andar 01 · Segunda seção'+(inspection?'':' · '+(8-alive)+'/8 abates'));
  }else if(towerRegion==='boss'){
    if(!inspection&&hp>0&&!dead){
-      if(bossStage===1&&!mobs.some(m=>m.hp>0)){bossStage=2;bossMob=spawnBossRoomMob(t,'elite',600,395,true);}
+      if(bossStage===1&&!mobs.some(m=>m.hp>0)){bossStage=2;bossMob=spawnBossRoomMob(t,'elite',600,395,true);bossMob.ready=t+1600;
+        const intro=text(scene,600,315,'GOBLIN DE ELITE',30,'#ffe0a3').setOrigin(.5).setDepth(8);
+        scene.tweens.add({targets:intro,y:280,alpha:0,duration:1600,onComplete:()=>intro.destroy()});}
       if(bossStage===2&&bossMob){
         const thresholds=[.75,.5,.25];
         while(bossMob.hp>0&&bossSummons<3&&bossMob.hp/bossMob.max<=thresholds[bossSummons]){
@@ -529,6 +531,7 @@ function bossSeismic(m,t,r){
    const progress=clamp(1-(m.until-t)/1200,0,1);
    warning.fillStyle(0xff3322,.16).fillCircle(o.x,o.y,180).lineStyle(3,0xff6655,.95).strokeCircle(o.x,o.y,180);
    warning.lineStyle(3,0xffbb66,.95).strokeCircle(o.x,o.y,180*progress);
+   for(let i=0;i<8;i++){const a=i*Math.PI/4;warning.lineStyle(2,0xffa05a,.65).lineBetween(o.x+35*Math.cos(a),o.y+35*Math.sin(a),o.x+170*progress*Math.cos(a),o.y+170*progress*Math.sin(a));}
    if(t>=m.until){
      m.sprite.anims.resume();m.phase='recover';m.until=t+950;m.seismicReady=t+12000;
      if(r<=180&&t>=invUntil&&t>=towerDamageUntil){
