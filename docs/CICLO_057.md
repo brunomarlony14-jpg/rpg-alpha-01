@@ -50,3 +50,9 @@ Pages não confirmado; vídeo Android não recebido; métricas e persistência p
 - APROVADO: primeiro andar exclusivamente de goblins. Exterior: selvagens I/II; portão: guardião de elite; segunda horda: selvagens e soldados; terceira: soldados e elites; chefe: Goblin de Elite ampliado e fortalecido. Preservar bônus de guardião anteriormente aprovado; quantidades e atributos finais pendentes.
 - DEFINIDO: classificação dinâmica por encontro, reutilizando identidade e animações; chefes maiores, com vida, dano, defesa e resistência superiores apenas no encontro. Criaturas podem reaparecer como inimigos comuns em andares posteriores. Multiplicadores exatos propostos, não aprovados.
 - Meta 31/12: Capítulo 01 e primeiro andar com Goblin de Elite. Esqueletos e Lich deixam de ser dependências desse andar. Preservar saves, URLs e funcionalidades; sem publicação oficial. Registro documental, implementação e testes pendentes.
+
+
+## Aprovação da projeção de dez andares — 29/12/2026
+- APROVADO pelo diretor: 01 Goblin de Elite; 02 Esqueleto Soldado; 03 Rei Goblin; 04 Lich I; 05 Death Knight; 06 Cavaleiro Espectral; 07 Lich II; 08 Ogro Tribal; 09 Golem Vulcânico; 10 Cavaleiro Abissal. Substitui projeções anteriores conflitantes.
+- Progressão por ciclos, reaproveitamento de antigos chefes como inimigos regulares e modificadores exclusivos do encontro de chefe. Malphas, Lucina, Varkhan e Rei Demônio Supremo reservados para andares superiores, posições exatas pendentes.
+- Prioridade de 31/12 permanece Capítulo 01 e andar 01. Atributos numéricos, composição detalhada, implementação e testes pendentes. Referências ilustrativas não substituem artes oficiais da NOVA. Sem alteração de código ou publicação oficial.
