@@ -668,13 +668,21 @@ function update(t,delta){
      bladeUpdate(t);
     if(tower)towerUpdate(t,dt);if(explore){if(towerRegion==='exterior')exteriorUpdate(t,dt);else updateTowerInterior(t);}
     if(explore&&exteriorCharacterShadows){
-      const g=exteriorCharacterShadows;g.clear();
+      const g=exteriorCharacterShadows,entries=[];
       for(const o of [p,...mobs.filter(m=>m.hp>0).map(m=>m.sprite)]){
         if(!o.visible)continue;
-        const w=Math.max(24,Math.min(56,o.displayWidth*.48));
-        if(o!==p)g.fillStyle(0xd5c39a,.36).fillEllipse(o.x,o.y+12,w*1.5,22);
-        g.fillStyle(0x0b0a0d,.24).fillEllipse(o.x,o.y+12,w*1.35,20);
-        g.fillStyle(0x0b0a0d,.46).fillEllipse(o.x,o.y+12,w,13);
+        entries.push(o.x,o.y+12,Math.max(24,Math.min(56,o.displayWidth*.48)),o===p?0:1);
+      }
+      const previous=g.nxShadowState;
+      if(!previous||previous.length!==entries.length||entries.some((v,i)=>v!==previous[i])){
+        g.clear();
+        for(let i=0;i<entries.length;i+=4){
+          const [x,y,w,mob]=entries.slice(i,i+4);
+          if(mob)g.fillStyle(0xd5c39a,.36).fillEllipse(x,y,w*1.5,22);
+          g.fillStyle(0x0b0a0d,.24).fillEllipse(x,y,w*1.35,20);
+          g.fillStyle(0x0b0a0d,.46).fillEllipse(x,y,w,13);
+        }
+        g.nxShadowState=entries;
       }
     }
     if(finished||hp<=0)renderHUD(1);
