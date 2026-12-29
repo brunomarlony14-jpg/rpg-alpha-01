@@ -77,3 +77,9 @@ Pages não confirmado; vídeo Android não recebido; métricas e persistência p
 
 ## Balanceamento inicial — recuperação
 - DEFINIDO pelo diretor: testar o primeiro andar sem recuperação automática de vida entre seções. Preservar HP nas transições e não adicionar cura de descanso. Manter regeneração natural de estamina existente, sem bônus novos. Não alterar outros modos nem consumíveis existentes. Avaliar dificuldade em testes antes de propor cura.
+
+## Operação Torre — refinamento 9/10 (29/12/2026)
+- DEFINIDO: diretor autorizou buscar qualidade 9/10. Nota preliminar subjetiva 7,6/10, não percentual de conclusão.
+- Base e23d590: exterior modular; 16 inimigos externos, 10 no primeiro salão, 8 na segunda seção, 5 na terceira horda, chefe e 5 reforços (45 previstos). Impacto Sísmico: 45 HP, raio 180, preparação 1200 ms, recarga 12000 ms, repulsão 65, ativação HP <=75%. Diretor avaliou positivamente a habilidade e a melhoria do combate. Manter balanceamento nesta etapa.
+- CI 52558780058: testes Node, inicialização Chromium e pacote concluídos com sucesso. Não equivale a homologação Android. Persistência após reinício pendente.
+- Plano: acabamento exterior, otimização (50 FPS exploração/45 combate), diferenciação dos salões, apresentação e efeitos do chefe, encerramento e homologação. Detalhes criativos de recompensas e cinematográficas permanecem propostas. Preservar Campanha e Torre independentes, URLs, colisões e progressão. Prioridade de 31/12 permanece capítulo 01 e andar 01. Sem publicação oficial.
