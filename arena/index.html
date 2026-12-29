@@ -145,7 +145,7 @@ function skillUpdate(t,dt){
  }
 }
 
-let exteriorGroups=[{y:1900,n:3},{y:1450,n:4},{y:1000,n:5},{y:550,n:3},{y:300,n:1,elite:true}], exteriorNext=0, exteriorCleared=false;
+let exteriorGroups=[{y:1900,n:3},{y:1450,n:4},{y:1000,n:5},{y:550,n:3},{y:300,n:1,guardian:true}], exteriorNext=0, exteriorCleared=false;
 let explore=false, exterior=null, exteriorTorches=[], exteriorFog=[];
 let towerRegion='exterior',towerSceneObjects={},doorPanels={},towerDoorButton=null,hallCleared=false,hallSpawned=false,inspection=false,doorAction=null,doorCooldown=0;
 const towerRoomHeight=1100,gateX=()=>roadCenter(180);
@@ -296,12 +296,12 @@ function exteriorUpdate(t,dt){
  const group=exteriorGroups[exteriorNext];
  if(!inspection&&group && p.y<group.y+250 && !mobs.some(m=>m.hp>0)){
  for(const m of mobs)m.sprite.destroy();mobs=[];
- for(let i=0;i<group.n;i++){const elite=!!group.elite,x=roadCenter(group.y)+(i-(group.n-1)/2)*55,y=group.y+(i%2)*45,max=elite?Math.ceil(225*1.3):75;
- const sprite=scene.add.sprite(x,y,elite?'eliteidle':'gidle',0).setDepth(3).setTint(0xffffff);const m={sprite,elite,soldier:false,ravok:false,hp:max,max,phase:'chase',until:0,hurt:0,dir:'down',target:null,role:'aggressive',side:1,speed:elite?96:120,ready:t+600,wind:elite?850:550,recover:elite?950:800,attacks:0};mobs.push(m);mobAnim(m,'idle');}exteriorNext++;}
+ for(let i=0;i<group.n;i++){const guardian=!!group.guardian,x=roadCenter(group.y)+(i-(group.n-1)/2)*55,y=group.y+(i%2)*45,max=guardian?250:75;
+ const sprite=scene.add.sprite(x,y,guardian?'soldieridle':'gidle',0).setDepth(3).setTint(0xffffff);const m={sprite,elite:false,soldier:guardian,guardian,ravok:false,hp:max,max,phase:'chase',until:0,hurt:0,dir:'down',target:null,role:'aggressive',side:1,speed:120,ready:t+600,wind:550,recover:800,attacks:0,guardAt:t+1400,visualMultiplier:guardian?1.2:1,damageMultiplier:guardian?1.25:1,defenseMultiplier:guardian?1.2:1};mobs.push(m);mobAnim(m,'idle');}exteriorNext++;}
  const alive=mobs.filter(m=>m.hp>0);exteriorCleared=exteriorNext===exteriorGroups.length&&!alive.length;
- scene.msg.setText(inspection?'Inspeção do cenário':exteriorCleared?(p.y<300?'Portão liberado · entre na torre':'Avance até o portão'):alive.some(m=>m.elite)?'Guardião do Portão':alive.length?'Elimine os goblins':'Siga até a torre');
+ scene.msg.setText(inspection?'Inspeção do cenário':exteriorCleared?(p.y<300?'Portão liberado · entre na torre':'Avance até o portão'):alive.some(m=>m.guardian)?'Guardião do Portão':alive.length?'Elimine os goblins':'Siga até a torre');
  const exteriorKills=exteriorGroups.slice(0,exteriorNext).reduce((sum,g)=>sum+g.n,0)-alive.length;
- waveLabel.setText(inspection?'Exterior · laboratório':'Exterior • '+exteriorKills+'/16 abates'+(alive.some(m=>m.elite)?' • Guardião '+alive[0].hp+'/'+alive[0].max:''));
+ waveLabel.setText(inspection?'Exterior · laboratório':'Exterior • '+exteriorKills+'/16 abates'+(alive.some(m=>m.guardian)?' • Guardião '+alive[0].hp+'/'+alive[0].max:''));
  togglePortal('exteriorGate',exteriorCleared||inspection);updateTowerDoor(t);
 }
 
@@ -436,7 +436,7 @@ function saveRecord(){if(tower&&kills>record){record=kills;try{localStorage.setI
 const visualHeight=creatureCatalog.visualHeights(creatureRuntime.wild.heightRatio);
 const soldierReference=creatureCatalog.soldierReference;
 function mobVisualScale(m,n){return creatureCatalog.mobVisualScale(m,n,visualHeight);}
-function mobAnim(m,n){let k=(m.ravok?'ravok':m.elite?'elite':m.soldier?'soldier':'g')+n+'-'+m.dir;if(m.sprite.anims.currentAnim?.key!==k){if(!scene.anims.exists(k)){console.error("Animação ausente:",k);return;}m.sprite.setScale(mobVisualScale(m,n)*1.1);m.sprite.play(k);m.sprite.anims.resume();}}
+function mobAnim(m,n){let k=(m.ravok?'ravok':m.elite?'elite':m.soldier?'soldier':'g')+n+'-'+m.dir;if(m.sprite.anims.currentAnim?.key!==k){if(!scene.anims.exists(k)){console.error("Animação ausente:",k);return;}m.sprite.setScale(mobVisualScale(m,n)*1.1*(m.visualMultiplier??1));m.sprite.play(k);m.sprite.anims.resume();}}
 let phaseNotice=null;
 function showPhaseNotice(t){
  const bg=scene.add.rectangle(480,280,500,190,0x17121e,.96).setStrokeStyle(2,0x9b7945).setDepth(20);
@@ -447,7 +447,7 @@ function showPhaseNotice(t){
  phaseNotice={bg,a,b,c,d};scene.time.delayedCall(3000,()=>{if(phaseNotice){Object.values(phaseNotice).forEach(o=>o.destroy());phaseNotice=null;}});
 }
 function startWave(t){wave++;rest=0;const composition=(towerPhase===1?[[3,0,0],[5,0,0],[4,3,0],[3,6,0],[0,8,2]]:[[0,4,2,0],[0,3,2,2],[0,0,3,3],[0,0,4,4],[0,0,5,5]])[wave-1];const [wild,soldiers,elites,ravoks=0]=composition,count=wild+soldiers+elites+ravoks;towerSpawned+=count;for(let i=0;i<count;i++){let a=i*2*Math.PI/count,x=480+285*Math.cos(a),y=320+185*Math.sin(a);if(dist(x,y,p.x,p.y)<100)y=p.y>320?135:505;let ravok=i>=wild+soldiers+elites,elite=!ravok&&i>=wild+soldiers,soldier=!ravok&&!elite&&i>=wild;let sprite=scene.add.sprite(x,y,ravok?'ravokidle':elite?'eliteidle':soldier?'soldieridle':'gidle',0).setDepth(3).setScale(ravok?.75:elite?visualHeight.elite/102:soldier?visualHeight.soldier/soldierReference.idle[0]:visualHeight.wild/47.5);let max=ravok?150:elite?225:soldier?125:75;let m={sprite,elite,soldier,ravok,hp:max,max,phase:'chase',until:0,hurt:0,dir:'down',target:null,role:elite?'aggressive':soldier?(i%2?'flank':'cautious'):['aggressive','aggressive','cautious','flank'][i%4],side:i%2?1:-1,speed:Phaser.Math.Between(105,135)*(elite?.8:1),ready:t+Phaser.Math.Between(250,1100),wind:elite?850:Phaser.Math.Between(450,650),recover:elite?950:Phaser.Math.Between(650,950),attacks:0,guardAt:t+1000};mobs.push(m);mobAnim(m,'idle');}}
-function damageMob(m,damage,t,kind,source){const o=m.sprite;if(m.hp<=0||m.phase==='dead')return;const facing={down:[0,1],up:[0,-1],right:[1,0],left:[-1,0]}[m.dir];const dx=source.x-o.x,dy=source.y-o.y;const front=(dx*facing[0]+dy*facing[1])/(Math.hypot(dx,dy)||1)>.5;if(m.soldier&&m.phase==='guard'){if(kind==='normal'&&front){m.hp-=Math.ceil(damage*.5);if(m.hp>0)return;}else{m.phase='recover';m.until=t+550;m.hp-=damage;}}else m.hp-=damage;if(m.hp<=0){m.phase='dead';mobAnim(m,'death');kills++;gainXP(m.ravok?20:m.elite?30:m.soldier?20:10);saveRecord();scene.time.delayedCall(m.ravok?1100:m.soldier?1100:800,()=>{if(o.scene)o.setVisible(false);});}else{m.hurt=t+(m.ravok?667:m.elite?335:m.soldier?335:creatureRuntime.wild.hurtMs);if(!m.ravok||m.phase!=='charge')mobAnim(m,'hurt');if(m.phase==='chase')m.ready=Math.max(m.ready,t+220);}}
+function damageMob(m,damage,t,kind,source){const o=m.sprite;if(m.hp<=0||m.phase==='dead')return;damage=Math.ceil(damage/(m.defenseMultiplier??1));const facing={down:[0,1],up:[0,-1],right:[1,0],left:[-1,0]}[m.dir];const dx=source.x-o.x,dy=source.y-o.y;const front=(dx*facing[0]+dy*facing[1])/(Math.hypot(dx,dy)||1)>.5;if(m.soldier&&m.phase==='guard'){if(kind==='normal'&&front){m.hp-=Math.ceil(damage*.5);if(m.hp>0)return;}else{m.phase='recover';m.until=t+550;m.hp-=damage;}}else m.hp-=damage;if(m.hp<=0){m.phase='dead';mobAnim(m,'death');kills++;gainXP(m.ravok?20:m.elite?30:m.soldier?20:10);saveRecord();scene.time.delayedCall(m.ravok?1100:m.soldier?1100:800,()=>{if(o.scene)o.setVisible(false);});}else{m.hurt=t+(m.ravok?667:m.elite?335:m.soldier?335:creatureRuntime.wild.hurtMs);if(!m.ravok||m.phase!=='charge')mobAnim(m,'hurt');if(m.phase==='chase')m.ready=Math.max(m.ready,t+220);}}
 function towerHit(t){for(const m of mobs){let o=m.sprite,dx=o.x-p.x,dy=o.y-p.y,r=Math.hypot(dx,dy);if(m.hp<=0||r>76||(dx*face.x+dy*face.y)<0)continue;damageMob(m,Math.min(45,25+Math.floor((level-1)/2)*2),t,'normal',p);}}
 function ravokUpdate(m,t,dt){
  const o=m.sprite,dx=p.x-o.x,dy=p.y-o.y,r=Math.hypot(dx,dy)||1;
@@ -486,7 +486,7 @@ if(!explore&&m.role==='flank'&&r>85){const mx=vec.x,my=vec.y;const tx=clamp(p.x+
 if(r<=64&&t>=m.ready&&busy<3){if(!m.elite&&!m.soldier)m.dir=direction({x:dx,y:dy});m.phase='windup';m.until=t+m.wind;m.target={x:p.x,y:p.y};if(m.elite){const lead=0.18; m.target={x:clamp(p.x+vec.x*180*lead,explore?25:187,explore?1175:773),y:clamp(p.y+vec.y*180*lead,explore?200:130,explore?2375:510)};m.attacks++;m.heavy=m.attacks%3===0;mobAnim(m,m.heavy?'impact':'attack');m.sprite.anims.pause();}else mobAnim(m,'idle');}
 else{if(r<48)radial=-.5;const vx=(ux*radial-uy*tangent)*m.speed*dt,vy=(uy*radial+ux*tangent)*m.speed*dt;if(m.elite||m.soldier){mobAnim(m,r>145?'run':'walk');move(o,vx,vy);}else{const ox=o.x,oy=o.y;move(o,vx,vy);const motion=creatureRuntime.walkState(m.dir,o,ox,oy);m.dir=motion.dir;mobAnim(m,motion.action);}}}
 else if(m.phase==='windup'){warning.fillStyle(0xff3322,.09).fillCircle(m.target.x,m.target.y,53).lineStyle(2,0xff6655,.9).strokeCircle(m.target.x,m.target.y,53);warning.lineStyle(3,0xffbb66,.95).beginPath().arc(m.target.x,m.target.y,49,-Math.PI/2,-Math.PI/2+Math.PI*2*clamp(1-(m.until-t)/m.wind,0,1)).strokePath();warning.lineStyle(2,0xffbb66,.8).beginPath().moveTo(o.x,o.y).lineTo(m.target.x,m.target.y).strokePath();if(t>=m.until){if(m.elite){m.sprite.anims.resume();}else mobAnim(m,'attack');m.phase='strike';m.until=t+(m.elite?(m.heavy?420:300):m.soldier?400:creatureRuntime.wild.attackHitMs);}}
-else if(m.phase==='strike'){warning.lineStyle(2,0xff8844).strokeCircle(m.target.x,m.target.y,53);if(t>=m.until){if(dist(p.x,p.y,m.target.x,m.target.y)<=53&&dist(o.x,o.y,p.x,p.y)<=120&&t>=invUntil&&t>=towerDamageUntil){takeDamage(m.elite?20:m.soldier?15:10);towerDamageUntil=t+300;actionUntil=0;hurtUntil=t+300;actionDir=direction(face);animate('hurt',actionDir);}m.phase='recover';m.until=t+m.recover;}}
+else if(m.phase==='strike'){warning.lineStyle(2,0xff8844).strokeCircle(m.target.x,m.target.y,53);if(t>=m.until){if(dist(p.x,p.y,m.target.x,m.target.y)<=53&&dist(o.x,o.y,p.x,p.y)<=120&&t>=invUntil&&t>=towerDamageUntil){takeDamage(Math.round((m.elite?20:m.soldier?15:10)*(m.damageMultiplier??1)));towerDamageUntil=t+300;actionUntil=0;hurtUntil=t+300;actionDir=direction(face);animate('hurt',actionDir);}m.phase='recover';m.until=t+m.recover;}}
 else if(m.phase==='recover'&&t>=m.until){m.phase='chase';m.ready=t+Phaser.Math.Between(150,650);mobAnim(m,'idle');}
 const isBusy=m.phase==='windup'||m.phase==='strike';if(isBusy!==wasBusy)busy+=isBusy?1:-1;
 }
