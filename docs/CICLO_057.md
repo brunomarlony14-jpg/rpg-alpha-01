@@ -56,3 +56,9 @@ Pages não confirmado; vídeo Android não recebido; métricas e persistência p
 - APROVADO pelo diretor: 01 Goblin de Elite; 02 Esqueleto Soldado; 03 Rei Goblin; 04 Lich I; 05 Death Knight; 06 Cavaleiro Espectral; 07 Lich II; 08 Ogro Tribal; 09 Golem Vulcânico; 10 Cavaleiro Abissal. Substitui projeções anteriores conflitantes.
 - Progressão por ciclos, reaproveitamento de antigos chefes como inimigos regulares e modificadores exclusivos do encontro de chefe. Malphas, Lucina, Varkhan e Rei Demônio Supremo reservados para andares superiores, posições exatas pendentes.
 - Prioridade de 31/12 permanece Capítulo 01 e andar 01. Atributos numéricos, composição detalhada, implementação e testes pendentes. Referências ilustrativas não substituem artes oficiais da NOVA. Sem alteração de código ou publicação oficial.
+
+
+## Revisão do Guardião — 29/12/2026
+- APROVADO: Goblin Soldado fortalecido substitui Goblin de Elite no portão. Guardião inferior ao chefe final. Substitui bônus anterior específico do guardião de elite.
+- Composição: exterior selvagens; portão soldado guardião; recepção selvagens e soldados; câmara soldados e elites; chefe final elite fortalecido.
+- Parâmetros iniciais para testes: guardião escala 1,2, HP 2x, dano 1,25x, defesa 1,2x; chefe escala 1,5, HP 5x, dano 1,8x, defesa 1,5x. Resistência elevada/alta respectivamente. Valores sujeitos a balanceamento e validação; garantir hierarquia efetiva. Sem alteração de código ou publicação.
