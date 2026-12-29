@@ -345,8 +345,14 @@ function buildExterior(s){
  s.cameras.main.setBounds(0,0,1200,2400).startFollow(p,true,.10,.10);s.msg.setText('Siga até o portão');
  if(inspection){exteriorNext=exteriorGroups.length;exteriorCleared=true;hallCleared=true;const room=window.nxScenarioRoom;if(room==='hall'||room==='boss')enterTowerRegion(room,'exterior',s.time.now);}
 }
+let exteriorFxElapsed=0;
 function exteriorUpdate(t,dt){
- for(let i=0;i<exteriorTorches.length;i++){let f=exteriorTorches[i];f.setScale(1+.22*Math.sin(t/90+i*2)).setAlpha(.22+.12*Math.sin(t/120+i));}for(const f of exteriorFog){f.x+=dt*9;if(f.x>1400)f.x=-200;}
+ exteriorFxElapsed+=dt;
+ if(exteriorFxElapsed>=1/30){
+   const elapsed=exteriorFxElapsed;exteriorFxElapsed=0;
+   for(let i=0;i<exteriorTorches.length;i++){let f=exteriorTorches[i];f.setScale(1+.22*Math.sin(t/90+i*2)).setAlpha(.22+.12*Math.sin(t/120+i));}
+   for(const f of exteriorFog){f.x+=elapsed*9;if(f.x>1400)f.x=-200;}
+ }
  const group=exteriorGroups[exteriorNext];
  if(!inspection&&group && p.y<group.y+250 && !mobs.some(m=>m.hp>0)){
  for(const m of mobs)m.sprite.destroy();mobs=[];
