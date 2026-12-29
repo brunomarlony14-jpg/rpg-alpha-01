@@ -288,17 +288,21 @@ function buildExterior(s){
  const g=s.add.graphics().setDepth(0); exterior=g;
  const decor=(key,x,y,w,h)=>s.add.image(x,y,"decor_"+key).setOrigin(.5,1).setDisplaySize(w,h).setDepth(0.5);
  let seed=721; const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
- // Modular exterior: reuse the interior stone texture at native scale.
- s.add.tileSprite(600,1200,1200,2400,'towerStone').setTint(0x505c50).setDepth(-1);
- const ground=s.add.graphics().setDepth(-.8);
- ground.fillStyle(0x303b32,.55);
- for(let y=200;y<2400;y+=48){const c=roadCenter(y),w=y<420?350:250;ground.fillRect(0,y,Math.max(0,c-w/2-16),48);ground.fillRect(c+w/2+16,y,1200-c-w/2-16,48);}
- // A continuous paved route, with native-size stone tiles clipped by strip width.
- for(let y=200;y<2400;y+=64){
-   const h=Math.min(64,2400-y),c=roadCenter(y+h/2),w=y<420?350:250;
-   s.add.tileSprite(c,y+h/2,w,h,'towerStone').setTilePosition(c-w/2,y).setTint(0x999187).setDepth(-.6);
-   ground.fillStyle(0x716b5c,.8).fillRect(c-w/2-9,y,9,h).fillRect(c+w/2,y,9,h);
+ // Bake a continuous curved road into one static canvas, preserving native tile scale.
+ const terrainKey='towerExteriorModular';
+ if(!s.textures.exists(terrainKey)){
+   const tex=s.textures.createCanvas(terrainKey,1200,2400),ctx=tex.context;
+   const stone=s.textures.get('towerStone').getSourceImage(),pattern=ctx.createPattern(stone,'repeat');
+   ctx.fillStyle=pattern;ctx.fillRect(0,0,1200,2400);
+   ctx.fillStyle='rgba(32,48,35,.66)';ctx.fillRect(0,0,1200,2400);
+   const half=y=>125+50*Math.max(0,Math.min(1,(480-y)/160));
+   const edge=(margin)=>{ctx.beginPath();for(let y=180;y<=2400;y+=4){const x=roadCenter(y)-half(y)-margin;if(y===180)ctx.moveTo(x,y);else ctx.lineTo(x,y);}for(let y=2400;y>=180;y-=4)ctx.lineTo(roadCenter(y)+half(y)+margin,y);ctx.closePath();};
+   edge(14);ctx.fillStyle='#48443b';ctx.fill();
+   edge(5);ctx.fillStyle='#716b5c';ctx.fill();
+   ctx.save();edge(0);ctx.clip();ctx.fillStyle=pattern;ctx.fillRect(0,180,1200,2220);ctx.fillStyle='rgba(98,86,68,.16)';ctx.fillRect(0,180,1200,2220);ctx.restore();
+   tex.refresh();
  }
+ s.add.image(0,0,terrainKey).setOrigin(0).setDepth(-1);
  // Preserve the original random sequence for obstacle placement.
  for(let i=0;i<6500;i++){rand();rand();rand();rand();}
  for(let y=180;y<2400;y+=24){let c=roadCenter(y),w=y<420?350:250;for(let x=c-w/2;x<c+w/2;x+=34){rand();}}
