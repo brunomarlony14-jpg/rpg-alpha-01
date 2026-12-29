@@ -73,3 +73,7 @@ Pages não confirmado; vídeo Android não recebido; métricas e persistência p
 ## Correção do diretor — terceira horda
 - DEFINIDO: preservar três seções internas. A terceira horda ocorre na própria câmara do chefe, antes do confronto final. Somente após eliminar essa horda começa o combate contra o Elite fortalecido, que invoca reforços adicionais durante a luta. Substitui explicitamente a exclusão da horda prévia registrada na seção anterior.
 - Preservar composição da terceira horda (soldados e elites) e gatilhos de invocação aprovados. Distribuição detalhada das duas primeiras seções internas ainda requer confirmação; não presumir uma horda adicional obrigatória. Implementação e testes pendentes.
+
+
+## Balanceamento inicial — recuperação
+- DEFINIDO pelo diretor: testar o primeiro andar sem recuperação automática de vida entre seções. Preservar HP nas transições e não adicionar cura de descanso. Manter regeneração natural de estamina existente, sem bônus novos. Não alterar outros modos nem consumíveis existentes. Avaliar dificuldade em testes antes de propor cura.
