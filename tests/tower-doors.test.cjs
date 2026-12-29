@@ -23,7 +23,7 @@ state.p.y=400;check();assert.equal(b.hidden,true);assert.equal(state.doorAction,
 console.log('Tower doors: progression gates and inspection bypass passed');
 
 // Execute the actual seismic routine with deterministic scene doubles.
-const g={};for(const k of ['fillStyle','fillCircle','lineStyle','strokeCircle','setStrokeStyle','setDepth'])g[k]=()=>g;
+const g={};for(const k of ['fillStyle','fillCircle','lineStyle','strokeCircle','lineBetween','setStrokeStyle','setDepth'])g[k]=()=>g;
 const boss={hp:750,max:1000,phase:'chase',sprite:{x:0,y:0,anims:{pause(){},resume(){}}}};
 const sim={explore:true,towerRegion:'boss',bossMob:boss,hp:100,p:{x:50,y:0},invUntil:0,towerDamageUntil:0,face:{x:1,y:0},warning:g,scene:{add:{circle:()=>g},tweens:{add(){}}},clamp:(x,a,b)=>Math.max(a,Math.min(b,x)),mobAnim(){},direction:()=> 'right',animate(){},move(o,x,y){o.x+=x;o.y+=y;},takeDamage(n){sim.hp-=n;}};
 vm.createContext(sim);vm.runInContext(extract('function bossSeismic(m,t,r){','function towerUpdate(t,dt){'),sim);
