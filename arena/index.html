@@ -288,7 +288,17 @@ function buildExterior(s){
  const g=s.add.graphics().setDepth(0); exterior=g;
  const decor=(key,x,y,w,h)=>s.add.image(x,y,"decor_"+key).setOrigin(.5,1).setDisplaySize(w,h).setDepth(0.5);
  let seed=721; const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
- s.add.image(0,0,'exteriorTerrainEC').setOrigin(0).setDepth(-1);
+ // Modular exterior: reuse the interior stone texture at native scale.
+ s.add.tileSprite(600,1200,1200,2400,'towerStone').setTint(0x505c50).setDepth(-1);
+ const ground=s.add.graphics().setDepth(-.8);
+ ground.fillStyle(0x303b32,.55);
+ for(let y=200;y<2400;y+=48){const c=roadCenter(y),w=y<420?350:250;ground.fillRect(0,y,Math.max(0,c-w/2-16),48);ground.fillRect(c+w/2+16,y,1200-c-w/2-16,48);}
+ // A continuous paved route, with native-size stone tiles clipped by strip width.
+ for(let y=200;y<2400;y+=64){
+   const h=Math.min(64,2400-y),c=roadCenter(y+h/2),w=y<420?350:250;
+   s.add.tileSprite(c,y+h/2,w,h,'towerStone').setTilePosition(c-w/2,y).setTint(0x999187).setDepth(-.6);
+   ground.fillStyle(0x716b5c,.8).fillRect(c-w/2-9,y,9,h).fillRect(c+w/2,y,9,h);
+ }
  // Preserve the original random sequence for obstacle placement.
  for(let i=0;i<6500;i++){rand();rand();rand();rand();}
  for(let y=180;y<2400;y+=24){let c=roadCenter(y),w=y<420?350:250;for(let x=c-w/2;x<c+w/2;x+=34){rand();}}
