@@ -43,3 +43,10 @@ Pages não confirmado; vídeo Android não recebido; métricas e persistência p
 - SUBSTITUÍDO: Malphas como primeiro chefe da Torre. Generais do Apocalipse reservados para etapas avançadas; posições futuras ainda pendentes. Não altera por si só a narrativa da Campanha.
 - Meta de 31/12: Capítulo 01 e primeiro andar com Lich I. Priorizar esqueletos comum e soldado e recursos existentes; atributos e mecânicas detalhadas pendentes.
 - ATLAS: revisar limite anterior de quatro andares e compatibilidade dos saves, sem apagar progresso nem unificar Campanha e Torre. Preservar URLs. NOVA: recuperar e validar sprites essenciais; ARGUS: regressões e Android. Nenhuma implementação ou publicação oficial nesta alteração documental.
+
+
+## Revisão criativa — 29/12/2026 (posterior)
+- APROVADO: substitui a sequência anterior de cinco andares da Necromancia. Andar 1 Goblin de Elite; 2 Esqueleto Soldado; 3 Rei Goblin; 4 Lich I; 5 em diante pendente. Generais permanecem reservados para etapas avançadas.
+- APROVADO: primeiro andar exclusivamente de goblins. Exterior: selvagens I/II; portão: guardião de elite; segunda horda: selvagens e soldados; terceira: soldados e elites; chefe: Goblin de Elite ampliado e fortalecido. Preservar bônus de guardião anteriormente aprovado; quantidades e atributos finais pendentes.
+- DEFINIDO: classificação dinâmica por encontro, reutilizando identidade e animações; chefes maiores, com vida, dano, defesa e resistência superiores apenas no encontro. Criaturas podem reaparecer como inimigos comuns em andares posteriores. Multiplicadores exatos propostos, não aprovados.
+- Meta 31/12: Capítulo 01 e primeiro andar com Goblin de Elite. Esqueletos e Lich deixam de ser dependências desse andar. Preservar saves, URLs e funcionalidades; sem publicação oficial. Registro documental, implementação e testes pendentes.
