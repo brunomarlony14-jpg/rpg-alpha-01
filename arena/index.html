@@ -147,7 +147,7 @@ function skillUpdate(t,dt){
 
 let exteriorGroups=[{y:1900,n:3},{y:1450,n:4},{y:1000,n:5},{y:550,n:3},{y:300,n:1,guardian:true}], exteriorNext=0, exteriorCleared=false;
 let explore=false, exterior=null, exteriorTorches=[], exteriorFog=[];
-let towerRegion='exterior',towerSceneObjects={},doorPanels={},towerDoorButton=null,hallCleared=false,hallSpawned=false,inspection=false,doorAction=null,doorCooldown=0;
+let towerRegion='exterior',towerSceneObjects={},doorPanels={},towerDoorButton=null,hallCleared=false,hallSpawned=false,bossStage=0,bossMob=null,bossSummons=0,bossSaved=false,inspection=false,doorAction=null,doorCooldown=0;
 const towerRoomHeight=1100,gateX=()=>roadCenter(180);
 function towerMapHeight(){return towerRegion==='exterior'?2400:towerRoomHeight;}
 function towerBounds(){return towerRegion==='exterior'?{minX:25,maxX:1175,minY:200,maxY:2375}:{minX:76,maxX:1124,minY:215,maxY:970};}
@@ -199,7 +199,7 @@ function makeInterior(s,region){
    for(let i=0;i<8;i++){const a=i*Math.PI/4;g.lineBetween(600+130*Math.cos(a),395+130*Math.sin(a),600+169*Math.cos(a),395+169*Math.sin(a));}
    for(const x of [320,880]){towerDecor(s,'statue',x,300,93,175);towerDecor(s,'brazier',x,530,44,102);blocks.push({x,y:290,r:32},{x,y:520,r:22});}
    for(const x of [190,1010])towerDecor(s,'banner',x,185,46,145);
-   const mark=text(s,600,260,'MALPHAS',20,'#d8b6ae').setOrigin(.5).setDepth(.8);
+   const mark=text(s,600,260,'GOBLIN DE ELITE',20,'#d8b6ae').setOrigin(.5).setDepth(.8);
  }
  towerSceneObjects[region]={objects:s.children.list.filter(o=>!before.has(o)),rocks:blocks};
 }
@@ -209,6 +209,12 @@ function spawnHall(t){
  const sprite=scene.add.sprite(x,y,soldier?'soldieridle':'gidle',0).setDepth(3);
  const m={sprite,elite:false,soldier,ravok:false,hp:max,max,phase:'chase',until:0,hurt:0,dir:'down',target:null,role:'aggressive',side:i%2?1:-1,speed:115,ready:t+600+i*120,wind:550,recover:800,attacks:0,guardAt:t+1400};
  mobs.push(m);mobAnim(m,'idle');}
+}
+function spawnBossRoomMob(t,kind,x,y,boss=false){
+ const elite=kind==='elite',soldier=kind==='soldier',max=(elite?225:soldier?125:75)*(boss?5:1);
+ const sprite=scene.add.sprite(x,y,elite?'eliteidle':soldier?'soldieridle':'gidle',0).setDepth(3);
+ const m={sprite,elite,soldier,ravok:false,hp:max,max,phase:'chase',until:0,hurt:0,dir:'down',target:null,role:'aggressive',side:1,speed:elite?96:115,ready:t+800,wind:elite?850:550,recover:elite?950:800,attacks:0,guardAt:t+1400,visualMultiplier:boss?1.5:1,damageMultiplier:boss?1.8:1,defenseMultiplier:boss?1.5:1};
+ mobs.push(m);mobAnim(m,'idle');return m;
 }
 function enterTowerRegion(region,from,t){
  if(!explore||dead||!towerSceneObjects.exterior)return;
@@ -224,6 +230,7 @@ function enterTowerRegion(region,from,t){
  actionUntil=0;dodgeUntil=0;hurtUntil=0;p.setAlpha(1);
  scene.cameras.main.setBounds(0,0,1200,towerMapHeight()).centerOn(p.x,p.y);renderHUD(1);
  if(region==='hall')spawnHall(t);
+ if(region==='boss'&&!inspection&&bossStage===0){bossStage=1;for(let i=0;i<5;i++)spawnBossRoomMob(t,i<3?'soldier':'elite',[365,835,600,450,750][i],[390,390,550,270,270][i]);}
  scene.cameras.main.fadeIn(220,17,14,20);
  doorAction=null;doorCooldown=t+350;if(towerDoorButton)towerDoorButton.hidden=true;
 }
@@ -232,10 +239,10 @@ function updateTowerDoor(t){
  const near=(x,y)=>Math.abs(p.x-x)<92&&Math.abs(p.y-y)<95;
  if(towerRegion==='exterior'&&near(gateX(),200)){locked=!exteriorCleared&&!inspection;label=locked?'Portão fechado · elimine os guardiões':'Entrar no primeiro salão';action=()=>enterTowerRegion('hall','exterior',scene.time.now);}
  if(towerRegion==='hall'){
-   if(near(600,215)){locked=!hallCleared&&!inspection;label=locked?'Portão fechado · elimine as criaturas':'Entrar no salão de Malphas';action=()=>enterTowerRegion('boss','hall',scene.time.now);}
+   if(near(600,215)){locked=!hallCleared&&!inspection;label=locked?'Portão fechado · elimine as criaturas':'Entrar na câmara do chefe';action=()=>enterTowerRegion('boss','hall',scene.time.now);}
    else if(near(600,970)){locked=!hallCleared&&!inspection;label=locked?'Combate em andamento':'Voltar ao exterior';action=()=>enterTowerRegion('exterior','hall',scene.time.now);}
  }
- if(towerRegion==='boss'&&near(600,970)){label='Voltar ao primeiro salão';action=()=>enterTowerRegion('hall','boss',scene.time.now);}
+ if(towerRegion==='boss'&&near(600,970)){locked=!inspection&&bossStage!==3;label=locked?'Combate em andamento':'Voltar ao primeiro salão';action=()=>enterTowerRegion('hall','boss',scene.time.now);}
  doorAction=!locked&&t>=doorCooldown?action:null;towerDoorButton.hidden=!action;towerDoorButton.disabled=locked||t<doorCooldown;
  if(action&&towerDoorButton.textContent!==label)towerDoorButton.textContent=label;
  if(doorAction&&Phaser.Input.Keyboard.JustDown(keys.E))doorAction();
@@ -244,12 +251,23 @@ function updateTowerInterior(t){
  if(towerRegion==='hall'){
    const alive=mobs.filter(m=>m.hp>0).length;if(hallSpawned&&!alive)hallCleared=true;
    togglePortal('hallNorth',hallCleared||inspection);togglePortal('hallSouth',hallCleared||inspection);
-   scene.msg.setText(inspection?'Inspeção do cenário':hallCleared?'Portão de Malphas liberado':'Elimine as criaturas do salão');
+   scene.msg.setText(inspection?'Inspeção do cenário':hallCleared?'Portão do chefe liberado':'Elimine as criaturas do salão');
    waveLabel.setText('Andar 01 · Primeiro salão'+(inspection?' · laboratório':' · '+(6-alive)+'/6 abates'));
  }else if(towerRegion==='boss'){
-   togglePortal('bossSouth',true);
-   scene.msg.setText('Salão de Malphas · combate em desenvolvimento');
-   waveLabel.setText('Andar 01 · General das Ilusões');
+   if(!inspection&&hp>0&&!dead){
+      if(bossStage===1&&!mobs.some(m=>m.hp>0)){bossStage=2;bossMob=spawnBossRoomMob(t,'elite',600,395,true);}
+      if(bossStage===2&&bossMob){
+        const thresholds=[.75,.5,.25];
+        while(bossMob.hp>0&&bossSummons<3&&bossMob.hp/bossMob.max<=thresholds[bossSummons]){
+          const phase=bossSummons++;const kind=['wild','soldier','elite'][phase];
+          spawnBossRoomMob(t,kind,400,430);if(phase<2)spawnBossRoomMob(t,kind,800,430);
+        }
+        if(bossMob.hp<=0&&!mobs.some(m=>m.hp>0)){bossStage=3;bossSaved=towerSave.completeFloor(1);}
+      }
+    }
+    togglePortal('bossSouth',inspection||bossStage===3);
+   scene.msg.setText(inspection?'Inspeção do cenário':bossStage===3?(bossSaved?'Andar concluído · segundo andar desbloqueado':'Andar concluído · falha ao salvar'):bossStage===1?'Elimine a terceira horda':'Derrote o chefe e seus reforços');
+   waveLabel.setText('Andar 01 · '+(bossStage===1?'Terceira horda':bossStage===3?'Concluído':'Goblin de Elite')+(bossStage===2&&bossMob?' · '+Math.max(0,bossMob.hp)+'/'+bossMob.max:''));
  }
  updateTowerDoor(t);
 }
