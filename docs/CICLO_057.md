@@ -29,3 +29,10 @@ Pages não confirmado; vídeo Android não recebido; métricas e persistência p
 - CI 50958314505: 18/18 testes Node.js, inicialização Arena e Laboratório no Chromium, pacote e upload bem-sucedidos.
 - Diretor relata funcionamento satisfatório no Android; exterior da Torre antes livre, agora avanço condicionado à eliminação de hordas. Diretor informa que a diferença não é um problema. Origem e escopo da mudança pendentes de verificação; não constitui aprovação de alteração estrutural nem bug confirmado.
 - Gravação recebida, sem análise de quadros ou FPS confirmada. Persistência, regressões completas e homologação final pendentes. Sem publicação oficial.
+
+## Retomada — 28/12/2026
+- CI 51960171451: 23/23 testes, Arena e Laboratório Chromium, pacote e upload aprovados no commit 98bacee.
+- APROVADO: manter progressão exterior da Torre por hordas; regra preexistente na base oficial.
+- Automação de testes e pacotes concluída. Link permanente pendente; Codespace retornou 404. Não bloquear desenvolvimento.
+- Homologação final: FPS, persistência Android, regressões e confirmação Pages pendentes. Sem publicação oficial.
+- Retomar bestiário: inventariar sprites aprovados e preparar integração visual não combatente do Coelho Marrom, condicionada à disponibilidade dos recursos.
