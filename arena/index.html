@@ -472,7 +472,7 @@ function showPhaseNotice(t){
  phaseNotice={bg,a,b,c,d};scene.time.delayedCall(3000,()=>{if(phaseNotice){Object.values(phaseNotice).forEach(o=>o.destroy());phaseNotice=null;}});
 }
 function startWave(t){wave++;rest=0;const composition=(towerPhase===1?[[3,0,0],[5,0,0],[4,3,0],[3,6,0],[0,8,2]]:[[0,4,2,0],[0,3,2,2],[0,0,3,3],[0,0,4,4],[0,0,5,5]])[wave-1];const [wild,soldiers,elites,ravoks=0]=composition,count=wild+soldiers+elites+ravoks;towerSpawned+=count;for(let i=0;i<count;i++){let a=i*2*Math.PI/count,x=480+285*Math.cos(a),y=320+185*Math.sin(a);if(dist(x,y,p.x,p.y)<100)y=p.y>320?135:505;let ravok=i>=wild+soldiers+elites,elite=!ravok&&i>=wild+soldiers,soldier=!ravok&&!elite&&i>=wild;let sprite=scene.add.sprite(x,y,ravok?'ravokidle':elite?'eliteidle':soldier?'soldieridle':'gidle',0).setDepth(3).setScale(ravok?.75:elite?visualHeight.elite/102:soldier?visualHeight.soldier/soldierReference.idle[0]:visualHeight.wild/47.5);let max=ravok?150:elite?225:soldier?125:75;let m={sprite,elite,soldier,ravok,hp:max,max,phase:'chase',until:0,hurt:0,dir:'down',target:null,role:elite?'aggressive':soldier?(i%2?'flank':'cautious'):['aggressive','aggressive','cautious','flank'][i%4],side:i%2?1:-1,speed:Phaser.Math.Between(105,135)*(elite?.8:1),ready:t+Phaser.Math.Between(250,1100),wind:elite?850:Phaser.Math.Between(450,650),recover:elite?950:Phaser.Math.Between(650,950),attacks:0,guardAt:t+1000};mobs.push(m);mobAnim(m,'idle');}}
-function damageMob(m,damage,t,kind,source){const o=m.sprite;if(m.hp<=0||m.phase==='dead')return;damage=Math.ceil(damage/(m.defenseMultiplier??1));const facing={down:[0,1],up:[0,-1],right:[1,0],left:[-1,0]}[m.dir];const dx=source.x-o.x,dy=source.y-o.y;const front=(dx*facing[0]+dy*facing[1])/(Math.hypot(dx,dy)||1)>.5;if(m.soldier&&m.phase==='guard'){if(kind==='normal'&&front){m.hp-=Math.ceil(damage*.5);if(m.hp>0)return;}else{m.phase='recover';m.until=t+550;m.hp-=damage;}}else m.hp-=damage;if(m.hp<=0){m.phase='dead';mobAnim(m,'death');kills++;gainXP(m.ravok?20:m.elite?30:m.soldier?20:10);saveRecord();scene.time.delayedCall(m.ravok?1100:m.soldier?1100:800,()=>{if(o.scene)o.setVisible(false);});}else{m.hurt=t+(m.ravok?667:m.elite?335:m.soldier?335:creatureRuntime.wild.hurtMs);if(!m.ravok||m.phase!=='charge')mobAnim(m,'hurt');if(m.phase==='chase')m.ready=Math.max(m.ready,t+220);}}
+function damageMob(m,damage,t,kind,source){const o=m.sprite;if(m.hp<=0||m.phase==='dead')return;damage=Math.ceil(damage/(m.defenseMultiplier??1));const facing={down:[0,1],up:[0,-1],right:[1,0],left:[-1,0]}[m.dir];const dx=source.x-o.x,dy=source.y-o.y;const front=(dx*facing[0]+dy*facing[1])/(Math.hypot(dx,dy)||1)>.5;if(m.soldier&&m.phase==='guard'){if(kind==='normal'&&front){m.hp-=Math.ceil(damage*.5);if(m.hp>0)return;}else{m.phase='recover';m.until=t+550;m.hp-=damage;}}else m.hp-=damage;if(m.hp<=0){m.phase='dead';mobAnim(m,'death');kills++;gainXP(m.ravok?20:m.elite?30:m.soldier?20:10);saveRecord();scene.time.delayedCall(m.ravok?1100:m.soldier?1100:800,()=>{if(o.scene)o.setVisible(false);});}else{if(m===bossMob&&m.phase==='seismic')return;m.hurt=t+(m.ravok?667:m.elite?335:m.soldier?335:creatureRuntime.wild.hurtMs);if(!m.ravok||m.phase!=='charge')mobAnim(m,'hurt');if(m.phase==='chase')m.ready=Math.max(m.ready,t+220);}}
 function towerHit(t){for(const m of mobs){let o=m.sprite,dx=o.x-p.x,dy=o.y-p.y,r=Math.hypot(dx,dy);if(m.hp<=0||r>76||(dx*face.x+dy*face.y)<0)continue;damageMob(m,Math.min(45,25+Math.floor((level-1)/2)*2),t,'normal',p);}}
 function ravokUpdate(m,t,dt){
  const o=m.sprite,dx=p.x-o.x,dy=p.y-o.y,r=Math.hypot(dx,dy)||1;
@@ -495,9 +495,33 @@ function ravokUpdate(m,t,dt){
  else if(r>85){mobAnim(m,r>145?'run':'walk');move(o,dx/r*m.speed*dt,dy/r*m.speed*dt);}else mobAnim(m,'idle');
 }
 // Preserve the current axis near diagonals; use actual displacement, not target position.
+function bossSeismic(m,t,r){
+ if(!explore||towerRegion!=='boss'||m!==bossMob||m.hp<=0||hp<=0)return false;
+ const o=m.sprite;
+ if(m.phase==='seismic'){
+   const progress=clamp(1-(m.until-t)/1200,0,1);
+   warning.fillStyle(0xff3322,.16).fillCircle(o.x,o.y,180).lineStyle(3,0xff6655,.95).strokeCircle(o.x,o.y,180);
+   warning.lineStyle(3,0xffbb66,.95).strokeCircle(o.x,o.y,180*progress);
+   if(t>=m.until){
+     m.sprite.anims.resume();m.phase='recover';m.until=t+950;m.seismicReady=t+12000;
+     if(r<=180&&t>=invUntil&&t>=towerDamageUntil){
+       takeDamage(45);towerDamageUntil=t+300;actionUntil=0;hurtUntil=t+300;actionDir=direction(face);animate('hurt',actionDir);
+       const dx=p.x-o.x,dy=p.y-o.y,d=Math.hypot(dx,dy)||1;move(p,dx/d*65,dy/d*65);
+     }
+     const ring=scene.add.circle(o.x,o.y,180,0xff8833,.22).setStrokeStyle(4,0xffcc77).setDepth(5);
+     scene.tweens.add({targets:ring,alpha:0,scale:1.12,duration:350,onComplete:()=>ring.destroy()});
+   }
+   return true;
+ }
+ if(m.phase==='chase'&&m.hp/m.max<=.75&&r<=180&&t>=(m.seismicReady??0)){
+   m.phase='seismic';m.until=t+1200;mobAnim(m,'impact');m.sprite.anims.pause();return true;
+ }
+ return false;
+}
 function towerUpdate(t,dt){enemyBar.clear();if(rest&&t>=rest){for(const m of mobs)m.sprite.destroy();mobs=[];startWave(t);}
 let busy=mobs.reduce((n,m)=>n+(m.hp>0&&(m.phase==='windup'||m.phase==='strike')?1:0),0);
 for(let m of mobs){if(m.hp<=0)continue;if(m.ravok){ravokUpdate(m,t,dt);continue;}const wasBusy=m.phase==='windup'||m.phase==='strike';let o=m.sprite,dx=p.x-o.x,dy=p.y-o.y,r=Math.hypot(dx,dy)||1,ux=dx/r,uy=dy/r;if(m.elite||m.soldier){if(m.phase==='chase')m.dir=direction({x:dx,y:dy});}
+if(bossSeismic(m,t,r))continue;
 if(t<m.hurt){mobAnim(m,'hurt');if(m.phase==='windup'||m.phase==='strike'){m.phase='recover';m.until=t+350;}}
 else if(m.phase==='guard'){if(t>=m.until){m.phase='chase';m.ready=t+150;mobAnim(m,'idle');}}
 else if(m.phase==='chase'){
