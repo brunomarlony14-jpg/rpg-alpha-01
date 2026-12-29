@@ -62,3 +62,9 @@ Pages não confirmado; vídeo Android não recebido; métricas e persistência p
 - APROVADO: Goblin Soldado fortalecido substitui Goblin de Elite no portão. Guardião inferior ao chefe final. Substitui bônus anterior específico do guardião de elite.
 - Composição: exterior selvagens; portão soldado guardião; recepção selvagens e soldados; câmara soldados e elites; chefe final elite fortalecido.
 - Parâmetros iniciais para testes: guardião escala 1,2, HP 2x, dano 1,25x, defesa 1,2x; chefe escala 1,5, HP 5x, dano 1,8x, defesa 1,5x. Resistência elevada/alta respectivamente. Valores sujeitos a balanceamento e validação; garantir hierarquia efetiva. Sem alteração de código ou publicação.
+
+
+## Estrutura interna aprovada — 29/12/2026
+- Exterior e guardião soldado precedem três seções internas distintas: 01 recepção (selvagens e soldados); 02 salão interior (soldados e elites); 03 câmara do chefe (elite fortalecido e reforços invocados durante o combate).
+- APROVADO como balanceamento inicial: invocações únicas ao atingir 75% HP (2 selvagens), 50% (2 soldados), 25% (1 elite comum). Sem geração infinita. Substitui proposta de horda prévia na câmara do chefe.
+- Vitória e desbloqueio persistente do segundo andar. Implementação das seções e invocações, critérios de vitória com reforços vivos e testes pendentes. Guardião já alterado no código em 7f5c3d0, ainda não homologado.
