@@ -175,13 +175,13 @@ function makeInterior(s,region){
  const before=new Set(s.children.list);
  makeTowerStone(s);
  s.add.rectangle(600,550,1200,1100,0x181418).setDepth(-1);
- s.add.tileSprite(600,550,1120,880,'towerStone').setTint(region==='boss'?0x7e707c:0x9f9990).setDepth(-.9);
+ s.add.tileSprite(600,550,1120,880,'towerStone').setTint(region==='boss'?0x817079:region==='passage'?0x828e89:0x9f9990).setDepth(-.9);
  const wall=s.add.tileSprite(600,90,1200,180,'towerStone').setTint(0x5d5457).setDepth(-.5);
  s.add.tileSprite(35,550,70,1100,'towerStone').setTint(0x51484e).setDepth(-.5);
  s.add.tileSprite(1165,550,70,1100,'towerStone').setTint(0x51484e).setDepth(-.5);
  const g=s.add.graphics().setDepth(0);
  g.lineStyle(4,0x766457,.9).strokeRect(72,178,1056,790);
- g.fillStyle(region==='boss'?0x39212d:0x41252a,.75).fillRect(500,190,200,780);
+ g.fillStyle(region==='boss'?0x39212d:region==='passage'?0x253c39:0x41252a,.75).fillRect(500,190,200,780);
  g.lineStyle(3,0x8c6842,.85).strokeRect(500,190,200,780);
  for(let y=230;y<970;y+=110){g.lineStyle(2,0x94724a,.65).strokePoints([{x:600,y:y-20},{x:620,y},{x:600,y:y+20},{x:580,y}],true);}
  const blocks=[];
@@ -191,11 +191,24 @@ function makeInterior(s,region){
      towerDecor(s,'pillar',x,y,68,130);towerDecor(s,'brazier',x+(x<600?100:-100),y+30,35,88);blocks.push({x,y:y-10,r:26});
    }
    for(const x of [195,1005])towerDecor(s,'banner',x,190,44,140);
+   if(region==='passage'){
+     for(const x of [390,810])for(const y of [370,650]){
+       g.lineStyle(3,0x9b9c83,.65).strokeCircle(x,y,42);
+       g.lineStyle(2,0x738b81,.65).strokeRect(x-24,y-24,48,48);
+       g.lineBetween(x-30,y,x+30,y);g.lineBetween(x,y-30,x,y+30);
+     }
+     g.lineStyle(3,0x657b70,.8).strokeRect(105,215,990,730);
+   }else{
+     for(const x of [390,810]){g.lineStyle(3,0x9c8055,.65).strokeRect(x-45,230,90,690);}
+   }
  }else{
    towerPortal(s,600,1100,'bossSouth',174,135);
    g.fillStyle(0x2b202b).fillCircle(600,395,170);
    g.lineStyle(4,0x8d7358).strokeCircle(600,395,169);
    g.lineStyle(2,0x92728c,.7).strokeCircle(600,395,130);
+   g.lineStyle(5,0x99734e,.85).strokeCircle(600,395,190);
+   g.lineStyle(2,0x99734e,.65).strokeCircle(600,395,202);
+   for(const x of [150,1050]){g.lineStyle(4,0x8d7358,.7).strokeRect(x-32,220,64,690);}
    for(let i=0;i<8;i++){const a=i*Math.PI/4;g.lineBetween(600+130*Math.cos(a),395+130*Math.sin(a),600+169*Math.cos(a),395+169*Math.sin(a));}
    for(const x of [320,880]){towerDecor(s,'statue',x,300,93,175);towerDecor(s,'brazier',x,530,44,102);blocks.push({x,y:290,r:32},{x,y:520,r:22});}
    for(const x of [190,1010])towerDecor(s,'banner',x,185,46,145);
