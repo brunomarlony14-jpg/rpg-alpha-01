@@ -535,6 +535,14 @@ function showPhaseNotice(t){
 function startWave(t){wave++;rest=0;const composition=(towerPhase===1?[[3,0,0],[5,0,0],[4,3,0],[3,6,0],[0,8,2]]:[[0,4,2,0],[0,3,2,2],[0,0,3,3],[0,0,4,4],[0,0,5,5]])[wave-1];const [wild,soldiers,elites,ravoks=0]=composition,count=wild+soldiers+elites+ravoks;towerSpawned+=count;for(let i=0;i<count;i++){let a=i*2*Math.PI/count,x=480+285*Math.cos(a),y=320+185*Math.sin(a);if(dist(x,y,p.x,p.y)<100)y=p.y>320?135:505;let ravok=i>=wild+soldiers+elites,elite=!ravok&&i>=wild+soldiers,soldier=!ravok&&!elite&&i>=wild;let sprite=scene.add.sprite(x,y,ravok?'ravokidle':elite?'eliteidle':soldier?'soldieridle':'gidle',0).setDepth(3).setScale(ravok?.75:elite?visualHeight.elite/102:soldier?visualHeight.soldier/soldierReference.idle[0]:visualHeight.wild/47.5);let max=ravok?150:elite?225:soldier?125:75;let m={sprite,elite,soldier,ravok,hp:max,max,phase:'chase',until:0,hurt:0,dir:'down',target:null,role:elite?'aggressive':soldier?(i%2?'flank':'cautious'):['aggressive','aggressive','cautious','flank'][i%4],side:i%2?1:-1,speed:Phaser.Math.Between(105,135)*(elite?.8:1),ready:t+Phaser.Math.Between(250,1100),wind:elite?850:Phaser.Math.Between(450,650),recover:elite?950:Phaser.Math.Between(650,950),attacks:0,guardAt:t+1000};mobs.push(m);mobAnim(m,'idle');}}
 function damageMob(m,damage,t,kind,source){const o=m.sprite;if(m.hp<=0||m.phase==='dead')return;const facing={down:[0,1],up:[0,-1],right:[1,0],left:[-1,0]}[m.dir];const dx=source.x-o.x,dy=source.y-o.y;const front=(dx*facing[0]+dy*facing[1])/(Math.hypot(dx,dy)||1)>.5;if(m.soldier&&m.phase==='guard'){if(kind==='normal'&&front){m.hp-=Math.ceil(damage*.5);if(m.hp>0)return;}else{m.phase='recover';m.until=t+550;m.hp-=damage;}}else m.hp-=damage;if(m.hp<=0){m.phase='dead';mobAnim(m,'death');kills++;gainXP(m.ravok?20:m.elite?30:m.soldier?20:10);saveRecord();scene.time.delayedCall(m.ravok?1100:m.soldier?1100:800,()=>{if(o.scene)o.setVisible(false);});}else{m.hurt=t+(m.ravok?667:m.elite?335:m.soldier?335:creatureRuntime.wild.hurtMs);if(!m.ravok||m.phase!=='charge')mobAnim(m,'hurt');if(m.phase==='chase')m.ready=Math.max(m.ready,t+220);}}
 function towerHit(t){for(const m of mobs){let o=m.sprite,dx=o.x-p.x,dy=o.y-p.y,r=Math.hypot(dx,dy);if(m.hp<=0||r>76||(dx*face.x+dy*face.y)<0)continue;damageMob(m,Math.min(45,25+Math.floor((level-1)/2)*2),t,'normal',p);}}
+function mageEffect(m,action,x,y){
+ const key='magovfx_'+action;
+ if(!scene.anims.exists(key))return;
+ const fx=scene.add.sprite(x,y,key,0).setDepth(4).setScale(.75);
+ fx.once('animationcomplete',()=>fx.destroy());
+ scene.time.delayedCall(750,()=>{if(fx.scene)fx.destroy();});
+ fx.play(key);
+}
 // Experimental ranged AI; damage is resolved once at release.
 function mageUpdate(m,t,dt){
  const o=m.sprite,dx=p.x-o.x,dy=p.y-o.y,r=Math.hypot(dx,dy)||1;
@@ -546,12 +554,12 @@ function mageUpdate(m,t,dt){
    if(m.phase==='windup'&&t>=m.until){m.phase='strike';m.until=t+182;mobAnim(m,'attack');}
    else if(m.phase==='strike'&&t>=m.until){
      if(dist(p.x,p.y,q.x,q.y)<=48&&t>=invUntil&&t>=towerDamageUntil){takeDamage(22);towerDamageUntil=t+300;actionUntil=0;hurtUntil=t+300;actionDir=direction(face);animate('hurt',actionDir);}
-     m.phase='release';m.until=t+273;
+     mageEffect(m,'release',q.x,q.y);m.phase='release';m.until=t+273;
    }return;
  }
  if(m.phase==='release'){if(t>=m.until){m.phase='recover';m.until=t+900;}return;}
  m.dir=direction({x:dx,y:dy});
- if(r>=105&&r<=240&&t>=m.ready){m.target={x:p.x,y:p.y};m.phase='windup';m.until=t+850;mobAnim(m,'cast');return;}
+ if(r>=105&&r<=240&&t>=m.ready){m.target={x:p.x,y:p.y};m.phase='windup';m.until=t+850;mobAnim(m,'cast');mageEffect(m,'charge',o.x,o.y-20);return;}
  const radial=r<105?-1:r>200?1:0;
  if(radial){m.dir=direction({x:dx*radial,y:dy*radial});move(o,dx/r*radial*m.speed*dt,dy/r*radial*m.speed*dt);mobAnim(m,'walk');}else mobAnim(m,'idle');
 }
