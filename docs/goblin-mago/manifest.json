@@ -1,0 +1,293 @@
+{
+  "id": "goblin_mago",
+  "alias": "goblin_selvagem_ii",
+  "status": "aguardando_homologacao",
+  "frameSize": 128,
+  "directions": [
+    "down",
+    "right",
+    "up",
+    "left"
+  ],
+  "origin": {
+    "x": 0.5,
+    "y": 0.9453125,
+    "status": "proposta"
+  },
+  "animations": {
+    "idle": {
+      "file": "goblin_mago/idle.png",
+      "dimensions": [
+        512,
+        512
+      ],
+      "frameCount": 4,
+      "directionRanges": {
+        "down": [
+          0,
+          3
+        ],
+        "right": [
+          4,
+          7
+        ],
+        "up": [
+          8,
+          11
+        ],
+        "left": [
+          12,
+          15
+        ]
+      },
+      "fps": 5,
+      "repeat": -1,
+      "catalog": [
+        4,
+        5,
+        -1
+      ]
+    },
+    "walk": {
+      "file": "goblin_mago/walk.png",
+      "dimensions": [
+        1024,
+        512
+      ],
+      "frameCount": 8,
+      "directionRanges": {
+        "down": [
+          0,
+          7
+        ],
+        "right": [
+          8,
+          15
+        ],
+        "up": [
+          16,
+          23
+        ],
+        "left": [
+          24,
+          31
+        ]
+      },
+      "fps": 10,
+      "repeat": -1,
+      "catalog": [
+        8,
+        10,
+        -1
+      ]
+    },
+    "run": {
+      "file": "goblin_mago/run.png",
+      "dimensions": [
+        768,
+        512
+      ],
+      "frameCount": 6,
+      "directionRanges": {
+        "down": [
+          0,
+          5
+        ],
+        "right": [
+          6,
+          11
+        ],
+        "up": [
+          12,
+          17
+        ],
+        "left": [
+          18,
+          23
+        ]
+      },
+      "fps": 14,
+      "repeat": -1,
+      "catalog": [
+        6,
+        14,
+        -1
+      ]
+    },
+    "cast": {
+      "file": "goblin_mago/cast.png",
+      "dimensions": [
+        512,
+        512
+      ],
+      "frameCount": 4,
+      "directionRanges": {
+        "down": [
+          0,
+          3
+        ],
+        "right": [
+          4,
+          7
+        ],
+        "up": [
+          8,
+          11
+        ],
+        "left": [
+          12,
+          15
+        ]
+      },
+      "fps": 7,
+      "repeat": 0,
+      "catalog": [
+        4,
+        7,
+        0
+      ]
+    },
+    "attack": {
+      "file": "goblin_mago/attack.png",
+      "dimensions": [
+        640,
+        512
+      ],
+      "frameCount": 5,
+      "directionRanges": {
+        "down": [
+          0,
+          4
+        ],
+        "right": [
+          5,
+          9
+        ],
+        "up": [
+          10,
+          14
+        ],
+        "left": [
+          15,
+          19
+        ]
+      },
+      "fps": 11,
+      "repeat": 0,
+      "catalog": [
+        5,
+        11,
+        0
+      ]
+    },
+    "hurt": {
+      "file": "goblin_mago/hurt.png",
+      "dimensions": [
+        512,
+        512
+      ],
+      "frameCount": 4,
+      "directionRanges": {
+        "down": [
+          0,
+          3
+        ],
+        "right": [
+          4,
+          7
+        ],
+        "up": [
+          8,
+          11
+        ],
+        "left": [
+          12,
+          15
+        ]
+      },
+      "fps": 12,
+      "repeat": 0,
+      "catalog": [
+        4,
+        12,
+        0
+      ]
+    },
+    "death": {
+      "file": "goblin_mago/death.png",
+      "dimensions": [
+        768,
+        512
+      ],
+      "frameCount": 6,
+      "directionRanges": {
+        "down": [
+          0,
+          5
+        ],
+        "right": [
+          6,
+          11
+        ],
+        "up": [
+          12,
+          17
+        ],
+        "left": [
+          18,
+          23
+        ]
+      },
+      "fps": 8,
+      "repeat": 0,
+      "catalog": [
+        6,
+        8,
+        0
+      ]
+    }
+  },
+  "effects": {
+    "charge": {
+      "file": "goblin_mago/vfx_charge.png",
+      "frameCount": 6,
+      "frameSize": 128,
+      "fps": 10,
+      "repeat": 0,
+      "origin": [
+        0.5,
+        0.5
+      ]
+    },
+    "release": {
+      "file": "goblin_mago/vfx_release.png",
+      "frameCount": 6,
+      "frameSize": 128,
+      "fps": 12,
+      "repeat": 0,
+      "origin": [
+        0.5,
+        0.5
+      ]
+    }
+  },
+  "visualCue": {
+    "releaseFrameZeroBased": 2,
+    "onlyVisual": true
+  },
+  "walkV3Sha256": "cd0626082313c3aa8d821197bc4e1e41f1e37f51974736f4a4ee53d04671316b",
+  "repoModified": false,
+  "phaserRunTest": false,
+  "androidTest": false,
+  "catalogReference": {
+    "branch": "feature/057-consolidacao",
+    "blob": "e8801a03ac79c858fe394deb07982b178ab802dd",
+    "mockTest": "pass",
+    "proposedFolder": "criaturas/goblin_mago",
+    "proposedTexturePrefix": "mago"
+  },
+  "totalBodyFrames": 148,
+  "totalEffectFrames": 12,
+  "textureSetCompressedBytes": 3067802,
+  "estimatedUncompressedRGBABytes": 10485760
+}
