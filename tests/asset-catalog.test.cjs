@@ -51,7 +51,7 @@ for(const mode of ['arena','laboratory']){
    assert(src,'Texture missing for '+key);
  }
 }
-assert.deepEqual(Object.keys(catalog.entries),['protagonista','goblin_selvagem','goblin_soldado','goblin_elite','ravok']);
+assert.deepEqual(Object.keys(catalog.entries),['protagonista','goblin_selvagem','goblin_mago','goblin_soldado','goblin_elite','ravok']);
 assert.deepEqual(catalog.trainingActions.wild,['idle','walk','attack','hurt','death']);
 const heights=catalog.visualHeights(.78);
 assert.equal(heights.wild,52*1.15*.78);
