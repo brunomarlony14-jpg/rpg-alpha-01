@@ -23,6 +23,11 @@
       directions: directions.goblin,
       actions: {idle:[4,7,-1],walk:[4,12,-1],attack:[4,12,0],hurt:[4,15,0],death:[6,8,0]}
     },
+    goblin_mago: {
+      folder: 'criaturas/goblin_mago', texturePrefix: 'mago', frameSize: 128,
+      directions: directions.goblin,
+      actions: {idle:[4,5,-1],walk:[8,10,-1],run:[6,14,-1],cast:[4,7,0],attack:[5,11,0],hurt:[4,12,0],death:[6,8,0]}
+    },
     goblin_soldado: {
       folder: 'criaturas/goblin_soldado', texturePrefix: 'soldier', frameSize: 128,
       query: '?v=soldado-remaster-01', directions: directions.goblin,
@@ -46,8 +51,8 @@
     return value;
   }
   freeze(entries);
-  const loadOrder = ['ravok','goblin_soldado','goblin_elite','protagonista','goblin_selvagem'];
-  const animationOrder = ['protagonista','ravok','goblin_soldado','goblin_elite','goblin_selvagem'];
+  const loadOrder = ['goblin_mago','ravok','goblin_soldado','goblin_elite','protagonista','goblin_selvagem'];
+  const animationOrder = ['goblin_mago','protagonista','ravok','goblin_soldado','goblin_elite','goblin_selvagem'];
   function textureKey(entry, action) { return entry.texturePrefix + action; }
   function selectIds(order, ids) {
     if (ids === undefined) return order;
