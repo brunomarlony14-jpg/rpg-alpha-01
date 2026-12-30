@@ -141,7 +141,7 @@ function startAttempt(){
   attempt++;
   loader.hidden=false;retry.hidden=true;
   message.textContent='Carregando ambiente…';detail.textContent='Conectando ao ambiente…';
-  const target=new URL(zone==='exterior'?'arena/index.html?v=056b':'laboratory/index.html?v=056b',siteRoot);
+  const target=new URL(zone==='exterior'?'arena/index.html?v=057-mago-01':'laboratory/index.html?v=057-mago-01',siteRoot);
   if(attempt>1)target.searchParams.set('tentativa',String(attempt));
   const next=document.createElement('iframe');next.className='nx-game-frame';
   next.title='Ambiente de jogo NEXORYN';next.setAttribute('allow','fullscreen');next.setAttribute('allowfullscreen','');
