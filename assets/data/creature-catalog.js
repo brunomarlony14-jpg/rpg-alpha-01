@@ -86,6 +86,7 @@
     }
   }
   const trainingActions = freeze({
+    mage:Object.keys(entries.goblin_mago.actions),
     wild:Object.keys(entries.goblin_selvagem.actions),
     soldier:Object.keys(entries.goblin_soldado.actions),
     elite:Object.keys(entries.goblin_elite.actions),
@@ -96,6 +97,7 @@
     return {wild:52*1.15*wildHeightRatio,soldier:52*1.15*.85,elite:52*1.15*1.15};
   }
   function mobVisualScale(m,action,heights) {
+    if(m.mage)return heights.soldier/106;
     if(m.ravok)return .8625;
     if(m.elite)return heights.elite/102;
     if(!m.soldier)return heights.wild/47.5;
