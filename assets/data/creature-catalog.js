@@ -56,7 +56,7 @@
   const animationOrder = ['goblin_mago','protagonista','ravok','goblin_soldado','goblin_elite','goblin_selvagem'];
   function textureKey(entry, action) { return entry.texturePrefix + action; }
   function selectIds(order, ids) {
-    if (ids === undefined) return order;
+    if (ids === undefined) return order.filter(id => id !== 'goblin_mago');
     if (!Array.isArray(ids) || ids.some(id => !Object.prototype.hasOwnProperty.call(entries,id))) throw new Error('Seleção de criaturas inválida');
     const selected = new Set(ids);
     return order.filter(id => selected.has(id));
