@@ -23,6 +23,12 @@
       directions: directions.goblin,
       actions: {idle:[4,7,-1],walk:[4,12,-1],attack:[4,12,0],hurt:[4,15,0],death:[6,8,0]}
     },
+    goblin_mago: {
+      folder: 'criaturas/goblin_mago', texturePrefix: 'mago', frameSize: 128,
+      directions: directions.goblin,
+      effects: {vfx_charge:[6,10],vfx_release:[6,12]},
+      actions: {idle:[4,5,-1],walk:[8,10,-1],run:[6,14,-1],cast:[4,7,0],attack:[5,11,0],hurt:[4,12,0],death:[6,8,0]}
+    },
     goblin_soldado: {
       folder: 'criaturas/goblin_soldado', texturePrefix: 'soldier', frameSize: 128,
       query: '?v=soldado-remaster-01', directions: directions.goblin,
@@ -46,11 +52,11 @@
     return value;
   }
   freeze(entries);
-  const loadOrder = ['ravok','goblin_soldado','goblin_elite','protagonista','goblin_selvagem'];
-  const animationOrder = ['protagonista','ravok','goblin_soldado','goblin_elite','goblin_selvagem'];
+  const loadOrder = ['goblin_mago','ravok','goblin_soldado','goblin_elite','protagonista','goblin_selvagem'];
+  const animationOrder = ['goblin_mago','protagonista','ravok','goblin_soldado','goblin_elite','goblin_selvagem'];
   function textureKey(entry, action) { return entry.texturePrefix + action; }
   function selectIds(order, ids) {
-    if (ids === undefined) return order;
+    if (ids === undefined) return order.filter(id => id !== 'goblin_mago');
     if (!Array.isArray(ids) || ids.some(id => !Object.prototype.hasOwnProperty.call(entries,id))) throw new Error('Seleção de criaturas inválida');
     const selected = new Set(ids);
     return order.filter(id => selected.has(id));
@@ -58,7 +64,7 @@
   function loadSprites(loader, base='../assets/', ids, textures) {
     for (const id of selectIds(loadOrder, ids)) {
       const entry=entries[id];
-      for (const action of Object.keys(entry.actions)) {
+      for (const action of Object.keys({...entry.actions,...entry.effects})) {
         if (textures?.exists(textureKey(entry, action))) continue;
         loader.spritesheet(textureKey(entry, action), base+entry.folder+'/'+action+'.png'+(entry.query||''), {frameWidth:entry.frameSize,frameHeight:entry.frameSize});
       }
@@ -67,6 +73,10 @@
   function registerAnimations(scene, ids) {
     for (const id of selectIds(animationOrder, ids)) {
       const entry=entries[id];
+      for(const [action,[count,rate]] of Object.entries(entry.effects||{})){
+        const key=textureKey(entry,action);
+        if(!scene.anims.exists?.(key))scene.anims.create({key,frames:scene.anims.generateFrameNumbers(key,{start:0,end:count-1}),frameRate:rate,repeat:0});
+      }
       for (const [action,[count,rate,repeat]] of Object.entries(entry.actions)) {
         const key=textureKey(entry,action);
         const dirs=entry.directionOverrides?.[action]||entry.directions;
@@ -81,6 +91,7 @@
     }
   }
   const trainingActions = freeze({
+    mage:Object.keys(entries.goblin_mago.actions),
     wild:Object.keys(entries.goblin_selvagem.actions),
     soldier:Object.keys(entries.goblin_soldado.actions),
     elite:Object.keys(entries.goblin_elite.actions),
@@ -91,6 +102,7 @@
     return {wild:52*1.15*wildHeightRatio,soldier:52*1.15*.85,elite:52*1.15*1.15};
   }
   function mobVisualScale(m,action,heights) {
+    if(m.mage)return heights.soldier/106;
     if(m.ravok)return .8625;
     if(m.elite)return heights.elite/102;
     if(!m.soldier)return heights.wild/47.5;

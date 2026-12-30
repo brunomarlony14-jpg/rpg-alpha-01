@@ -1,0 +1,263 @@
+{
+  "result": "PASS",
+  "scope": "Node mock of catalog loader/register animations; in-memory proposed entry, no repository changes; NOT Phaser runtime or Android",
+  "catalogBlob": "e8801a03ac79c858fe394deb07982b178ab802dd",
+  "catalogRef": "feature/057-consolidacao",
+  "loadedTextures": [
+    {
+      "key": "magoidle",
+      "url": "../assets/criaturas/goblin_mago/idle.png",
+      "opts": {
+        "frameWidth": 128,
+        "frameHeight": 128
+      }
+    },
+    {
+      "key": "magowalk",
+      "url": "../assets/criaturas/goblin_mago/walk.png",
+      "opts": {
+        "frameWidth": 128,
+        "frameHeight": 128
+      }
+    },
+    {
+      "key": "magorun",
+      "url": "../assets/criaturas/goblin_mago/run.png",
+      "opts": {
+        "frameWidth": 128,
+        "frameHeight": 128
+      }
+    },
+    {
+      "key": "magocast",
+      "url": "../assets/criaturas/goblin_mago/cast.png",
+      "opts": {
+        "frameWidth": 128,
+        "frameHeight": 128
+      }
+    },
+    {
+      "key": "magoattack",
+      "url": "../assets/criaturas/goblin_mago/attack.png",
+      "opts": {
+        "frameWidth": 128,
+        "frameHeight": 128
+      }
+    },
+    {
+      "key": "magohurt",
+      "url": "../assets/criaturas/goblin_mago/hurt.png",
+      "opts": {
+        "frameWidth": 128,
+        "frameHeight": 128
+      }
+    },
+    {
+      "key": "magodeath",
+      "url": "../assets/criaturas/goblin_mago/death.png",
+      "opts": {
+        "frameWidth": 128,
+        "frameHeight": 128
+      }
+    }
+  ],
+  "registeredAnimations": [
+    {
+      "key": "magoidle-down",
+      "start": 0,
+      "end": 3,
+      "fps": 5,
+      "repeat": -1
+    },
+    {
+      "key": "magoidle-right",
+      "start": 4,
+      "end": 7,
+      "fps": 5,
+      "repeat": -1
+    },
+    {
+      "key": "magoidle-up",
+      "start": 8,
+      "end": 11,
+      "fps": 5,
+      "repeat": -1
+    },
+    {
+      "key": "magoidle-left",
+      "start": 12,
+      "end": 15,
+      "fps": 5,
+      "repeat": -1
+    },
+    {
+      "key": "magowalk-down",
+      "start": 0,
+      "end": 7,
+      "fps": 10,
+      "repeat": -1
+    },
+    {
+      "key": "magowalk-right",
+      "start": 8,
+      "end": 15,
+      "fps": 10,
+      "repeat": -1
+    },
+    {
+      "key": "magowalk-up",
+      "start": 16,
+      "end": 23,
+      "fps": 10,
+      "repeat": -1
+    },
+    {
+      "key": "magowalk-left",
+      "start": 24,
+      "end": 31,
+      "fps": 10,
+      "repeat": -1
+    },
+    {
+      "key": "magorun-down",
+      "start": 0,
+      "end": 5,
+      "fps": 14,
+      "repeat": -1
+    },
+    {
+      "key": "magorun-right",
+      "start": 6,
+      "end": 11,
+      "fps": 14,
+      "repeat": -1
+    },
+    {
+      "key": "magorun-up",
+      "start": 12,
+      "end": 17,
+      "fps": 14,
+      "repeat": -1
+    },
+    {
+      "key": "magorun-left",
+      "start": 18,
+      "end": 23,
+      "fps": 14,
+      "repeat": -1
+    },
+    {
+      "key": "magocast-down",
+      "start": 0,
+      "end": 3,
+      "fps": 7,
+      "repeat": 0
+    },
+    {
+      "key": "magocast-right",
+      "start": 4,
+      "end": 7,
+      "fps": 7,
+      "repeat": 0
+    },
+    {
+      "key": "magocast-up",
+      "start": 8,
+      "end": 11,
+      "fps": 7,
+      "repeat": 0
+    },
+    {
+      "key": "magocast-left",
+      "start": 12,
+      "end": 15,
+      "fps": 7,
+      "repeat": 0
+    },
+    {
+      "key": "magoattack-down",
+      "start": 0,
+      "end": 4,
+      "fps": 11,
+      "repeat": 0
+    },
+    {
+      "key": "magoattack-right",
+      "start": 5,
+      "end": 9,
+      "fps": 11,
+      "repeat": 0
+    },
+    {
+      "key": "magoattack-up",
+      "start": 10,
+      "end": 14,
+      "fps": 11,
+      "repeat": 0
+    },
+    {
+      "key": "magoattack-left",
+      "start": 15,
+      "end": 19,
+      "fps": 11,
+      "repeat": 0
+    },
+    {
+      "key": "magohurt-down",
+      "start": 0,
+      "end": 3,
+      "fps": 12,
+      "repeat": 0
+    },
+    {
+      "key": "magohurt-right",
+      "start": 4,
+      "end": 7,
+      "fps": 12,
+      "repeat": 0
+    },
+    {
+      "key": "magohurt-up",
+      "start": 8,
+      "end": 11,
+      "fps": 12,
+      "repeat": 0
+    },
+    {
+      "key": "magohurt-left",
+      "start": 12,
+      "end": 15,
+      "fps": 12,
+      "repeat": 0
+    },
+    {
+      "key": "magodeath-down",
+      "start": 0,
+      "end": 5,
+      "fps": 8,
+      "repeat": 0
+    },
+    {
+      "key": "magodeath-right",
+      "start": 6,
+      "end": 11,
+      "fps": 8,
+      "repeat": 0
+    },
+    {
+      "key": "magodeath-up",
+      "start": 12,
+      "end": 17,
+      "fps": 8,
+      "repeat": 0
+    },
+    {
+      "key": "magodeath-left",
+      "start": 18,
+      "end": 23,
+      "fps": 8,
+      "repeat": 0
+    }
+  ],
+  "selectiveLoadSkip": "PASS"
+}

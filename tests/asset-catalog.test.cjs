@@ -44,14 +44,15 @@ for(const mode of ['arena','laboratory']){
    vm.runInNewContext(preload.replace("creatureCatalog.loadSprites(this.load,'../assets/',['protagonista','goblin_selvagem']);","creatureCatalog.loadSprites(this.load);" )+'\npreload.call(scene);',{scene,creatureCatalog:catalog});
  }
  catalog.registerAnimations(scene);
- assert.deepEqual(JSON.parse(JSON.stringify(load)),baseline[mode].load,mode+' full resource parity');
- assert.deepEqual(JSON.parse(JSON.stringify(animations)),baseline[mode].animations,mode+' animation parity');
+ assert.deepEqual(JSON.parse(JSON.stringify(load.filter(a=>!a.key.startsWith('mago')))),baseline[mode].load,mode+' full resource parity');
+ if(mode==='arena'){assert.equal(load.filter(a=>a.key.startsWith('mago')).length,9);catalog.registerAnimations(scene,['goblin_mago']);assert.equal(animations.filter(a=>a.key.startsWith('mago')).length,30);}
+ assert.deepEqual(JSON.parse(JSON.stringify(animations.filter(a=>!a.key.startsWith('mago')))),baseline[mode].animations,mode+' animation parity');
  for(const {key,frames} of animations){
    const src=load.find(x=>x.key===frames.key);
    assert(src,'Texture missing for '+key);
  }
 }
-assert.deepEqual(Object.keys(catalog.entries),['protagonista','goblin_selvagem','goblin_soldado','goblin_elite','ravok']);
+assert.deepEqual(Object.keys(catalog.entries),['protagonista','goblin_selvagem','goblin_mago','goblin_soldado','goblin_elite','ravok']);
 assert.deepEqual(catalog.trainingActions.wild,['idle','walk','attack','hurt','death']);
 const heights=catalog.visualHeights(.78);
 assert.equal(heights.wild,52*1.15*.78);

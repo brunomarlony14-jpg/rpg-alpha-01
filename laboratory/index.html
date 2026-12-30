@@ -14,7 +14,7 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101014;tou
 <script>window.arenaErrors=[];window.addEventListener('error',function(e){const msg=(e.message||'Falha de recurso')+' '+(e.filename||'')+':'+(e.lineno||0);window.arenaErrors.push(msg);console.error(msg,e.error);if(!window.arenaReady){const d=document.getElementById('bootError')||document.createElement('div');d.id='bootError';d.style.cssText='position:fixed;top:40px;left:8px;right:8px;z-index:9999;background:#611;color:white;padding:8px;pointer-events:none';d.textContent='Inicialização: '+msg;document.body.appendChild(d);}else{const b=document.getElementById('diag');if(b)b.textContent='Diagnóstico ('+window.arenaErrors.length+')';}});</script>
 <script src="../assets/vendor/phaser-3.90.0.min.js">
 </script>
-<script src="../assets/data/creature-catalog.js?v=056a"></script>
+<script src="../assets/data/creature-catalog.js?v=057-mago-02"></script>
 <script src="../assets/systems/load-diagnostics.js"></script>
 <script src="../assets/systems/bestiary-browser.js"></script>
 <script src="../assets/systems/creature-loader.js"></script>
@@ -423,11 +423,11 @@ skillLabel.setAlign('center');ultimateLabel.setAlign('center');refreshSkillButto
         };
         knob.setPosition(joyX,joyY)
     });
-    const panel=document.createElement('div');panel.id='nxTestPanel';panel.style.cssText='position:fixed;top:4px;right:calc(50% + 42px);z-index:20;background:#24172c;color:white;padding:5px;font:12px sans-serif;max-width:46vw';panel.innerHTML='<details><summary>TESTES</summary><label style="display:block">Criatura <select id="creatureSelect" aria-label="Criatura" style="max-width:100%"><option value="wild">Goblin Selvagem I</option><option value="soldier">Goblin Soldado</option><option value="elite">Goblin de Elite</option><option value="ravok">Javali Infernal (Ravok)</option></select></label><small id="nxCreatureLoadStatus" role="status"></small><button id="mode">IA ligada</button><select id="an" aria-label="Animação"></select><select id="di" aria-label="Direção"><option value="down">Frente</option><option value="right">Direita</option><option value="up">Costas</option><option value="left">Esquerda</option></select><button id="replay">Repetir</button><button id="posePause">Pausar pose</button><button id="creatureBar">Ocultar barra</button><label>Velocidade <input id="speed" type="range" min="0.5" max="2" step="0.25" value="1"></label><button id="reset">Reiniciar</button><hr><b>Bestiário visual NOVA</b><label>Família <select id="nxVisualFamily" disabled style="max-width:100%"></select></label><label>Ficha <select id="nxVisualCreature" disabled style="max-width:100%"></select></label><small id="nxVisualStatus" role="status">Carregando catálogo…</small></details>';document.body.append(panel);if(window.NexorynVisualBrowser)window.NexorynVisualBrowser.mount(panel);else panel.querySelector("#nxVisualStatus").textContent="Bestiário indisponível";const el=id=>document.getElementById(id);const actions={idle:'Repouso',walk:'Caminhada',run:'Corrida',attack:'Ataque',guard:'Defesa',impact:'Impacto',prepare:'Preparação',charge:'Investida',hurt:'Dano',death:'Morte'};
+    const panel=document.createElement('div');panel.id='nxTestPanel';panel.style.cssText='position:fixed;top:4px;right:calc(50% + 42px);z-index:20;background:#24172c;color:white;padding:5px;font:12px sans-serif;max-width:46vw';panel.innerHTML='<details><summary>TESTES</summary><label style="display:block">Criatura <select id="creatureSelect" aria-label="Criatura" style="max-width:100%"><option value="wild">Goblin Selvagem I</option><option value="mage">Goblin Mago (experimental)</option><option value="soldier">Goblin Soldado</option><option value="elite">Goblin de Elite</option><option value="ravok">Javali Infernal (Ravok)</option></select></label><small id="nxCreatureLoadStatus" role="status"></small><button id="mode">IA ligada</button><select id="an" aria-label="Animação"></select><select id="di" aria-label="Direção"><option value="down">Frente</option><option value="right">Direita</option><option value="up">Costas</option><option value="left">Esquerda</option></select><button id="replay">Repetir</button><button id="posePause">Pausar pose</button><button id="creatureBar">Ocultar barra</button><label>Velocidade <input id="speed" type="range" min="0.5" max="2" step="0.25" value="1"></label><button id="reset">Reiniciar</button><hr><b>Bestiário visual NOVA</b><label>Família <select id="nxVisualFamily" disabled style="max-width:100%"></select></label><label>Ficha <select id="nxVisualCreature" disabled style="max-width:100%"></select></label><small id="nxVisualStatus" role="status">Carregando catálogo…</small></details>';document.body.append(panel);if(window.NexorynVisualBrowser)window.NexorynVisualBrowser.mount(panel);else panel.querySelector("#nxVisualStatus").textContent="Bestiário indisponível";const el=id=>document.getElementById(id);const actions={cast:'Conjuração',idle:'Repouso',walk:'Caminhada',run:'Corrida',attack:'Ataque',guard:'Defesa',impact:'Impacto',prepare:'Preparação',charge:'Investida',hurt:'Dano',death:'Morte'};
     const updateActions=()=>{const choices=trainingActions[el('creatureSelect').value];const chosen=el('an').value;el('an').replaceChildren(...choices.map(k=>new Option(actions[k],k)));if(choices.includes(chosen))el('an').value=chosen;};
     const syncPanel=()=>{el('mode').textContent=manual?'IA desligada':'IA ligada';for(const id of ['an','di','speed','replay','posePause'])el(id).disabled=!manual;el('posePause').textContent=trainingPaused?'Retomar pose':'Pausar pose';};
     const preview=()=>{if(training&&manual){previewTraining(el('an').value,el('di').value,+el('speed').value);syncPanel();}};
-    const runtimeIds={wild:'goblin_selvagem',soldier:'goblin_soldado',elite:'goblin_elite',ravok:'ravok'};
+    const runtimeIds={mage:'goblin_mago',wild:'goblin_selvagem',soldier:'goblin_soldado',elite:'goblin_elite',ravok:'ravok'};
     const selectiveLoader=window.NexorynCreatureLoader.create(this,creatureCatalog);
     let activeCreature=el('creatureSelect').value;
     el('creatureSelect').onchange=async()=>{
@@ -442,7 +442,7 @@ skillLabel.setAlign('center');ultimateLabel.setAlign('center');refreshSkillButto
         if(selectiveLoader)await selectiveLoader.ensure(runtimeIds[requested]);
         if(!panel.isConnected)return;
         select.value=requested;updateActions();
-        if(training){spawnTraining(requested);preview();}
+        if(requested==='mage')manual=true;if(training){spawnTraining(requested);preview();}
         activeCreature=requested;status.textContent='Recursos disponíveis';
       }catch(error){select.value=activeCreature;updateActions();status.textContent='Falha ao selecionar criatura. Tente novamente.';console.error(error);}
       finally{controls.forEach((c,i)=>c.disabled=disabled[i]);syncPanel();}
@@ -467,10 +467,10 @@ skillLabel.setAlign('center');ultimateLabel.setAlign('center');refreshSkillButto
       }finally{controls.forEach((c,i)=>c.disabled=previous[i]);}
       start();
     };
-    const allEnemies=Object.values(runtimeIds);
+    const allEnemies=Object.entries(runtimeIds).filter(([k])=>k!=='mage').map(([,id])=>id);
     el('towerStart').onclick=()=>enterMode(allEnemies,()=>{panel.style.display='none';menu.remove();beginStats();buildExterior(this);});
     el('oldTower').onclick=()=>enterMode(allEnemies,()=>{tower=true;kills=0;towerSpawned=0;e.setVisible(false);panel.style.display='none';menu.remove();beginStats();startWave(this.time.now);});
-    el('freeStart').onclick=()=>enterMode([runtimeIds[activeCreature]],()=>{menu.remove();beginStats();training=true;e.setVisible(false);spawnTraining(activeCreature);});const back=document.createElement('button');back.textContent='Menu';back.style.cssText='position:fixed;top:4px;left:50%;transform:translateX(-50%);z-index:22;';back.onclick=()=>location.reload();document.body.append(back);const full=document.createElement('button');full.id='nxLegacyFull';full.textContent='Tela cheia';full.style.cssText='position:fixed;top:4px;left:calc(50% + 42px);z-index:22;padding:5px 10px;background:#24172c;color:white;border:1px solid #9b7945;border-radius:4px';full.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else throw Error('unsupported');}catch(e){full.textContent='Abra no Chrome';}scheduleViewport();};document.body.append(full);
+    el('freeStart').onclick=()=>enterMode([runtimeIds[activeCreature]],()=>{menu.remove();beginStats();training=true;e.setVisible(false);if(activeCreature==='mage')manual=true;spawnTraining(activeCreature);preview();syncPanel();});const back=document.createElement('button');back.textContent='Menu';back.style.cssText='position:fixed;top:4px;left:50%;transform:translateX(-50%);z-index:22;';back.onclick=()=>location.reload();document.body.append(back);const full=document.createElement('button');full.id='nxLegacyFull';full.textContent='Tela cheia';full.style.cssText='position:fixed;top:4px;left:calc(50% + 42px);z-index:22;padding:5px 10px;background:#24172c;color:white;border:1px solid #9b7945;border-radius:4px';full.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else throw Error('unsupported');}catch(e){full.textContent='Abra no Chrome';}scheduleViewport();};document.body.append(full);
     const orientation=matchMedia('(orientation: portrait)');const syncOrientation=()=>{if(orientation.matches){joy=null;vec={x:0,y:0};knob.setPosition(joyX,joyY);this.scene.pause();}else this.scene.resume(); scheduleViewport();};orientation.addEventListener('change',syncOrientation);syncOrientation();
     const fps=document.createElement('div');fps.id='labFps';fps.style.cssText='position:fixed;bottom:4px;left:50%;transform:translateX(-50%);color:white;background:#0009;padding:3px 8px;font:12px monospace;z-index:18;pointer-events:none';document.body.append(fps);setupVillageInteraction();keys=this.input.keyboard.addKeys('W,A,S,D,UP,DOWN,LEFT,RIGHT,SPACE,SHIFT');window.arenaReady=true;document.getElementById('bootError')?.remove();
 }
@@ -522,7 +522,7 @@ function saveRecord(){if(tower&&kills>record){record=kills;try{localStorage.setI
 const visualHeight=creatureCatalog.visualHeights(creatureRuntime.wild.heightRatio);
 const soldierReference=creatureCatalog.soldierReference;
 function mobVisualScale(m,n){return creatureCatalog.mobVisualScale(m,n,visualHeight);}
-function mobAnim(m,n){let k=(m.ravok?'ravok':m.elite?'elite':m.soldier?'soldier':'g')+n+'-'+m.dir;if(m.sprite.anims.currentAnim?.key!==k){if(!scene.anims.exists(k)){console.error("Animação ausente:",k);return;}m.sprite.setScale(mobVisualScale(m,n)*1.1);m.sprite.play(k);m.sprite.anims.resume();}}
+function mobAnim(m,n){let k=(m.mage?'mago':m.ravok?'ravok':m.elite?'elite':m.soldier?'soldier':'g')+n+'-'+m.dir;if(m.sprite.anims.currentAnim?.key!==k){if(!scene.anims.exists(k)){console.error("Animação ausente:",k);return;}m.sprite.setScale(mobVisualScale(m,n)*1.1);m.sprite.play(k);m.sprite.anims.resume();}}
 let phaseNotice=null;
 function showPhaseNotice(t){
  const bg=scene.add.rectangle(480,280,500,190,0x17121e,.96).setStrokeStyle(2,0x9b7945).setDepth(20);
@@ -535,6 +535,34 @@ function showPhaseNotice(t){
 function startWave(t){wave++;rest=0;const composition=(towerPhase===1?[[3,0,0],[5,0,0],[4,3,0],[3,6,0],[0,8,2]]:[[0,4,2,0],[0,3,2,2],[0,0,3,3],[0,0,4,4],[0,0,5,5]])[wave-1];const [wild,soldiers,elites,ravoks=0]=composition,count=wild+soldiers+elites+ravoks;towerSpawned+=count;for(let i=0;i<count;i++){let a=i*2*Math.PI/count,x=480+285*Math.cos(a),y=320+185*Math.sin(a);if(dist(x,y,p.x,p.y)<100)y=p.y>320?135:505;let ravok=i>=wild+soldiers+elites,elite=!ravok&&i>=wild+soldiers,soldier=!ravok&&!elite&&i>=wild;let sprite=scene.add.sprite(x,y,ravok?'ravokidle':elite?'eliteidle':soldier?'soldieridle':'gidle',0).setDepth(3).setScale(ravok?.75:elite?visualHeight.elite/102:soldier?visualHeight.soldier/soldierReference.idle[0]:visualHeight.wild/47.5);let max=ravok?150:elite?225:soldier?125:75;let m={sprite,elite,soldier,ravok,hp:max,max,phase:'chase',until:0,hurt:0,dir:'down',target:null,role:elite?'aggressive':soldier?(i%2?'flank':'cautious'):['aggressive','aggressive','cautious','flank'][i%4],side:i%2?1:-1,speed:Phaser.Math.Between(105,135)*(elite?.8:1),ready:t+Phaser.Math.Between(250,1100),wind:elite?850:Phaser.Math.Between(450,650),recover:elite?950:Phaser.Math.Between(650,950),attacks:0,guardAt:t+1000};mobs.push(m);mobAnim(m,'idle');}}
 function damageMob(m,damage,t,kind,source){const o=m.sprite;if(m.hp<=0||m.phase==='dead')return;const facing={down:[0,1],up:[0,-1],right:[1,0],left:[-1,0]}[m.dir];const dx=source.x-o.x,dy=source.y-o.y;const front=(dx*facing[0]+dy*facing[1])/(Math.hypot(dx,dy)||1)>.5;if(m.soldier&&m.phase==='guard'){if(kind==='normal'&&front){m.hp-=Math.ceil(damage*.5);if(m.hp>0)return;}else{m.phase='recover';m.until=t+550;m.hp-=damage;}}else m.hp-=damage;if(m.hp<=0){m.phase='dead';mobAnim(m,'death');kills++;gainXP(m.ravok?20:m.elite?30:m.soldier?20:10);saveRecord();scene.time.delayedCall(m.ravok?1100:m.soldier?1100:800,()=>{if(o.scene)o.setVisible(false);});}else{m.hurt=t+(m.ravok?667:m.elite?335:m.soldier?335:creatureRuntime.wild.hurtMs);if(!m.ravok||m.phase!=='charge')mobAnim(m,'hurt');if(m.phase==='chase')m.ready=Math.max(m.ready,t+220);}}
 function towerHit(t){for(const m of mobs){let o=m.sprite,dx=o.x-p.x,dy=o.y-p.y,r=Math.hypot(dx,dy);if(m.hp<=0||r>76||(dx*face.x+dy*face.y)<0)continue;damageMob(m,Math.min(45,25+Math.floor((level-1)/2)*2),t,'normal',p);}}
+function mageEffect(m,action,x,y){
+ const key='magovfx_'+action;
+ if(!scene.anims.exists(key))return;
+ const fx=scene.add.sprite(x,y,key,0).setDepth(4).setScale(.75);
+ fx.once('animationcomplete',()=>fx.destroy());
+ scene.time.delayedCall(750,()=>{if(fx.scene)fx.destroy();});
+ fx.play(key);
+}
+// Experimental ranged AI; damage is resolved once at release.
+function mageUpdate(m,t,dt){
+ const o=m.sprite,dx=p.x-o.x,dy=p.y-o.y,r=Math.hypot(dx,dy)||1;
+ if(t<m.hurt){m.phase='recover';m.until=t+650;mobAnim(m,'hurt');return;}
+ if(m.phase==='recover'){mobAnim(m,'idle');if(t>=m.until){m.phase='chase';m.ready=t+500;}return;}
+ if(m.phase==='windup'||m.phase==='strike'){
+   const q=m.target;
+   warning.fillStyle(0x4488ff,.15).fillCircle(q.x,q.y,48).lineStyle(2,0xff6655,.95).strokeCircle(q.x,q.y,48);
+   if(m.phase==='windup'&&t>=m.until){m.phase='strike';m.until=t+182;mobAnim(m,'attack');}
+   else if(m.phase==='strike'&&t>=m.until){
+     if(dist(p.x,p.y,q.x,q.y)<=48&&t>=invUntil&&t>=towerDamageUntil){takeDamage(22);towerDamageUntil=t+300;actionUntil=0;hurtUntil=t+300;actionDir=direction(face);animate('hurt',actionDir);}
+     mageEffect(m,'release',q.x,q.y);m.phase='release';m.until=t+273;
+   }return;
+ }
+ if(m.phase==='release'){if(t>=m.until){m.phase='recover';m.until=t+900;}return;}
+ m.dir=direction({x:dx,y:dy});
+ if(r>=105&&r<=240&&t>=m.ready){m.target={x:p.x,y:p.y};m.phase='windup';m.until=t+850;mobAnim(m,'cast');mageEffect(m,'charge',o.x,o.y-20);return;}
+ const radial=r<105?-1:r>200?1:0;
+ if(radial){m.dir=direction({x:dx*radial,y:dy*radial});move(o,dx/r*radial*m.speed*dt,dy/r*radial*m.speed*dt);mobAnim(m,'walk');}else mobAnim(m,'idle');
+}
 function ravokUpdate(m,t,dt){
  const o=m.sprite,dx=p.x-o.x,dy=p.y-o.y,r=Math.hypot(dx,dy)||1;
  if(m.phase==='charge'){
@@ -558,7 +586,7 @@ function ravokUpdate(m,t,dt){
 // Preserve the current axis near diagonals; use actual displacement, not target position.
 function towerUpdate(t,dt,inspection=false){enemyBar.clear();if(!inspection&&rest&&t>=rest){for(const m of mobs)m.sprite.destroy();mobs=[];startWave(t);}
 let busy=mobs.reduce((n,m)=>n+(m.hp>0&&(m.phase==='windup'||m.phase==='strike')?1:0),0);
-for(let m of mobs){if(m.hp<=0)continue;if(m.ravok){ravokUpdate(m,t,dt);continue;}const wasBusy=m.phase==='windup'||m.phase==='strike';let o=m.sprite,dx=p.x-o.x,dy=p.y-o.y,r=Math.hypot(dx,dy)||1,ux=dx/r,uy=dy/r;if(m.elite||m.soldier){if(m.phase==='chase')m.dir=direction({x:dx,y:dy});}
+for(let m of mobs){if(m.hp<=0)continue;if(m.mage){mageUpdate(m,t,dt);continue;}if(m.ravok){ravokUpdate(m,t,dt);continue;}const wasBusy=m.phase==='windup'||m.phase==='strike';let o=m.sprite,dx=p.x-o.x,dy=p.y-o.y,r=Math.hypot(dx,dy)||1,ux=dx/r,uy=dy/r;if(m.elite||m.soldier){if(m.phase==='chase')m.dir=direction({x:dx,y:dy});}
 if(t<m.hurt){mobAnim(m,'hurt');if(m.phase==='windup'||m.phase==='strike'){m.phase='recover';m.until=t+350;}}
 else if(m.phase==='guard'){if(t>=m.until){m.phase='chase';m.ready=t+150;mobAnim(m,'idle');}}
 else if(m.phase==='chase'){
@@ -585,14 +613,14 @@ const trainingActions=creatureCatalog.trainingActions;
 function spawnTraining(type){
  if(!Object.hasOwn(trainingActions,type))return;
  for(const m of mobs)m.sprite.destroy();mobs=[];warning.clear();enemyBar.clear();trainingPaused=false;trainingRespawnAt=0;casts=[];bladeCasts=[];
- const ravok=type==='ravok',elite=type==='elite',soldier=type==='soldier',max=ravok?150:elite?225:soldier?125:75;
+ const mage=type==='mage',ravok=type==='ravok',elite=type==='elite',soldier=type==='soldier',max=mage?90:ravok?150:elite?225:soldier?125:75;
  const x=480,y=dist(p.x,p.y,480,200)>110?200:475,t=scene.time.now;
- const sprite=scene.add.sprite(x,y,ravok?'ravokidle':elite?'eliteidle':soldier?'soldieridle':'gidle',0).setDepth(3);
- const m={sprite,ravok,elite,soldier,hp:max,max,phase:'chase',until:0,hurt:0,dir:'down',target:null,role:'aggressive',side:1,speed:elite?96:120,ready:t+750,wind:elite?850:550,recover:elite?950:800,attacks:0,guardAt:t+1000};
+ const sprite=scene.add.sprite(x,y,mage?'magoidle':ravok?'ravokidle':elite?'eliteidle':soldier?'soldieridle':'gidle',0).setDepth(3);
+ const m={sprite,mage,ravok,elite,soldier,hp:max,max,phase:'chase',until:0,hurt:0,dir:'down',target:null,role:'aggressive',side:1,speed:mage?110:elite?96:120,ready:t+750,wind:elite?850:550,recover:elite?950:800,attacks:0,guardAt:t+1000};
  mobs.push(m);mobAnim(m,'idle');
 }
 function previewTraining(action,dir,speed){
- const m=mobs[0];if(!m)return;m.dir=dir;const prefix=m.ravok?'ravok':m.elite?'elite':m.soldier?'soldier':'g';const k=prefix+action+'-'+dir;
+ const m=mobs[0];if(!m)return;m.dir=dir;const prefix=m.mage?'mago':m.ravok?'ravok':m.elite?'elite':m.soldier?'soldier':'g';const k=prefix+action+'-'+dir;
  if(!scene.anims.exists(k))return;
  m.sprite.setVisible(true).setScale(mobVisualScale(m,action)*1.1);m.sprite.anims.stop();m.sprite.play(k,false);m.sprite.anims.resume();m.sprite.anims.timeScale=speed;trainingPaused=false;
 }
@@ -652,7 +680,7 @@ let hudAt=0, hudElapsed=0, fpsAt=0;
 function update(t,delta){
  if(t>=fpsAt){fpsAt=t+500;const el=document.getElementById('labFps');if(el)el.textContent='FPS '+Math.round(this.game.loop.actualFps);}
     if(readingOpen)return;
-    if(interactionButton){const hidden=!nearbyInteraction();if(interactionButton.hidden!==hidden)interactionButton.hidden=hidden;const o=nearbyInteraction();if(o){const label=o.label||(o.destination?(labRegion==='house'?'Sair da casa':'Entrar na casa'):'Interagir · Ler placa');if(interactionButton.textContent!==label)interactionButton.textContent=label;}}
+    if(interactionButton){const o=nearbyInteraction();const hidden=!o;if(interactionButton.hidden!==hidden)interactionButton.hidden=hidden;if(o){const label=o.label||(o.destination?(labRegion==='house'?'Sair da casa':'Entrar na casa'):'Interagir · Ler placa');if(interactionButton.textContent!==label)interactionButton.textContent=label;}}
     if(dead||finished||document.getElementById("towerStart"))return;
     let dt=Math.min(delta,100)/1000;
     let x=vec.x,y=vec.y;
@@ -711,17 +739,26 @@ function update(t,delta){
         enemyBar.fillStyle(0x333333).fillRect(e.x-28,e.y-37,56,7);
         enemyBar.fillStyle(0xdd4444).fillRect(e.x-28,e.y-37,56*Math.max(0,eh/em),7)
     }hudElapsed+=dt;if(t>=hudAt){renderHUD(hudElapsed);hudElapsed=0;hudAt=t+100;}
-        this.msg.setText(phase==='windup'?'PERIGO! Saia da área vermelha':phase==='recover'?'Agora é a sua chance!':'Observe o ataque e esquive!');
+        if(!explore&&!training&&!tower){const message=phase==='windup'?'PERIGO! Saia da área vermelha':phase==='recover'?'Agora é a sua chance!':'Observe o ataque e esquive!';if(this.msg.text!==message)this.msg.setText(message);}
     skillUpdate(t,dt);
      bladeUpdate(t);
     if(training)updateTraining(t,dt);else if(tower)towerUpdate(t,dt);if(explore){updateLabConnection(this);if(this.villageObjects){p.setDepth(2+(p.y+20)/4000);}const map=labMaps[labRegion];if(this.msg.text!==map.message)this.msg.setText(map.message);const label=map.label+' · teste 0.3.0';if(waveLabel.text!==label)waveLabel.setText(label);}
     if(explore&&exteriorCharacterShadows){
-      const g=exteriorCharacterShadows;g.clear();
+      const g=exteriorCharacterShadows;
+      const shadows=[];
       for(const o of [p,...mobs.filter(m=>m.hp>0).map(m=>m.sprite)]){
         if(!o.visible)continue;
-        const w=Math.max(24,Math.min(56,o.displayWidth*.48));
-        g.fillStyle(0x0b0a0d,.24).fillEllipse(o.x,o.y+12,w*1.35,20);
-        g.fillStyle(0x0b0a0d,.46).fillEllipse(o.x,o.y+12,w,13);
+        shadows.push(o.x,o.y+12,Math.max(24,Math.min(56,o.displayWidth*.48)));
+      }
+      const previous=g.nxShadowGeometry;
+      if(!previous||previous.length!==shadows.length||shadows.some((v,i)=>v!==previous[i])){
+        g.clear();
+        for(let i=0;i<shadows.length;i+=3){
+          const x=shadows[i],y=shadows[i+1],w=shadows[i+2];
+          g.fillStyle(0x0b0a0d,.24).fillEllipse(x,y,w*1.35,20);
+          g.fillStyle(0x0b0a0d,.46).fillEllipse(x,y,w,13);
+        }
+        g.nxShadowGeometry=shadows;
       }
     }
     if(finished||hp<=0)renderHUD(1);

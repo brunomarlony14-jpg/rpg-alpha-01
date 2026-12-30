@@ -12,7 +12,7 @@
       busy=true;
       try{
         const entry=catalog.entries[id];
-        const keys=Object.keys(entry.actions).map(action=>entry.texturePrefix+action);
+        const keys=Object.keys({...entry.actions,...entry.effects}).map(action=>entry.texturePrefix+action);
         if(keys.some(key=>!scene.textures.exists(key))){
           await new Promise((resolve,reject)=>{
             const loader=scene.load;
