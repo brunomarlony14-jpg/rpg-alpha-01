@@ -26,6 +26,7 @@
     goblin_mago: {
       folder: 'criaturas/goblin_mago', texturePrefix: 'mago', frameSize: 128,
       directions: directions.goblin,
+      effects: {vfx_charge:[6,10],vfx_release:[6,12]},
       actions: {idle:[4,5,-1],walk:[8,10,-1],run:[6,14,-1],cast:[4,7,0],attack:[5,11,0],hurt:[4,12,0],death:[6,8,0]}
     },
     goblin_soldado: {
@@ -63,7 +64,7 @@
   function loadSprites(loader, base='../assets/', ids, textures) {
     for (const id of selectIds(loadOrder, ids)) {
       const entry=entries[id];
-      for (const action of Object.keys(entry.actions)) {
+      for (const action of Object.keys({...entry.actions,...entry.effects})) {
         if (textures?.exists(textureKey(entry, action))) continue;
         loader.spritesheet(textureKey(entry, action), base+entry.folder+'/'+action+'.png'+(entry.query||''), {frameWidth:entry.frameSize,frameHeight:entry.frameSize});
       }
@@ -72,6 +73,10 @@
   function registerAnimations(scene, ids) {
     for (const id of selectIds(animationOrder, ids)) {
       const entry=entries[id];
+      for(const [action,[count,rate]] of Object.entries(entry.effects||{})){
+        const key=textureKey(entry,action);
+        if(!scene.anims.exists?.(key))scene.anims.create({key,frames:scene.anims.generateFrameNumbers(key,{start:0,end:count-1}),frameRate:rate,repeat:0});
+      }
       for (const [action,[count,rate,repeat]] of Object.entries(entry.actions)) {
         const key=textureKey(entry,action);
         const dirs=entry.directionOverrides?.[action]||entry.directions;
