@@ -102,3 +102,10 @@ Pages não confirmado; vídeo Android não recebido; métricas e persistência p
 - Preservar URLs existentes, funcionalidades aprovadas e independência dos saves Campanha/Torre. Nome técnico arena/index.html não implica modo Arena independente. Migração de interface e eventuais rotas internas requer verificação de regressão.
 - Catálogo geral preliminar apresentado em conversa: 48 registros visuais do JSON existente mais 12 complementares; atributos HP, MP, ATQ, MAG, DEF, RM, VEL, ESQ, RES, INT; futuros precisão, críticos, velocidade de ataque, regeneração, elementos, efeitos, alcance, percepção, comando, XP e recompensas. Centralização proposta; valores individuais não homologados. Coelhos e Kiara não combatentes, ciclopes neutros. Preservar esboço em conversa; tabela integral ainda não versionada.
 - Prioridade imediata: seleção de andares/persistência, único Elite chefe no andar 01, balanceamento e conclusão do capítulo 01 e andar 01. Não expandir catálogo em runtime antes de resolver prioridades. Registro documental apenas, base 77bb3febca63cd33d117863427f3471584f6cd06.
+
+
+## Publicação provisória Alpha 0.5.7 — autorização do diretor
+- Candidato 508cbe3; CI 52669017833 concluída com sucesso. Backup release/alpha-056c-backup da main 03f5b38.
+- DEFINIDO: manter 45 inimigos (19 selvagens, 11 magos, 14 soldados, 1 Elite chefe único). Publicação provisória autorizada.
+- P1: seleção de andares, desempenho exterior e validação complementar de persistência. P2: sobreposição de interface. Pendências não encerradas.
+- Próximo ciclo: Capítulo 01 da Campanha. Homologação integral ainda pendente.
