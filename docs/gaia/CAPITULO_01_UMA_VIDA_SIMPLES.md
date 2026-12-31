@@ -1,6 +1,8 @@
 # Uma vida simples
-## NEXORYN STUDIOS · Campanha · Capítulo 01 · v1.1
-GAIA → BRUCE · Ordem 001, Revisão 01 · P1 · 30/12/2026 · Para validação de Bruno Marlony
+## NEXORYN STUDIOS · Campanha · Capítulo 01 · v1.2
+GAIA → BRUCE · Ordem 001, Complemento narrativo · P1 · 30/12/2026 · Para validação de Bruno Marlony
+
+**APROVADO em termos gerais** — [Roteiro v1.1](https://github.com/brunomarlony14-jpg/rpg-alpha-01/blob/02fda4362a8785f61ed6acbb230266edb070e5f6/docs/gaia/CAPITULO_01_UMA_VIDA_SIMPLES.md). Esta revisão incorpora as [diretrizes de BRUCE](https://github.com/brunomarlony14-jpg/rpg-alpha-01/blob/c396c06f6e59c6d4bba1c774e541ef268054eaad/docs/CAMPANHA_01_DIRETRIZES_E_ORDENS.md). A aprovação geral não resolve variantes individuais.
 
 **Decisão solicitada ao diretor** — Validar o fecho “Meu nome é Brennor”, a rota de fuga e o momento da entrega do cachecol. A revisão termina com Gareth acolhendo Brennor na primeira noite. O Capítulo 02 recebe os dois ainda no presente.
 
@@ -24,11 +26,71 @@ Base oficial Alpha 0.5.7, main 95f38bb1c2bca632be5927d41f3724c365f955e8. Revisã
 | Dia | Percurso obrigatório | Espaço para o jogador | Mudança ao fim do dia |
 |---|---|---|---|
 | 01 · Um dia comum | E00 → M00 → casa | Escolher dois de três encontros, visitar a estátua | Brennor aprende a ouvir o que Vivi quer fazer |
-| 02 · Pequenas aventuras | D02 → M01 → M02 → D02-F | Descobrir a passagem, interagir com Kiara | Os dois reservam uma tarde para si |
-| 03 · Uma promessa | M03-A → M03 → casa | Buscar Vivi, ler a trilha e sentar ao lado dela | O sonho de Vivi vira um plano dos dois |
+| 02 · Pequenas aventuras | D02 → M01 → M02 → D02-F | Descobrir a passagem, visitar Kiara e explorar os arredores se desejar | Os dois reservam uma tarde para si |
+| 03 · Uma promessa | M03-A → M03 → R02 → casa | Buscar Vivi, ler a trilha e sentar ao lado dela | O sonho de Vivi vira um plano dos dois |
 | 04 · O início do Apocalipse | E04 → M05 → E05 → E05-B → E06 | Encontrar Vivi, guiar a fuga e decidir como reagir | Gareth salva Brennor. A primeira noite encerra o capítulo |
 
 Manter câmera próxima e livre nos dois primeiros dias. No terceiro, deixar o jogador decidir quando se sentar. No quarto, usar os mesmos pontos de referência para orientar a fuga. Sem relógio correndo, coleta repetitiva, XP ou prêmio por perda. Cada cabeçalho identifica a etapa. Os colchetes indicam ações e as aspas na interface indicam texto exibido. Uma fala por caixa, avançada por toque.
+
+### 2.1. Exploração de Bravel · complemento v1.2
+
+**APROVADO** — Arquitetura em quatro níveis. **DEFINIDO** — Percorrer a floresta livremente e interagir para entrar nos cenários independentes. A matriz especifica conexões lógicas. Posições, distâncias, marcos de acesso e janelas dos passeios são propostas para validação.
+
+| Nível | Escala e função | Aplicação no capítulo |
+|---|---|---|
+| Mundial | Impérios, reinos, cidades e aldeias | Situar Bravel no mundo. Nenhum seletor de destinos ou deslocamento rápido exigido. |
+| Local | Localidade explorável | Em Bravel, caminhar da casa à praça, aos moradores e à saída da aldeia. |
+| Regional | Estradas, floresta e arredores | Percorrer as trilhas a pé em qualquer ordem. O jogador pode passar por um acesso sem entrar. |
+| Específico | Cena independente | Usar a ação contextual no acesso escolhido. Dentro da cena, andar, observar, interagir e sair pelo ponto sinalizado. |
+
+#### Matriz de eventos e localidades
+
+| ID e local | Janela e condição | Gatilho e objetivo | Conclusão e saída |
+|---|---|---|---|
+| B01 · Bravel | Dia 01, M00 | Visitar dois moradores e explorar a praça. A vista de S00 apresenta a linha das montanhas. | Voltar à casa por escolha. Nenhum passeio conta como encontro de morador. |
+| R01 · Floresta | Dia 02 após M02 e antes de D02-F, Dia 03 durante a busca | Sair a pé de Bravel. Exibir só a ação do acesso próximo. No Dia 02, Vivi acompanha Brennor. No Dia 03, ela já está no coreto. | Voltar andando à aldeia ou entrar em uma cena. Só a interação em casa encerra o passeio do Dia 02. |
+| L01 · Lago e coreto | Visita livre no Dia 02. Obrigatório em M03-A no Dia 03 | Na margem, “Entrar no píer”. Explorar os objetos. A aproximação de Vivi no coreto inicia M03 somente no Dia 03. | “Voltar à floresta” na cabeceira. Sair antes de sentar mantém a busca. Após a promessa, voltar juntos para casa. |
+| C01-S02 · Planície dos coelhos | Opcional, R01 livre | Na borda da clareira, “Entrar na planície”. Examinar rastros e observar um coelho à distância. | Concluir na observação. “Voltar à floresta” pela clareira. Nenhum ataque, alvo, captura ou saque. |
+| C01-S03 · Montanha das aves | Opcional, R01 livre | No início da subida, “Acessar a montanha”. Encontrar o ponto de observação e comparar o contorno dos picos. | Concluir ao olhar o horizonte. “Voltar à floresta” pela trilha. Sem depender de voo ou agressividade. |
+| C01-S04 · Região dos slimes | Opcional, R01 livre | Junto à passagem, “Entrar na região dos slimes”. Observar o terreno e os slimes de um ponto seguro. | Concluir ao examinar o ponto. “Voltar à floresta” pela passagem. Não testar reação ou exigir contato. |
+| R02 · Volta da promessa | Dia 03, promessa registrada | Levantar, sair pelo píer e percorrer a floresta juntos. Manter o caminho de casa disponível. | Ao chegar à casa, concluir o dia. Nenhuma visita opcional pendente impede E04. |
+| B04 · Bravel invadida | Dia 04, desde E04 | Retomar a sequência dirigida da v1.1. Suspender passeios durante a fuga. | A saída narrativa permanece o resgate por Gareth e a primeira noite. |
+
+#### Passeios opcionais · PROPOSTO
+
+Após M02, junto à saída da aldeia, Vittoria pergunta “A torta ainda tá quente. Quer dar uma volta enquanto esfria?”. Seguir a trilha ou voltar à casa são ações livres. Não abrir uma lista de missões. As falas abaixo ocorrem uma vez, na primeira conclusão. No Dia 03, usar apenas a fala solo de Brennor. Se o jogador sair antes, permitir recomeçar a observação. Sem XP, itens, contadores obrigatórios ou efeitos sobre a promessa.
+
+**L01 · O lugar de sempre.** No Dia 02, interagir com o corrimão permite olhar o reflexo das montanhas. No banco, “Sentar” e “Levantar” são livres, sem iniciar M03. No Dia 03, o corrimão continua opcional e o assento ao lado de Vivi conduz à promessa. O acesso à cabeceira permanece desobstruído.
+
+- Vittoria — Daqui parece que tem outra montanha lá embaixo.
+- Brennor — E você ainda quer subir na de cima?
+
+**S02 · Orelhas no capim.** Uma faixa de pegadas leva a um ponto de onde se veem as orelhas acima do capim. Usar o coelho já aprovado, sem exigir animação de fuga.
+
+- Vittoria — Fica quietinho. Tem um ali.
+- Brennor — Onde?
+- Vittoria — Você tá apontando pra ele.
+- [Solo] Brennor — Se não fossem as orelhas, eu tinha passado direto.
+
+**S03 · A curva do cume.** No mirante, enquadrar o horizonte entre dois galhos. As aves podem compor a paisagem conforme arte validada. O ponto de observação não estabelece que este seja o pico histórico.
+
+- Vittoria — Fecha um olho. Agora põe o dedo bem na curva do pico.
+- Brennor — Tampei a montanha inteira.
+- Vittoria — Pronto. Agora tenta fazer isso lá de baixo.
+- [Solo] Brennor — Da praça eu só via a ponta.
+
+**S04 · Uma pausa na trilha.** Do limite da trilha, observar a região sem dirigir ações às criaturas. Nenhuma propriedade biológica ou hostilidade é inferida.
+
+- Vittoria — Você também trouxe pão?
+- Brennor — Achei que você ia esquecer.
+- Vittoria — Eu pensei a mesma coisa de você.
+- [Solo] Brennor — A gente podia trazer o lanche pra cá.
+
+#### Montanhas · continuidade visual e histórica
+
+**DEFINIDO** — Do coreto veem-se as mesmas montanhas em torno das quais os humanos começaram a se aglomerar na era ancestral. No presente, encostas verdes e pico congelado. Mil anos antes, picos integralmente gélidos, sem verde aparente. Para o passado, preparar somente referência de arte. O jogador não visita essa era neste capítulo.
+
+**PROPOSTO** — Usar o mesmo recorte do cume e a mesma depressão entre os picos nas duas referências. Comparar as silhuetas sobrepostas antes de aprovar a arte. Em 540 × 960, deixar o pico visível entre as colunas do coreto acima dos irmãos, sem caixa de fala sobre os rostos. Banco, lanternas e reflexos leves são sugestões. Não explicar a mudança climática nem revelar a origem do lago. A relação cartográfica entre a montanha das aves e a cadeia histórica permanece pendente.
 
 ### 3. Roteiro e missões
 
@@ -151,7 +213,7 @@ Manter câmera próxima e livre nos dois primeiros dias. No terceiro, deixar o j
 - Brennor — E se eu quiser andar?
 - Vittoria — Aí eu aposto na Kiara.
 
-**Conclusão e recompensa** — Encerrar conversa e registrar S01 vista. Recompensa narrativa em M03. Ignorar ou sair da área mantém D02-F livre.  
+**Conclusão e recompensa** — Encerrar conversa e registrar S01 vista. Falas condicionais em D02-F e M03. Ignorar ou sair da área mantém D02-F livre.  
 **Imagem, som e dependências** — Sprite ocioso e miado opcional. Sem dano, alvo ou colisão impeditiva. NOVA valida identidade visual. Omitir S01 se faltar arte.
 
 
@@ -171,21 +233,21 @@ Manter câmera próxima e livre nos dois primeiros dias. No terceiro, deixar o j
 **Fim e recurso** — Fechar S01, guardar resultado e avançar a M03-A. Fio em quadro estático, ruído de porta. Não mostrar cachecol pronto.
 
 #### Dia 03 · M03-A · A trilha de Vivi
-**Casa → floresta → grande lago.** Fim da tarde, Brennor procura Vittoria. Objetivo “Busque Vivi no píer”. A partir da praça, o jogador escolhe a margem ou o caminho alto junto às pedras. Ambos levam ao mesmo píer. Não há perigo nem limite de tempo.
+**Casa → floresta → grande lago.** Fim da tarde, Brennor procura Vittoria. Objetivo “Busque Vivi no píer”. A partir da praça, o jogador escolhe a margem ou o caminho alto junto às pedras. Ambos convergem no acesso L01 pela floresta. Aproximar-se mostra “Entrar no píer”. Só a interação abre a cena do lago. Não há perigo nem limite de tempo.
 
 - [Margem, examinar as pegadas.] Brennor — Um pé na lama, outro na pedra. Ela ainda faz isso.
 - [Caminho alto, olhar entre os galhos.] Brennor — Lá está o laço amarelo.
 
-**Fim e recurso** — Ao chegar, registrar M03. Travar apenas a progressão do pôr do sol. Duas entradas para uma área curta, pegadas ou laço, água e folhas. Se só houver um caminho disponível, manter a margem.
+**Fim e recurso** — Ao carregar L01, guardar a origem. Ao chegar ao coreto, registrar M03 e iniciar a saudação uma única vez. Travar apenas a progressão do pôr do sol. Duas aproximações regionais para um acesso, pegadas ou laço, água e folhas. Se só houver um caminho disponível, manter a margem.
 
 #### Dia 03 · M03 · Uma promessa
-**Píer, Brennor e Vittoria.** M03-A concluída. Vivi está sentada com as pernas pendentes. A água reflete as montanhas. Deixar a câmera chegar até ela no ritmo do jogador.
+**Coreto sobre o píer, Brennor e Vittoria.** M03-A concluída. Vivi já está sentada sob o teto do coreto, de frente para o lago. Há um lugar livre ao seu lado. A água reflete as encostas verdes e o pico congelado. Deixar a câmera chegar até ela no ritmo do jogador.
 
 - Vittoria — Você demorou.
 - Brennor — Mas eu vim.
 - Vittoria — Ainda bem. Estava começando a achar que teria que assistir sozinha.
 
-[Objetivo “Sente-se com Vittoria”. Ao interagir, alinhar os dois de frente para o lago. Um peixe salta.]
+[Objetivo “Sente-se com Vittoria”. Ao alcance do assento, oferecer “Sentar ao lado de Vittoria”. Só após o toque, posicionar Brennor sentado ao lado dela, ambos de frente para o lago. Desativar movimento durante a conversa e manter o avanço manual. Um peixe salta.]
 
 - Brennor — Até o meu joelho.
 - Vittoria — Até o meu, no máximo.
@@ -225,7 +287,7 @@ Manter câmera próxima e livre nos dois primeiros dias. No terceiro, deixar o j
 - Vittoria — Se continuar perguntando, eu faço do tamanho da Kiara.
 - [Se S01 não foi vista, substituir a fala anterior por “Se continuar perguntando, eu faço do tamanho do seu polegar.”]
 
-**Fim e recurso** — Após a promessa, salvar retorno, mostrar “Voltem juntos para casa”. Na saída da trilha, Vivi espera Brennor e atravessam juntos. Corte noturno, gravar E04. Usar um plano compartilhado, círculos na água, reflexo e silêncio. O salto do peixe é uma brincadeira breve. A lembrança dos pais e a viagem dão sentido à cena. A memória familiar específica é proposta. Não reproduzir aqui a fala reservada a viagens futuras.
+**Fim e recurso** — Após a promessa, salvar retorno, mostrar “Voltem juntos para casa”. Oferecer “Levantar” sem repetir a promessa. Vivi se levanta com ele. Em R02, sair do píer pela cabeceira, voltar à floresta e caminhar juntos até Bravel. Na porta de casa, corte noturno e gravação de E04. Usar um plano compartilhado, círculos na água, reflexo e silêncio. O salto do peixe é uma brincadeira breve. A lembrança dos pais e a viagem dão sentido à cena. A memória familiar específica é proposta. Não reproduzir aqui a fala reservada a viagens futuras.
 
 #### Dia 04 · E04 · Três toques
 **Casa, praça e taverna.** E04 salvo. Repetir o enquadramento da primeira manhã. O lugar de Vittoria está vazio. Uma metade do pão com manteiga e um bilhete aguardam na mesa. Objetivo “Leia o bilhete”.
@@ -347,6 +409,13 @@ Usar o mecanismo versionado do slot da Campanha após auditoria de ATLAS. Persis
 
 Interromper conversa retoma o último bloco confirmado. Consumir o toque antes de devolver movimento. Se a gravação falhar, manter estado em memória e oferecer “Tentar salvar novamente”. Nunca sobrescrever o último ponto íntegro com dados incompletos.
 
+#### Transições e retomada v1.2 · PROPOSTO
+
+- Por slot, manter a etapa narrativa separada do cenário atual. Registrar a origem regional, o ponto seguro, a presença de Vivi, as observações concluídas e a fase de M03. Um passeio não substitui o objetivo principal.
+- Ao entrar, conservar o ponto anterior até carregar o destino. Em falha, manter o jogador na origem com “Tentar novamente” e “Continuar na floresta”. Na falha de retorno, preservar a cena atual e permitir repetir a saída. Reaparecer fora do gatilho, aguardar o toque ser solto e restaurar câmera e HUD.
+- Dia 03 antes de sentar, sair e voltar conserva a saudação vista. Durante a promessa, restaurar ambos sentados no último bloco confirmado. Depois de prometer, retomar em “Levantar” ou na etapa de caminhada já salva. Na volta, não reapresentar o convite para sentar nem duplicar Vivi.
+- Para saves anteriores sem campos regionais, manter o dia e o progresso. Se a origem estiver ausente, recuperar um ponto seguro compatível com a etapa, preservando o registro original. Jamais carregar o estado tranquilo durante E04.
+
 ### 5. Recursos por departamento e aceite
 
 | Frente | Entrega para implementação | Evidência esperada |
@@ -361,7 +430,26 @@ Interromper conversa retoma o último bloco confirmado. Consumir o toque antes d
 
 **Riscos** — P0 contaminação de saves. P1 bloqueio de passagem, duplicação da entrega ou retorno de personagem após morte. P2 toque involuntário, perda de legibilidade ou queda de FPS. P3 inconsistência de laço, fio ou sombra. P4 duração de pausas. Evitar assets pagos, dublagem e cenas pré-renderizadas. Inventário visual ainda não homologado. Custo adicional desta revisão R$ 0.
 
+#### Dependências e verificação do complemento
+
+| Responsável | Entrega ou teste antes de integrar |
+|---|---|
+| BRUCE e GAIA | Aprovar conexões, marcos, escala e visão do coreto nas duas referências temporais. Confirmar acessos sem fixar coordenadas prematuras. |
+| NOVA | Priorizar Vittoria e Gareth, validar Brennor sentado e transições dos irmãos. Conferir artes dos três habitats antes de gerar recursos. |
+| ATLAS | Registrar os quatro destinos independentes, origem e retorno, carga seletiva e recuperação por slot. |
+| ARES | Distinguir aproximação de interação, tratar objetos, assento e saída. Desativar qualquer alvo de combate em coelhos. |
+| VEGA | Medir ida, volta e memória após visitas repetidas aos quatro destinos. Reduzir efeitos antes de afetar controles. |
+| ARGUS | Percorrer os quatro dias sem opcionais e repetir em ordem livre com todos. Sair antes de sentar, reentrar, suspender sentado e recarregar após prometer. Simular falhas de ida e volta e comparar os saves da Torre. |
+
+**Aceite esperado** — Aproximar sem tocar nunca troca de cena. A visita antecipada não consome a promessa. As duas rotas de exploração chegam à mesma invasão. Nenhum passeio exige combate. Registrar evidências de automação, navegador e Android real separadamente. Testes jogáveis pendentes.
+
 ### 6. Comparativo e decisões pendentes
+
+**v1.1 → v1.2** — A trilha agora liga Bravel a quatro acessos. O diálogo da promessa foi preservado e a ação de sentar passou para o coreto. S02–S04 são opcionais. R02 explicita a volta. Os acontecimentos do Dia 04 permanecem intactos.
+
+**PENDENTE do complemento** — Geografia e posição dos acessos, relação da montanha das aves com os picos históricos, comportamento de aves e slimes, janelas dos passeios, objetos e falas opcionais, retorno à origem, referências de arte e causa da mudança climática. Manter Gareth até confirmação da menção oral a Geralt. Não explicar o clima nesta etapa.
+
+**Histórico da revisão anterior**
 
 | v1.0 · 912c591 | v1.1 |
 |---|---|
@@ -375,7 +463,9 @@ Interromper conversa retoma o último bloco confirmado. Consumir o toque antes d
 
 **PENDENTE de Bruno** — 1. Ratificar a entrega em vida ou escolher a variante. 2. Validar a consequência de fugir e as falas de Malphas. 3. Validar o encerramento, a resposta de Gareth e o ponto de entrada do Capítulo 02. 4. Rever o bilhete, a lembrança dos pais e as interações propostas. Usar Brennor no texto narrativo, preservando a interface de nomes existente até decisão sobre a relação entre nome de slot e personagem.
 
-### 7. Autoavaliação editorial
+### 7. Autoavaliação editorial da v1.1 · histórico
+
+A nota abaixo se refere à v1.1. Meta do complemento v1.2 de 9/10, ainda sem avaliação independente.
 
 | Critério | Peso | Nota | Fundamentação e limite |
 |---|---:|---:|---|
