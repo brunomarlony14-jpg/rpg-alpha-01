@@ -1,3 +1,12 @@
+# Design vigente — 01/01/2027
+
+- DEFINIDO: três modos principais Campanha, Torre do Apocalipse e Laboratório. Arena de hordas interna ao Laboratório; preservar arena/index.html e laboratory/index.html e saves independentes.
+- APROVADO: Torre andares 1 Goblin de Elite, 2 Esqueleto Soldado, 3 Rei Goblin, 4 Lich I, 5 Death Knight, 6 Cavaleiro Espectral, 7 Lich II, 8 Ogro Tribal, 9 Golem Vulcânico, 10 Cavaleiro Abissal. Generais reservados para etapas avançadas. Apenas primeiro andar publicado provisoriamente; não inferir disponibilidade dos demais.
+- Andar 01: 45 inimigos (19 selvagens, 11 magos, 14 soldados, 1 Elite chefe), guardião soldado fortalecido, três seções internas, horda prévia na câmara e reforços únicos do chefe. Sem cura automática entre seções. Preservar progressão, repetição e desbloqueio; seleção pendente.
+- DEFINIDO: categorias Comum/Avançado/Raro/Supremo/Divino, hierarquia proporcional por família, atributos naturais separados de modificadores de encontro. Rei > Elite > Soldado > Selvagem; antigos chefes podem reaparecer após estreia. Valores e paleta final sujeitos a validação. Coelhos e Kiara não combatentes; ciclopes neutros.
+- Campanha: quatro níveis de exploração, retorno ao ponto de origem, quatro dias no Capítulo 01, roteiro v1.2 e retratos reutilizáveis. Preservar cenas históricas aprovadas; reconciliar conflitos antes de implementar. Rota ataque: ferimento esquerdo permanente; fuga: visão intacta. Sem unificar saves.
+- Preservar HUD personalizável, controles móveis e funcionalidades aprovadas. Consultar docs/CICLO_057.md, LORE.md, docs/CAMPANHA_01_DIRETRIZES_E_ORDENS.md e docs/RETRATOS_NARRATIVOS.md. Histórico abaixo contém propostas e decisões substituídas; não usar como especificação vigente sem conferir.
+
 > LEGADO — 01/01/2027. Registro histórico recuperado da Fundação (b8e7f997e244922a10bbb2a0168816967c6337ad). Base original anterior à Alpha 0.5.7. Informações de versão, tarefas, bugs, testes e desempenho abaixo exigem reconciliação com a versão atual; não constituem homologação atual. Consultar docs/CICLO_057.md, docs/CAMPANHA_01_DIRETRIZES_E_ORDENS.md e HANDOFF.md. Preservar decisões aprovadas e protocolo vigente.
 
 # Design — registro inicial
