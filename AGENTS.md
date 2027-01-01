@@ -1,3 +1,7 @@
+# Governança vigente — V1.1 · 01/01/2027
+
+Complementa o Protocolo Mestre V1.0 preservado abaixo. Bruno decide criação, mudanças estruturais relevantes e publicação; BRUCE coordena e executa dentro do escopo. R$ 0 em despesas adicionais. Prioridades: integridade, estabilidade, jogabilidade, desempenho, visual, expansão. Verificar branch/commit, preservar saves e URLs, recuperação de alterações, commits até 59 caracteres. Classificar decisões e evidências; agentes reais somente se disponíveis, sem simular acionamentos. ORION via HANDOFF. Economia: agrupar tarefas, reutilizar recursos, priorizar CI, evitar gerações redundantes, raciocínio proporcional, não presumir troca automática de modelos ou franquia ilimitada. Referência de modelos: BRUCE médio, ATLAS/VEGA alto, ARES/GAIA/ARGUS médio, NOVA instantâneo; crítico reservado a modelo de maior capacidade. Metas 60/50/45 FPS ideal/exploração/combate. Texto abaixo histórico, não substitui protocolo vigente.
+
 > LEGADO — 01/01/2027. Registro histórico recuperado da Fundação (b8e7f997e244922a10bbb2a0168816967c6337ad). Base original anterior à Alpha 0.5.7. Informações de versão, tarefas, bugs, testes e desempenho abaixo exigem reconciliação com a versão atual; não constituem homologação atual. Consultar docs/CICLO_057.md, docs/CAMPANHA_01_DIRETRIZES_E_ORDENS.md e HANDOFF.md. Preservar decisões aprovadas e protocolo vigente.
 
 # NEXORYN — Protocolo Mestre V1.0
