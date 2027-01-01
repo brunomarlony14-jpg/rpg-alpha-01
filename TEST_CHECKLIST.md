@@ -1,3 +1,15 @@
+# Checklist vigente — Alpha 0.5.7
+
+CI 52669017833 success no candidato 508cbe3 conforme docs/CICLO_057.md; não reexecutado nesta operação. Publicação provisória não equivale a homologação.
+- [ ] Seleção de andares e repetição do primeiro
+- [ ] Persistência após fechar navegador e isolamento Campanha/Torre
+- [ ] FPS exterior >=50 e combate >=45 em Android real
+- [ ] Regressão de HUD e sobreposição de interface
+- [ ] Campanha: integração do roteiro v1.2, quatro níveis de exploração, retorno exato, checkpoints e variantes
+- [ ] Regressões completas Arena/Laboratório e menu oficial
+
+Histórico abaixo preservado; não transportar aprovações entre commits automaticamente.
+
 > LEGADO — 01/01/2027. Registro histórico da Fundação (b8e7f997e244922a10bbb2a0168816967c6337ad), anterior à Alpha 0.5.7. Requer reconciliação; não constitui estado ou homologação atual. Consultar HANDOFF.md e docs/CICLO_057.md.
 
 # Checklist de homologação 0.5.6b
