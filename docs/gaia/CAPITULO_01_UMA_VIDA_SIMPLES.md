@@ -1,3 +1,38 @@
+# Capítulo 01 — Uma vida simples · V1.3 (PROPOSTA)
+
+Revisão editorial BRUCE, Operação LEGADO, 01/01/2027. Base v1.2 integral abaixo; auditoria LORE.md LEG-01 a LEG-10 no commit 8223b5d. Este complemento prevalece como orientação de preparação, não como nova aprovação criativa. Não implementar variantes pendentes sem validação.
+
+## Sequência consolidada proposta
+| Dia | Fluxo |
+|---|---|
+| 1 | Despertar com Vittoria; explorar casa; café e lista Antes do anoitecer; equipar espada do pai; conhecer Haldor, taverna e igreja; compras/coleta; encontro no píer. |
+| 2 | Kiara desperta Brennor; tarefas da carroça/cesto e atalho; compra de lã amarela; treinamento com Gareth na floresta; coleta, poções e comércio; exploração opcional dos habitats. |
+| 3 | Brennor prepara café; passeio com Vittoria, frutas e flores, Kiara; busca/encontro conforme roteiro; promessa sentados no coreto; retorno e surpresa anunciada à noite. |
+| 4 | Três sinos; reencontro vivo; fuga conjunta; Vittoria retorna pelo cachecol; morte; escolha atacar/fugir; resgate e abrigo. |
+
+A distribuição exata das tarefas é PROPOSTA. Preservar os diálogos históricos aprovados em LORE.md e os diálogos v1.2 compatíveis. Não duplicar cenas de despertar, promessa ou entrega. Habitats de observação não tornam coelhos hostis; treinamento de slime/javali deve ter contexto próprio, sem combate obrigatório nos habitats pacíficos. Quantidades, XP e recompensas pendentes.
+
+## Requisitos preservados
+- Casa explorável: cama, baú, espada do pai, espelho, retrato, estante, lareira, novelo e portas. Objetivo inicial encontrar Vittoria na cozinha. Preservar falas do retrato e novelo em LORE.md.
+- Haldor é o ferreiro, 52 anos. Espada do pai distinta da espada simples posterior de Gareth e da relíquia do sacrifício.
+- Gareth: preservar instrução após javali; encontro na igreja pode coexistir (proposta).
+- Coreto sobre píer, sentar lado a lado, promessa, levantar e retornar; quatro níveis de exploração e retorno exato.
+- Ataque: Malphas arremessa Brennor, perda permanente da visão esquerda e cicatriz; Gareth socorre após partida dos demônios.
+- Fuga: recolhe cachecol, tropeça, Gareth o leva ao esconderijo antes da partida dos demônios; preservar falas aprovadas de medo e culpa em LORE.md, em vez da proposta de travessa/desabamento. Visão intacta.
+- Após invasão, preservar despertar no abrigo três dias depois em ambas as rotas. Primeira noite como fecho do capítulo é proposta compatível, não substitui a passagem temporal.
+- Persistir rota no checkpoint versionado; derivar aparência e falas futuras. Preservar slots e isolamento Torre/Campanha. Nenhuma migração realizada.
+
+## Decisões do diretor ainda necessárias
+1. Entrega do cachecol em vida ou recolhimento após morte.
+2. Ratificar fecho Meu nome é Brennor e transição ao despertar três dias depois.
+3. Validar distribuição dos tutoriais e diálogos novos.
+4. Confirmar bilhete, lembranças dos pais e relação nome do slot/personagem.
+
+## Roteiro-base V1.2 preservado integralmente
+As passagens conflitantes abaixo permanecem como registro histórico da revisão; consultar requisitos acima e LORE.md antes de implementar.
+
+---
+
 # Uma vida simples
 ## NEXORYN STUDIOS · Campanha · Capítulo 01 · v1.2
 GAIA → BRUCE · Ordem 001, Complemento narrativo · P1 · 30/12/2026 · Para validação de Bruno Marlony
