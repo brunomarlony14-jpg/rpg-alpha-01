@@ -1,3 +1,13 @@
+# Roadmap vigente — 01/01/2027
+
+1. LEGADO: documentos recuperados; concluir reconciliação e backup dos relatórios.
+2. Campanha Capítulo 01: reconciliar variantes aprovadas, integrar roteiro v1.2 e arquitetura ATLAS, validar recursos NOVA, implementar fluxo narrativo e retratos, testar checkpoints e exploração.
+3. Em paralelo conforme risco: débitos P1 da Torre (seleção, persistência, exterior), P2 interface. Preservar Alpha 0.5.7 oficial.
+4. Homologar candidato isolado com CI e Android real; publicar somente com aprovação expressa.
+5. Expandir Torre conforme projeção aprovada de dez andares e Campanha conforme LORE, sem comprometer prioridades. Não fixar datas ou versões novas.
+
+Ordem operacional proposta por BRUCE dentro das prioridades aprovadas; não é compromisso de prazo.
+
 > LEGADO — 01/01/2027. Registro histórico da Fundação (b8e7f997e244922a10bbb2a0168816967c6337ad), anterior à Alpha 0.5.7. Requer reconciliação; não constitui estado ou homologação atual. Consultar HANDOFF.md e docs/CICLO_057.md.
 
 # Roadmap
