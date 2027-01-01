@@ -1,3 +1,15 @@
+# Pendências vigentes — Alpha 0.5.7
+
+| ID | Prioridade | Estado |
+|---|---|---|
+| TOR-SEL | P1 | Seleção de andares ausente; preservar desbloqueios e repetição |
+| PERF-EXT | P1 | Desempenho exterior abaixo da meta em amostras anteriores; medir novamente |
+| QA-SAVE | P1 | Persistência real após reinício e isolamento complementar pendentes |
+| UI-OVER | P2 | Sobreposição de interface pendente |
+| DOC-001 | P2 | Recuperação dos documentos concluída; reconciliação e backup pendentes |
+
+Fonte: docs/CICLO_057.md, autorização de publicação provisória. Nenhum problema histórico é encerrado por esta atualização. IDs novos são identificadores documentais de BRUCE.
+
 > LEGADO — 01/01/2027. Registro histórico recuperado da Fundação (b8e7f997e244922a10bbb2a0168816967c6337ad). Base original anterior à Alpha 0.5.7. Informações de versão, tarefas, bugs, testes e desempenho abaixo exigem reconciliação com a versão atual; não constituem homologação atual. Consultar docs/CICLO_057.md, docs/CAMPANHA_01_DIRETRIZES_E_ORDENS.md e HANDOFF.md. Preservar decisões aprovadas e protocolo vigente.
 
 # Inventário
