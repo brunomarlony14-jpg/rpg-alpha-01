@@ -1,3 +1,7 @@
+## Retificação oficial de identidade — 01/01/2027
+
+DEFINIDO pelo diretor Bruno Marlony: Geralt é uma confusão de nomenclatura referente a Gareth, O Guardião do Legado. Gareth é o único nome oficial; não criar personagem, sprite ou NPC separado chamado Geralt. Preservar funções já aprovadas de Gareth. A referência histórica a Geralt como instrutor de habilidades não autoriza novas mecânicas. Harold permanece pendente; Haldor permanece ferreiro aprovado. Registros históricos com a grafia equivocada são preservados para rastreabilidade e ficam SUBSTITUÍDOS quanto à identidade.
+
 # Consolidação vigente — Operação LEGADO · 01/01/2027
 
 **Operação APROVADA por Bruno Marlony.** Consolidação documental por BRUCE; não equivale a aprovação de propostas individuais. Base Alpha 0.5.7, integração 304af1ad94648498ce0b07eb5d33269fa495fcdc. O registro histórico integral segue abaixo, preservado da branch Fundação (b8e7f997e244922a10bbb2a0168816967c6337ad). Fontes complementares: backup geográfico GAIA 22/12/2026 e relatório geral GAIA 01/01/2027 recebidos pelo diretor nesta conversa. Não são transcrições integrais neste índice.
@@ -6,7 +10,7 @@
 - Capítulo 01: [roteiro v1.2](docs/gaia/CAPITULO_01_UMA_VIDA_SIMPLES.md), aprovado em termos gerais, quatro dias em um capítulo. Numeração histórica abaixo não é vigente. Divergências de cenas aprovadas exigem reconciliação, não descarte automático.
 - [Diretrizes da campanha](docs/CAMPANHA_01_DIRETRIZES_E_ORDENS.md): exploração mundial, local, regional, específica; retorno ao ponto de origem; Bravel, floresta, lago/coreto, planície dos coelhos, montanha das aves, região dos slimes.
 - [Retratos narrativos](docs/RETRATOS_NARRATIVOS.md): expressões reutilizáveis; preservar identidade e variantes de rota.
-- APROVADO/DEFINIDO: Brennor 17, Guerreiro Esquecido; Vittoria 14, Menina do Laço Amarelo; Gareth, Guardião do Legado; Raizen, Primeiro Imperador; Haldor, ferreiro 52 anos. Harold e Geralt são citados no relatório de 01/01 como instrutores de espada e habilidades, respectivamente; confirmação individual pendente, não confundir com Haldor ou Gareth.
+- APROVADO/DEFINIDO: Brennor 17, Guerreiro Esquecido; Vittoria 14, Menina do Laço Amarelo; Gareth, Guardião do Legado; Raizen, Primeiro Imperador; Haldor, ferreiro 52 anos. Harold é citado como instrutor de espada no relatório de 01/01; confirmação individual pendente. Geralt foi confirmado pelo diretor como erro de nomenclatura de Gareth, não um personagem distinto.
 - Bravel: pais falecidos, pai militar, espada inicial herdada do pai. Preservar casa, praça, estátua, igreja, taverna, ferraria, Kiara e vínculo dos irmãos. Promessa no coreto sobre o píer. Invasão no dia 4, Vittoria volta pelo cachecol amarelo feito para o irmão e morre. Momento da entrega, falas e fecho pendentes.
 - CONFLITANTE: roteiro v1.2 propõe fuga com desabamento; registro histórico aprova fuga com recuperação do cachecol e esconderijo com Gareth. Preservar a aprovação histórica até decisão explícita de revisão. Ataque implica perda permanente da visão esquerda, olho fechado e cicatriz; fuga mantém ambos os olhos. Não aplicar cicatriz antes da invasão ou na fuga. Preservar consequências emocionais e falas diferenciadas no sacrifício.
 - Três encontros com Malphas: aldeia (escolha), batalha após resistência integrada ao exército imperial (derrota, Gareth entrega espada e morre, trevas entram em conflito com luz e viagem mil anos), retorno (equivalência de poder, indiferença). Resistência atual distinta da ancestral. Preservar abrigo, resgate de Haldor, oficina, ferramentas opcionais, treino e magia Roubo. Numeração e transição após primeira noite pendentes.
@@ -24,7 +28,7 @@
 - Santuário PROPOSTO: história, monumentos, magia primordial, revelações e possíveis encontros, sem chefe obrigatório. Mapas definitivos, fronteiras, localização do santuário e comunidades, origem do lago e acesso avançado pendentes.
 
 ## Limites e próximos passos
-Prioridade Capítulo 01. Não expandir arcos indiscriminadamente. Reconciliar cenas antigas aprovadas com v1.2 (casa, tarefas, treinamento, fuga, ferimento, cachecol), sem alterar unilateralmente. Confirmar Harold/Geralt, regras temporais, origem dos poderes, profecia, política racial, generais, motivações do soberano, Nexus e final. Documentação não comprova implementação. Os registros históricos abaixo são mantidos integralmente para rastreabilidade; suas datas, estados e versões antigas não são declarações de estado atual.
+Prioridade Capítulo 01. Não expandir arcos indiscriminadamente. Reconciliar cenas antigas aprovadas com v1.2 (casa, tarefas, treinamento, fuga, ferimento, cachecol), sem alterar unilateralmente. Confirmar Harold, regras temporais, origem dos poderes, profecia, política racial, generais, motivações do soberano, Nexus e final. Documentação não comprova implementação. Os registros históricos abaixo são mantidos integralmente para rastreabilidade; suas datas, estados e versões antigas não são declarações de estado atual.
 
 ---
 
