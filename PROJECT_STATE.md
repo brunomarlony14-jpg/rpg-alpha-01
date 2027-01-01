@@ -1,3 +1,7 @@
+# Estado vigente — 01/01/2027
+
+Alpha 0.5.7 publicada provisoriamente com autorização; main 95f38bb1c2bca632be5927d41f3724c365f955e8. Candidato 508cbe3, CI 52669017833 success (registro docs/CICLO_057.md). Torre andar 01: 45 inimigos, 19 selvagens, 11 magos, 14 soldados, 1 Elite. Homologação integral pendente. Campanha em desenvolvimento: roteiro v1.2 sincronizado, arquitetura ATLAS em branch separada, não integrada. LEGADO recuperou 11 documentos; reconciliação narrativa e biblioteca pendentes. Prioridade Capítulo 01 e débitos P1 da Torre. Histórico abaixo não representa estado vigente.
+
 > LEGADO — 01/01/2027. Registro histórico recuperado da Fundação (b8e7f997e244922a10bbb2a0168816967c6337ad). Base original anterior à Alpha 0.5.7. Informações de versão, tarefas, bugs, testes e desempenho abaixo exigem reconciliação com a versão atual; não constituem homologação atual. Consultar docs/CICLO_057.md, docs/CAMPANHA_01_DIRETRIZES_E_ORDENS.md e HANDOFF.md. Preservar decisões aprovadas e protocolo vigente.
 
 # Estado do projeto — 19/12/2026
