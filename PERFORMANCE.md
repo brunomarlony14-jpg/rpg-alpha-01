@@ -1,3 +1,7 @@
+# Estado vigente — 01/01/2027
+
+Alpha 0.5.7: otimização exterior P1 aberta conforme docs/CICLO_057.md. Metas mantidas: exploração >=50 FPS, combate >=45 FPS, ideal >=60 FPS. Não há benchmark contínuo ou memória homologada nesta operação. Medir em Android real, com commit, dispositivo, cenário, duração, FPS e travamentos. Não usar inspeções antigas como métricas atuais.
+
 > LEGADO — 01/01/2027. Registro histórico recuperado da Fundação (b8e7f997e244922a10bbb2a0168816967c6337ad). Base original anterior à Alpha 0.5.7. Informações de versão, tarefas, bugs, testes e desempenho abaixo exigem reconciliação com a versão atual; não constituem homologação atual. Consultar docs/CICLO_057.md, docs/CAMPANHA_01_DIRETRIZES_E_ORDENS.md e HANDOFF.md. Preservar decisões aprovadas e protocolo vigente.
 
 # Desempenho
