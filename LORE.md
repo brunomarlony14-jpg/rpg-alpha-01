@@ -472,3 +472,24 @@ Brennor descreve a região natal a Raizen por referências que o amigo pode reco
 **DEFINIDO por Bruno Marlony.** Muitas lendas sobre dragões circulam pelo continente, mas poucos são avistados. A raridade dos encontros não determina quantos dragões existem.
 
 **PROPOSTO pelo diretor.** Brennor poderá enfrentar um dragão zumbi durante a campanha. A época, o local, a origem da criatura e a importância do combate para a progressão permanecem em aberto.
+
+
+## Auditoria cruzada do Capítulo 01 — LEGADO, 01/01/2027
+
+Base: e8ac3040d5367cf20efb98b8dadc36d19b9f1962; LORE histórico e GAME_DESIGN versus roteiro GAIA v1.2. Escopo: cenas e mecânicas dos quatro dias e transição à resistência. Não constitui revisão integral de toda a campanha.
+
+| ID | Divergência/omissão | Tratamento |
+|---|---|---|
+| LEG-01 | Dia 1: casa explorável, espada do pai, lista Antes do anoitecer e interações aprovadas versus abertura simplificada E00/M00 | Preservar casa e objetivos aprovados; reconciliar ordem e carga tutorial |
+| LEG-02 | Dia 2: Kiara desperta Brennor, compra de lã, coleta/poções, comércio e combate de treinamento (slime/javali) versus carroça, cesto e habitats observacionais | Não eliminar treino e missões aprovadas; conciliar com habitats pacíficos sem tornar coelhos hostis; detalhamento pendente |
+| LEG-03 | Primeiro encontro Gareth: patrulha e instrução após javali versus encontro na igreja | Preservar instrução aprovada; coexistência das cenas é proposta, não decisão |
+| LEG-04 | Dia 3: café preparado por Brennor, passeio conjunto, frutas/flores/Kiara e surpresa noturna versus busca de Vivi e promessa no coreto | Coreto definido; preservar acontecimentos aprovados; ajustar sequência sem duplicação |
+| LEG-05 | Dia 4: reencontro vivo, fuga conjunta e retorno de Vivi pelo cachecol | Preservar; entrega em vida ou após morte ainda PENDENTE |
+| LEG-06 | E05-B: ataque não explicita ferimento permanente esquerdo | Restaurar requisito aprovado de cicatriz e olho fechado; fuga mantém visão |
+| LEG-07 | E05-B/E06: fuga com desabamento e resgate posterior versus esconderijo com Gareth antes da partida dos demônios | CONFLITANTE; prevalece cena histórica aprovada até revisão expressa; preservar diálogos de culpa e medo |
+| LEG-08 | Primeira noite proposta versus despertar no abrigo três dias após invasão aprovado | Compatibilidade possível; não substituir passagem de três dias; fecho e entrada Capítulo 02 pendentes |
+| LEG-09 | Checkpoint v1.2 registra rota, mas aparência e consequências futuras precisam derivar dela | Requisito técnico proposto: persistir rota e derivar ferimento, falas e aparência; sem migração nesta auditoria |
+| LEG-10 | Ferreiro genérico no roteiro versus Haldor aprovado | Usar identidade Haldor, preservar três espadas distintas (pai, treino Gareth, relíquia) |
+
+Decisões a submeter ao diretor em conjunto: entrega do cachecol, eventual substituição da fuga histórica, fecho/primeira noite e transição de três dias, distribuição dos tutoriais e falas finais. Até lá, não remover conteúdo aprovado. Nenhum roteiro ou código alterado nesta auditoria. Referências: LORE histórico, GAME_DESIGN (residência, Antes do anoitecer), roteiro v1.2 E00/M00, E05/E05-B/E06 e matriz de checkpoints.
+
